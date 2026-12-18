@@ -126,6 +126,11 @@
     transition: background-color 0.25s ease, color 0.25s ease;
   }
 
+  body {
+    /* swiped cards fly off-screen; never let them create a horizontal scrollbar */
+    overflow-x: clip;
+  }
+
   ::selection {
     background: color-mix(in oklab, var(--accent) 35%, transparent);
   }
@@ -148,6 +153,44 @@
   }
 }
 
+/* ─── Syntax highlighting: Shiki css-variables theme mapped to site theme ─── */
+:root {
+  --shiki-foreground: var(--text);
+  --shiki-background: transparent;
+  --shiki-token-keyword: var(--accent-2);
+  --shiki-token-constant: var(--yellow);
+  --shiki-token-string: var(--green);
+  --shiki-token-string-expression: var(--green);
+  --shiki-token-comment: var(--muted);
+  --shiki-token-parameter: var(--yellow);
+  --shiki-token-function: var(--accent);
+  --shiki-token-punctuation: var(--muted);
+  --shiki-token-link: var(--accent);
+}
+
+.snippet pre {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  background: transparent !important;
+  tab-size: 2;
+}
+
+/* ─── Category colors (planets, badges). Mid-lightness so they read on dark and light themes. ─── */
+:root {
+  --cat-coding-agents: oklch(0.68 0.16 265);
+  --cat-llm-apis: oklch(0.7 0.15 195);
+  --cat-open-local-models: oklch(0.72 0.16 150);
+  --cat-agents-mcp: oklch(0.68 0.18 320);
+  --cat-ai-dev-infra: oklch(0.74 0.14 85);
+  --cat-image-video: oklch(0.68 0.18 25);
+  --cat-voice-audio: oklch(0.7 0.15 55);
+  --cat-design-ui-generators: oklch(0.7 0.15 230);
+}
+
 /* Subtle star field for the "galaxy" identity. */
 .starfield {
   background-image:
@@ -161,6 +204,43 @@
 
 .glow {
   background: radial-gradient(600px circle at 50% 0%, color-mix(in oklab, var(--accent) 18%, transparent), transparent 70%);
+}
+
+.planet-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: planet-pulse 2.2s ease-out infinite;
+}
+@keyframes planet-pulse {
+  0% { transform: scale(0.8); opacity: 0.9; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+.radar-sweep {
+  animation: radar-spin linear infinite;
+}
+@keyframes radar-spin {
+  to { transform: rotate(360deg); }
+}
+/* Each blip pings once per sweep; its delay matches its angle. */
+.radar-ping {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: radar-ping ease-out infinite;
+}
+@keyframes radar-ping {
+  0% { opacity: 0.7; transform: scale(0.6); }
+  18% { opacity: 0; transform: scale(2.4); }
+  100% { opacity: 0; transform: scale(2.4); }
+}
+
+@keyframes term-down {
+  from { transform: translateY(-24px); opacity: 0; }
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.98); }
 }
 
 @keyframes blink {

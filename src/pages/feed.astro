@@ -1,0 +1,22 @@
+---
+import Base from '@/layouts/Base.astro';
+import Header from '@/components/Header.astro';
+import SwipeDeck from '@/components/SwipeDeck.tsx';
+import { loadData } from '@/lib/data';
+
+const { cards } = await loadData();
+---
+
+<Base
+  title="Feed · ExploAI"
+  description="Swipe through new AI features, tips and free offers for developers. Save, skip or try each one."
+>
+  <div class="starfield glow min-h-dvh">
+    <Header />
+    <div class="mx-auto max-w-6xl px-5 pt-6">
+      <p class="font-mono text-sm text-muted"><span class="text-accent">$</span> explore feed --swipe</p>
+      <h1 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Swipe through what's new</h1>
+    </div>
+    <SwipeDeck client:load cards={cards} />
+  </div>
+</Base>

@@ -1,0 +1,24 @@
+---
+import Base from '@/layouts/Base.astro';
+import Header from '@/components/Header.astro';
+import GalaxyMap from '@/components/GalaxyMap.tsx';
+import { loadData } from '@/lib/data';
+
+const { tools, cards } = await loadData();
+// The map only needs card titles, not bodies or snippets.
+const mapCards = cards.map(({ id, title, type, toolId, publishedOn, isNew }) => ({ id, title, type, toolId, publishedOn, isNew }));
+---
+
+<Base
+  title="Galaxy Map · ExploAI"
+  description="Every AI tool for developers as a planet. Explore by galaxy, see what's new, and jump into each tool's cards."
+>
+  <div class="starfield min-h-dvh">
+    <Header />
+    <div class="mx-auto max-w-6xl px-5 pt-4 pb-3">
+      <p class="font-mono text-sm text-muted"><span class="text-accent">$</span> explore map --galaxies</p>
+      <h1 class="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">Galaxy Map</h1>
+    </div>
+    <GalaxyMap client:load tools={tools} cards={mapCards} />
+  </div>
+</Base>

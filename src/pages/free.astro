@@ -1,0 +1,26 @@
+---
+import Base from '@/layouts/Base.astro';
+import Header from '@/components/Header.astro';
+import FreeRadar from '@/components/FreeRadar.tsx';
+import { loadData } from '@/lib/data';
+
+const { tools, free } = await loadData();
+const toolsLite = tools.map(({ id, name, category }) => ({ id, name, category }));
+---
+
+<Base title="Free Radar: free AI tiers, credits and open models · ExploAI" description={`${free.length} free AI offers for developers: free tiers, open-source tools and student deals, each with the catch spelled out.`}>
+  <div class="starfield glow">
+    <Header />
+    <section class="mx-auto max-w-6xl px-5 pt-6 pb-6">
+      <p class="font-mono text-sm text-muted"><span class="text-green">$</span> free --scan --show-catch</p>
+      <h1 class="mt-2 text-3xl font-bold tracking-tight">Free Radar</h1>
+      <p class="mt-1 max-w-2xl text-muted">
+        Every free tier, open model and student deal we track. Each one tells you <span class="text-yellow">the catch</span>.
+        Limits change often, so check the source before you build on one.
+      </p>
+    </section>
+  </div>
+  <div class="mx-auto max-w-6xl px-5 pb-16">
+    <FreeRadar client:load offers={free} tools={toolsLite} />
+  </div>
+</Base>

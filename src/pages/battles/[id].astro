@@ -1,0 +1,53 @@
+---
+import Base from '@/layouts/Base.astro';
+import Header from '@/components/Header.astro';
+import BattleView from '@/components/BattleView.tsx';
+import { loadData } from '@/lib/data';
+import type { Battle } from '@/lib/schema';
+
+export async function getStaticPaths() {
+  const { battles } = await loadData();
+  return battles.map((battle) => ({ params: { id: battle.id }, props: { battle } }));
+}
+
+const { battle } = Astro.props as { battle: Battle };
+const { tools, battles } = await loadData();
+const toolsLite = tools.filter((t) => battle.tools.includes(t.id)).map(({ id, name, category }) => ({ id, name, category }));
+const names = battle.tools.map((id) => tools.find((t) => t.id === id)?.name ?? id);
+const others = battles.filter((b) => b.id !== battle.id);
+---
+
+<Base title={`${battle.title}: ${names.join(' vs ')} · ExploAI`} description={`${battle.job} ${names.join(' vs ')}, compared side by side. Pick your winner in each row.`}>
+  <div class="starfield glow">
+    <Header />
+    <section class="mx-auto max-w-6xl px-5 pt-6 pb-6">
+      <nav aria-label="Breadcrumb" class="font-mono text-sm text-muted">
+        <span class="text-red">⚔ </span><a href="/battles" class="hover:text-text">battles</a>/<span class="text-text">{battle.id}</span>
+      </nav>
+      <h1 class="mt-2 text-3xl font-bold tracking-tight">{battle.title}</h1>
+      <p class="mt-1 text-muted"><span class="font-mono text-xs text-accent-2">// the job:</span> {battle.job}</p>
+      <p class="mt-1 font-mono text-[11px] text-muted">
+        updated {battle.updatedAt}{battle.status === 'draft' && <span class="text-yellow"> · draft, not yet verified</span>}
+      </p>
+    </section>
+  </div>
+  <div class="mx-auto max-w-6xl px-5 pb-12">
+    <BattleView client:load battle={battle} tools={toolsLite} />
+
+    <section class="mt-12" aria-labelledby="more">
+      <h2 id="more" class="mb-3 font-mono text-sm text-muted"><span class="text-red">⚔</span> more battles</h2>
+      <ul class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          others.map((b) => (
+            <li>
+              <a href={`/battles/${b.id}`} class="block rounded-xl border border-border bg-surface p-3 transition hover:border-red/60">
+                <span class="font-medium">{b.title}</span>
+                <span class="mt-0.5 block truncate font-mono text-[11px] text-muted">{b.tools.join(' vs ')}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</Base>

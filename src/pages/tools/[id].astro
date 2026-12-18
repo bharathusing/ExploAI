@@ -1,0 +1,254 @@
+---
+import Base from '@/layouts/Base.astro';
+import Header from '@/components/Header.astro';
+import ToolTimeline from '@/components/ToolTimeline.tsx';
+import { Badge, ToolMark } from '@/components/ui.tsx';
+import { loadData } from '@/lib/data';
+import { CATEGORIES, CATEGORY_LABELS } from '@/lib/schema';
+import type { ToolView } from '@/lib/types';
+
+export async function getStaticPaths() {
+  const { tools } = await loadData();
+  return tools.map((tool) => ({ params: { id: tool.id }, props: { tool } }));
+}
+
+const { tool } = Astro.props as { tool: ToolView };
+const { tools, cards, free, battles } = await loadData();
+
+const toolCards = cards.filter((c) => c.toolId === tool.id);
+const offers = free.filter((f) => f.toolId === tool.id);
+const alts = tool.alternatives.map((id) => tools.find((t) => t.id === id)).filter((t): t is ToolView => !!t);
+const inBattles = battles.filter((b) => b.tools.includes(tool.id));
+const galaxyIndex = CATEGORIES.indexOf(tool.category) + 1;
+const lastNews = toolCards.find((c) => c.publishedOn)?.publishedOn;
+
+const links = [
+  { label: 'website', href: tool.url },
+  { label: 'docs', href: tool.docs },
+  { label: 'changelog', href: tool.changelog },
+  { label: 'github', href: tool.github },
+].filter((l): l is { label: string; href: string } => !!l.href);
+
+const stats = [
+  { k: 'cards', v: tool.cardCount },
+  { k: 'new · 30d', v: tool.newCount },
+  { k: 'free offers', v: tool.freeCount },
+  { k: 'last news', v: lastNews ?? '—' },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: tool.name,
+  description: tool.description,
+  applicationCategory: 'DeveloperApplication',
+  url: tool.url,
+  publisher: { '@type': 'Organization', name: tool.vendor },
+  ...(tool.pricing.freeTier ? { offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } } : {}),
+};
+---
+
+<Base
+  title={`${tool.name}: what's new, free tier and alternatives · ExploAI`}
+  description={`${tool.tagline} New features, real snippets, the free tier and how ${tool.name} compares.`}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <div class="starfield glow">
+    <Header />
+
+    <section class="mx-auto max-w-6xl px-5 pt-6 pb-8">
+      <nav aria-label="Breadcrumb" class="font-mono text-sm text-muted">
+        <span class="text-accent">~/</span><a href="/tools" class="hover:text-text">tools</a>/<span class="text-text">{tool.id}</span>
+      </nav>
+
+      <div class="mt-5 flex flex-col gap-6 lg:flex-row lg:items-start">
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-4">
+            <ToolMark name={tool.name} category={tool.category} size={56} />
+            <div class="min-w-0">
+              <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{tool.name}</h1>
+              <p class="mt-1 font-mono text-xs text-muted">
+                by {tool.vendor} ·
+                <a href={`/map?galaxy=${galaxyIndex}`} class="hover:underline" style={`color: var(--cat-${tool.category})`}>
+                  ● {CATEGORY_LABELS[tool.category]}
+                </a>
+              </p>
+            </div>
+          </div>
+          <p class="mt-5 text-lg text-balance">{tool.tagline}</p>
+          <p class="mt-2 max-w-2xl text-muted">{tool.description}</p>
+
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            <Badge kind={tool.pricing.freeTier ? 'free' : 'paid'}>{tool.pricing.model}</Badge>
+            {tool.pricing.freeTier && tool.pricing.model !== 'free' && <Badge kind="free">free tier</Badge>}
+            {tool.openSource && tool.pricing.model !== 'open-source' && <Badge kind="open-source">open source</Badge>}
+            {tool.platforms.map((p) => <Badge kind="platform">{p}</Badge>)}
+            {tool.status === 'draft' && <Badge kind="beta">draft</Badge>}
+          </div>
+          {tool.pricing.note && <p class="mt-2 font-mono text-xs text-muted"># {tool.pricing.note}</p>}
+
+          <div class="mt-6 flex flex-wrap gap-2 font-mono text-xs">
+            {
+              tool.cardCount > 0 && (
+                <a href={`/feed?tool=${tool.id}`} class="rounded-lg bg-accent px-3.5 py-2 font-semibold text-bg transition hover:brightness-110">
+                  ⇄ swipe its {tool.cardCount} cards
+                </a>
+              )
+            }
+            <a href={`/map?tool=${tool.id}`} class="rounded-lg border border-border bg-surface px-3.5 py-2 transition hover:border-accent">
+              ◎ see on map
+            </a>
+            <button
+              type="button"
+              data-term-run={`open ${tool.id}`}
+              class="rounded-lg border border-border bg-surface px-3.5 py-2 transition hover:border-accent"
+            >
+              &gt;_ open in terminal
+            </button>
+            {
+              alts[0] && (
+                <a href={`/compare?tools=${tool.id},${alts[0].id}`} class="rounded-lg border border-border bg-surface px-3.5 py-2 transition hover:border-accent">
+                  ± diff vs {alts[0].name}
+                </a>
+              )
+            }
+          </div>
+        </div>
+
+        <aside class="w-full shrink-0 lg:w-72">
+          <dl class="grid grid-cols-2 gap-2">
+            {
+              stats.map((s) => (
+                <div class="rounded-xl border border-border bg-surface p-3">
+                  <dt class="font-mono text-[11px] text-muted">{s.k}</dt>
+                  <dd class:list={['mt-0.5 font-bold tabular-nums', typeof s.v === 'number' ? 'text-xl' : 'pt-1 font-mono text-sm']}>{s.v}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <ul class="mt-3 space-y-1 rounded-xl border border-border bg-surface p-3 font-mono text-xs">
+            {
+              links.map((l) => (
+                <li>
+                  <a href={l.href} target="_blank" rel="noopener" class="flex justify-between text-muted hover:text-accent">
+                    <span>{l.label}</span>
+                    <span>↗</span>
+                  </a>
+                </li>
+              ))
+            }
+            <li>
+              <a href={tool.editUrl} target="_blank" rel="noopener" class="flex justify-between text-muted hover:text-accent">
+                <span>✎ edit this tool's JSON</span><span>↗</span>
+              </a>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <div class="mx-auto grid max-w-6xl gap-10 px-5 pb-16 lg:grid-cols-[1fr_18rem]">
+    <section aria-labelledby="log">
+      <h2 id="log" class="mb-4 font-mono text-sm text-muted">
+        <span class="text-accent">$</span> git log --oneline {tool.id}
+      </h2>
+      <ToolTimeline client:visible cards={toolCards} />
+    </section>
+
+    <div class="space-y-8">
+      {
+        offers.length > 0 && (
+          <section aria-labelledby="free">
+            <h2 id="free" class="mb-3 font-mono text-sm text-muted">
+              <span class="text-green">$</span> free --tool {tool.id}
+            </h2>
+            <ul class="space-y-2">
+              {offers.map((f) => (
+                <li class="rounded-xl border border-green/30 bg-surface p-3">
+                  <p class="font-mono text-[10px] tracking-wide text-green uppercase">{f.kind}</p>
+                  <p class="mt-1 text-sm">{f.offer}</p>
+                  <details class="mt-2 text-xs text-muted">
+                    <summary class="cursor-pointer font-mono text-yellow">what's the catch?</summary>
+                    <p class="mt-1">{f.catch}</p>
+                  </details>
+                </li>
+              ))}
+            </ul>
+            <a href={`/free?q=${tool.id}`} class="mt-2 inline-block font-mono text-xs text-accent hover:underline">
+              all free offers on the radar →
+            </a>
+          </section>
+        )
+      }
+
+      {
+        alts.length > 0 && (
+          <section aria-labelledby="alts">
+            <h2 id="alts" class="mb-3 font-mono text-sm text-muted">
+              <span class="text-accent">$</span> diff {tool.id} …
+            </h2>
+            <ul class="space-y-1.5">
+              {alts.map((a) => (
+                <li class="flex items-center gap-2 rounded-lg border border-border bg-surface px-2.5 py-2">
+                  <ToolMark name={a.name} category={a.category} size={26} />
+                  <a href={`/tools/${a.id}`} class="min-w-0 flex-1 truncate text-sm hover:text-accent">
+                    {a.name}
+                  </a>
+                  <a
+                    href={`/compare?tools=${tool.id},${a.id}`}
+                    class="rounded border border-border px-1.5 py-0.5 font-mono text-[11px] text-muted hover:border-accent hover:text-accent"
+                    title={`Compare ${tool.name} and ${a.name}`}
+                  >
+                    ± diff
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        inBattles.length > 0 && (
+          <section aria-labelledby="battles">
+            <h2 id="battles" class="mb-3 font-mono text-sm text-muted">
+              <span class="text-red">⚔</span> battles
+            </h2>
+            <ul class="space-y-1.5">
+              {inBattles.map((b) => (
+                <li>
+                  <a href={`/battles/${b.id}`} class="block rounded-lg border border-border bg-surface px-3 py-2 transition hover:border-accent">
+                    <span class="text-sm font-medium">{b.title}</span>
+                    <span class="block truncate font-mono text-[11px] text-muted">{b.tools.length} tools · {b.job}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      {
+        tool.tags.length > 0 && (
+          <section aria-labelledby="tags">
+            <h2 id="tags" class="mb-2 font-mono text-sm text-muted">tags</h2>
+            <p class="flex flex-wrap gap-1.5 font-mono text-xs">
+              {tool.tags.map((t) => (
+                <a href={`/search?q=${t}`} class="rounded-md bg-surface-2 px-2 py-0.5 text-muted hover:text-accent">
+                  #{t}
+                </a>
+              ))}
+            </p>
+          </section>
+        )
+      }
+    </div>
+  </div>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-term-run]').forEach((el) =>
+    el.addEventListener('click', () => window.dispatchEvent(new CustomEvent('aix:terminal-run', { detail: el.dataset.termRun }))),
+  );
+</script>

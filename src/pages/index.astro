@@ -1,23 +1,23 @@
 ---
 import Base from '@/layouts/Base.astro';
-import ThemeSwitcher from '@/components/ThemeSwitcher.tsx';
-import TerminalHero from '@/components/TerminalHero.tsx';
+import Header from '@/components/Header.astro';
+import Terminal from '@/components/Terminal.tsx';
 
 const features = [
-  { icon: '🪐', name: 'Galaxy Map', desc: 'Every AI tool is a planet. New updates glow.', key: 'G M' },
-  { icon: '🃏', name: 'Swipe Cards', desc: 'New features as cards. Save, skip or try it.', key: 'J / K' },
-  { icon: '📡', name: 'Free Radar', desc: 'Free tiers, credits, open models, and the catch.', key: 'G F' },
-  { icon: '⚔️', name: 'Battle Cards', desc: 'Split-pane comparisons for a real job.', key: 'G B' },
-  { icon: '⌘', name: 'Command Palette', desc: 'Jump to anything from one box.', key: 'Ctrl K' },
-  { icon: '>_', name: 'Terminal Mode', desc: 'Explore everything from a CLI. Like above.', key: '`' },
+  { icon: '🪐', name: 'Galaxy Map', desc: 'Every AI tool is a planet. New updates glow.', key: 'G M', href: '/map', live: true },
+  { icon: '🃏', name: 'Swipe Cards', desc: 'New features as cards. Save, skip or try it.', key: 'G F', href: '/feed', live: true },
+  { icon: '⌘', name: 'Command Palette', desc: 'Jump to any tool, card or action from one box.', key: 'Ctrl K', live: true, palette: true },
+  { icon: '📡', name: 'Free Radar', desc: 'Free tiers, credits, open models, and the catch.', key: 'G R', href: '/free', live: true },
+  { icon: '⚔️', name: 'Battle Cards', desc: 'Pick your winner per row, then see our verdict.', key: 'G B', href: '/battles', live: true },
+  { icon: '>_', name: 'Terminal Mode', desc: 'A real CLI over the whole site. Press ` anywhere.', key: '`', href: '/terminal', live: true },
 ];
 
 const log = [
   { hash: 'done', msg: 'phase 0: project setup, themes, terminal teaser', status: 'done' },
-  { hash: 'wip', msg: 'phase 1: content schema + seed tools & cards → /content', status: 'wip', href: '/content' },
-  { hash: '—', msg: 'phase 2: galaxy map, swipe deck, ⌘K, shortcuts', status: 'todo' },
-  { hash: '—', msg: 'phase 3: tool pages, free radar, battles, search', status: 'todo' },
-  { hash: '—', msg: 'phase 4: my stack, XP, streaks, badges', status: 'todo' },
+  { hash: 'done', msg: 'phase 1: content schema + seed tools & cards → /content', status: 'done', href: '/content' },
+  { hash: 'done', msg: 'phase 2: galaxy map, swipe deck, ⌘K, shortcuts, terminal mode → /map', status: 'done', href: '/map' },
+  { hash: 'done', msg: 'phase 3: tool pages, free radar, battles, compare, search → /tools', status: 'done', href: '/tools' },
+  { hash: 'next', msg: 'phase 4: my stack, XP, streaks, badges', status: 'wip' },
   { hash: '—', msg: 'phase 5: PWA, share cards, a11y, performance', status: 'todo' },
   { hash: '—', msg: 'phase 6: launch 🚀', status: 'todo' },
 ];
@@ -25,14 +25,7 @@ const log = [
 
 <Base>
   <div class="starfield glow relative">
-    <header class="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
-      <a href="/" class="flex items-center gap-2.5 font-mono text-sm font-semibold tracking-tight">
-        <img src="/favicon.svg" alt="" width="28" height="28" class="rounded-lg" />
-        <span>ai<span class="text-accent">/</span>explore</span>
-        <span class="rounded-full border border-border px-2 py-0.5 text-[10px] font-normal text-muted">pre-alpha</span>
-      </a>
-      <ThemeSwitcher client:load />
-    </header>
+    <Header />
 
     <section class="mx-auto grid max-w-6xl items-center gap-10 px-5 pt-10 pb-20 lg:grid-cols-[1fr_1.15fr] lg:pt-16">
       <div>
@@ -47,47 +40,64 @@ const log = [
         </p>
         <div class="mt-7 flex flex-wrap gap-3 font-mono text-sm">
           <a
-            href="#terminal"
+            href="/map"
             class="rounded-lg bg-accent px-4 py-2.5 font-semibold text-bg transition hover:opacity-90"
           >
-            $ try the terminal
+            $ explore the map
           </a>
           <a
-            href="#roadmap"
+            href="/feed"
             class="rounded-lg border border-border bg-surface px-4 py-2.5 text-text transition hover:border-accent"
           >
-            git log --roadmap
+            swipe the feed
           </a>
+
         </div>
         <p class="mt-6 hidden text-xs text-muted sm:block">
-          Tip: press <kbd>Alt</kbd> + <kbd>T</kbd> to cycle themes.
+          Tip: <kbd>Ctrl</kbd> + <kbd>K</kbd> to jump anywhere, <kbd>`</kbd> for the terminal, <kbd>?</kbd> for all shortcuts.
         </p>
       </div>
 
       <div id="terminal" class="scroll-mt-20">
-        <TerminalHero client:load />
+        <Terminal client:load mode="embed" boot />
       </div>
     </section>
   </div>
 
   <section class="mx-auto max-w-6xl px-5 py-16" aria-labelledby="coming">
     <h2 id="coming" class="font-mono text-sm text-muted">
-      <span class="text-accent">~/</span>coming-in-v1
+      <span class="text-accent">~/</span>features
     </h2>
     <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {
-        features.map((f) => (
-          <li class="group rounded-xl border border-border bg-surface p-5 transition hover:-translate-y-0.5 hover:border-accent">
-            <div class="flex items-start justify-between">
-              <span class="grid h-10 w-10 place-items-center rounded-lg bg-surface-2 font-mono text-lg" aria-hidden="true">
-                {f.icon}
-              </span>
-              <kbd class="opacity-60 transition group-hover:opacity-100">{f.key}</kbd>
-            </div>
-            <h3 class="mt-4 font-semibold">{f.name}</h3>
-            <p class="mt-1 text-sm text-muted">{f.desc}</p>
-          </li>
-        ))
+        features.map((f) => {
+          const Tag = f.href ? 'a' : f.palette ? 'button' : 'div';
+          return (
+            <li>
+              <Tag
+                href={f.href}
+                type={f.palette ? 'button' : undefined}
+                data-open-palette={f.palette ? '' : undefined}
+                class:list={[
+                  'group block h-full w-full rounded-xl border border-border bg-surface p-5 text-left transition',
+                  f.live ? 'hover:-translate-y-0.5 hover:border-accent' : 'opacity-60',
+                ]}
+              >
+                <div class="flex items-start justify-between">
+                  <span class="grid h-10 w-10 place-items-center rounded-lg bg-surface-2 font-mono text-lg" aria-hidden="true">
+                    {f.icon}
+                  </span>
+                  <kbd class="opacity-60 transition group-hover:opacity-100">{f.key}</kbd>
+                </div>
+                <h3 class="mt-4 font-semibold">
+                  {f.name}
+                  {f.live && <span class="ml-1 font-mono text-[10px] text-green">● live</span>}
+                </h3>
+                <p class="mt-1 text-sm text-muted">{f.desc}</p>
+              </Tag>
+            </li>
+          );
+        })
       }
     </ul>
   </section>

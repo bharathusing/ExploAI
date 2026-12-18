@@ -1,0 +1,25 @@
+---
+import Base from '@/layouts/Base.astro';
+import Header from '@/components/Header.astro';
+import ToolIndex from '@/components/ToolIndex.tsx';
+import { loadData } from '@/lib/data';
+
+const { tools } = await loadData();
+const slim = tools.map(({ id, name, category, tagline, vendor, tags, openSource, pricing, cardCount, newCount, freeCount }) => ({
+  id, name, category, tagline, vendor, tags, openSource, pricing, cardCount, newCount, freeCount,
+}));
+---
+
+<Base title="All AI tools for developers · ExploAI" description={`${tools.length} AI tools for developers: coding agents, LLM APIs, local models, MCP and more. Filter by free tier and open source.`}>
+  <div class="starfield glow">
+    <Header />
+    <section class="mx-auto max-w-6xl px-5 pt-6 pb-4">
+      <p class="font-mono text-sm text-muted"><span class="text-accent">$</span> ls ~/tools --all</p>
+      <h1 class="mt-2 text-3xl font-bold tracking-tight">{tools.length} tools</h1>
+      <p class="mt-1 text-muted">Every tool gets a page with its latest changes, free offers and alternatives.</p>
+    </section>
+  </div>
+  <div class="mx-auto max-w-6xl px-5 pb-16">
+    <ToolIndex client:load tools={slim} />
+  </div>
+</Base>

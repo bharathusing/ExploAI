@@ -34,15 +34,26 @@ export default function StatusBar() {
           </svg>
           main
         </span>
-        <span>phase-1 · content</span>
+        <span>phase-3 · explore</span>
         <span className="hidden sm:inline">
           <span className={online ? 'text-green' : 'text-yellow'}>●</span> {online ? 'online' : 'offline'}
         </span>
       </div>
       <div className="flex items-center gap-4">
-        <span className="hidden sm:inline">
-          <kbd>Ctrl</kbd> <kbd>K</kbd> soon
-        </span>
+        <button
+          type="button"
+          className="hidden hover:text-text sm:inline"
+          onClick={() => window.dispatchEvent(new CustomEvent('aix:palette-open'))}
+        >
+          <kbd>Ctrl K</kbd> search
+        </button>
+        <button
+          type="button"
+          className="hidden hover:text-text sm:inline"
+          onClick={() => window.dispatchEvent(new CustomEvent('aix:shortcuts-open'))}
+        >
+          <kbd>?</kbd> keys
+        </button>
         <span>{themeLabel(theme)}</span>
         <span className="hidden sm:inline">UTF-8</span>
       </div>

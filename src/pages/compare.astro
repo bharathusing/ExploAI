@@ -1,0 +1,33 @@
+---
+import Base from '@/layouts/Base.astro';
+import Header from '@/components/Header.astro';
+import CompareView from '@/components/CompareView.tsx';
+import { loadData } from '@/lib/data';
+
+const { tools, cards, free, battles } = await loadData();
+const compareTools = tools.map((t) => {
+  const latest = cards.find((c) => c.toolId === t.id);
+  return {
+    id: t.id, name: t.name, category: t.category, tagline: t.tagline, vendor: t.vendor, pricing: t.pricing,
+    openSource: t.openSource, platforms: t.platforms, stacks: t.stacks, tags: t.tags, alternatives: t.alternatives,
+    cardCount: t.cardCount,
+    offers: free.filter((f) => f.toolId === t.id).map((f) => f.offer),
+    latest: latest ? { id: latest.id, title: latest.title, date: latest.publishedOn } : undefined,
+  };
+});
+const battleRefs = battles.map(({ id, title, tools }) => ({ id, title, tools }));
+---
+
+<Base title="Compare AI tools side by side · ExploAI" description="Pick any AI developer tools and diff them: pricing, free tier, open source, platforms and latest news.">
+  <div class="starfield glow">
+    <Header />
+    <section class="mx-auto max-w-6xl px-5 pt-6 pb-6">
+      <p class="font-mono text-sm text-muted"><span class="text-accent">$</span> git diff --tools</p>
+      <h1 class="mt-2 text-3xl font-bold tracking-tight">Compare</h1>
+      <p class="mt-1 text-muted">Pick 2–4 tools. Rows that differ are marked <span class="font-mono text-yellow">±</span>. The URL is shareable.</p>
+    </section>
+  </div>
+  <div class="mx-auto max-w-6xl px-5 pb-16">
+    <CompareView client:load tools={compareTools} battles={battleRefs} />
+  </div>
+</Base>

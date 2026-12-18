@@ -75,7 +75,7 @@ Every item answers three questions: **What is it? Why should a developer care? H
 | 6 | **Battle Cards** | Side-by-side comparisons (e.g. coding agents) for a specific job. |
 | 7 | **My Stack** | Pick your languages/frameworks/tools during onboarding. Feed and map are ranked by it. Saved cards live here. Stored in localStorage. |
 | 8 | **Streaks & XP** | XP for swiping, trying and completing challenges. Daily streak. Badges. All local in v1. |
-| 9 | **Search** | Instant in-browser search (Pagefind). |
+| 9 | **Search** | Instant in-browser search over the open JSON feed (`/api/explore.json`), plus ⌘K. No extra dependency; Pagefind stays an option if content grows large. |
 | 10 | **Share cards** | Each card/tool has a nice preview image for X, LinkedIn and WhatsApp. |
 | 11 | **PWA** | Installable on phone, works offline for already-loaded content. |
 | 12 | **Dev themes, accessible, fast** | Dark, light and dev themes (Tokyo Night, Dracula, …). Lighthouse 90+. |

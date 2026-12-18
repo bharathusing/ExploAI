@@ -1,0 +1,21 @@
+---
+import Base from '@/layouts/Base.astro';
+import Header from '@/components/Header.astro';
+import Terminal from '@/components/Terminal.tsx';
+---
+
+<Base
+  title="Terminal · ExploAI"
+  description="Explore AI tools, cards, free offers and comparisons from a real command line. Tab completion, history and pipes included."
+>
+  <div class="starfield glow min-h-dvh">
+    <Header />
+    <div class="mx-auto max-w-6xl px-5 pt-4 pb-3">
+      <p class="font-mono text-sm text-muted"><span class="text-accent">$</span> exec explo-sh</p>
+      <h1 class="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">Terminal Mode</h1>
+    </div>
+    <div class="mx-auto max-w-6xl px-5 pb-12">
+      <Terminal client:load mode="page" />
+    </div>
+  </div>
+</Base>

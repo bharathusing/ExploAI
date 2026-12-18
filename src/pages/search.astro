@@ -1,0 +1,16 @@
+---
+import Base from '@/layouts/Base.astro';
+import Header from '@/components/Header.astro';
+import SearchPage from '@/components/SearchPage.tsx';
+---
+
+<Base title="Search · ExploAI" description="Search every AI tool, feature card, free offer and battle on ExploAI.">
+  <div class="starfield glow min-h-dvh">
+    <Header />
+    <section class="mx-auto max-w-3xl px-5 pt-6 pb-16">
+      <p class="font-mono text-sm text-muted"><span class="text-accent">$</span> search --everything</p>
+      <h1 class="mt-2 mb-5 text-3xl font-bold tracking-tight">Search</h1>
+      <SearchPage client:load />
+    </section>
+  </div>
+</Base>
