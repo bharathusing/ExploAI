@@ -4,7 +4,7 @@ import Header from '@/components/Header.astro';
 import ToolTimeline from '@/components/ToolTimeline.tsx';
 import { Badge, ToolMark } from '@/components/ui.tsx';
 import { loadData } from '@/lib/data';
-import { CATEGORIES, CATEGORY_LABELS } from '@/lib/schema';
+import { CATEGORIES, CATEGORY_HINTS, CATEGORY_LABELS, PLATFORM_HINTS } from '@/lib/constants';
 import type { ToolView } from '@/lib/types';
 
 export async function getStaticPaths() {
@@ -30,8 +30,8 @@ const links = [
 ].filter((l): l is { label: string; href: string } => !!l.href);
 
 const stats = [
-  { k: 'cards', v: tool.cardCount },
-  { k: 'new · 30d', v: tool.newCount },
+  { k: 'updates', v: tool.cardCount },
+  { k: 'new this month', v: tool.newCount },
   { k: 'free offers', v: tool.freeCount },
   { k: 'last news', v: lastNews ?? '—' },
 ];
@@ -57,8 +57,9 @@ const jsonLd = {
     <Header />
 
     <section class="mx-auto max-w-6xl px-5 pt-6 pb-8">
-      <nav aria-label="Breadcrumb" class="font-mono text-sm text-muted">
-        <span class="text-accent">~/</span><a href="/tools" class="hover:text-text">tools</a>/<span class="text-text">{tool.id}</span>
+      <nav aria-label="Breadcrumb" class="text-sm text-muted">
+        <a href="/tools" class="simple-only hover:text-text">← All tools</a>
+        <span class="dev-only font-mono"><span class="text-accent">~/</span><a href="/tools" class="hover:text-text">tools</a>/<span class="text-text">{tool.id}</span></span>
       </nav>
 
       <div class="mt-5 flex flex-col gap-6 lg:flex-row lg:items-start">
@@ -77,38 +78,41 @@ const jsonLd = {
           </div>
           <p class="mt-5 text-lg text-balance">{tool.tagline}</p>
           <p class="mt-2 max-w-2xl text-muted">{tool.description}</p>
+          <p class="simple-only mt-3 max-w-2xl rounded-lg border-l-2 bg-surface/60 px-3 py-2 text-sm" style={`border-color: var(--cat-${tool.category})`}>
+            <span class="font-semibold">{CATEGORY_LABELS[tool.category]}:</span> {CATEGORY_HINTS[tool.category]}
+          </p>
 
           <div class="mt-4 flex flex-wrap gap-1.5">
             <Badge kind={tool.pricing.freeTier ? 'free' : 'paid'}>{tool.pricing.model}</Badge>
             {tool.pricing.freeTier && tool.pricing.model !== 'free' && <Badge kind="free">free tier</Badge>}
             {tool.openSource && tool.pricing.model !== 'open-source' && <Badge kind="open-source">open source</Badge>}
-            {tool.platforms.map((p) => <Badge kind="platform">{p}</Badge>)}
-            {tool.status === 'draft' && <Badge kind="beta">draft</Badge>}
+            {tool.platforms.map((p) => <span title={PLATFORM_HINTS[p]} class="cursor-help"><Badge kind="platform">{p}</Badge></span>)}
+            {tool.status === 'draft' && <span title="Written from official sources but not yet double-checked by a person." class="cursor-help"><Badge kind="beta">not yet fact-checked</Badge></span>}
           </div>
           {tool.pricing.note && <p class="mt-2 font-mono text-xs text-muted"># {tool.pricing.note}</p>}
 
-          <div class="mt-6 flex flex-wrap gap-2 font-mono text-xs">
+                <div class="mt-6 flex flex-wrap gap-2 text-sm">
             {
               tool.cardCount > 0 && (
                 <a href={`/feed?tool=${tool.id}`} class="rounded-lg bg-accent px-3.5 py-2 font-semibold text-bg transition hover:brightness-110">
-                  ⇄ swipe its {tool.cardCount} cards
+                  ✨ See {tool.cardCount} update{tool.cardCount > 1 ? 's' : ''}
                 </a>
               )
             }
             <a href={`/map?tool=${tool.id}`} class="rounded-lg border border-border bg-surface px-3.5 py-2 transition hover:border-accent">
-              ◎ see on map
+              🪐 See on map
             </a>
             <button
               type="button"
               data-term-run={`open ${tool.id}`}
-              class="rounded-lg border border-border bg-surface px-3.5 py-2 transition hover:border-accent"
+              class="dev-only rounded-lg border border-border bg-surface px-3.5 py-2 transition hover:border-accent"
             >
               &gt;_ open in terminal
             </button>
             {
               alts[0] && (
                 <a href={`/compare?tools=${tool.id},${alts[0].id}`} class="rounded-lg border border-border bg-surface px-3.5 py-2 transition hover:border-accent">
-                  ± diff vs {alts[0].name}
+                  ⚖️ Compare with {alts[0].name}
                 </a>
               )
             }
@@ -137,7 +141,7 @@ const jsonLd = {
                 </li>
               ))
             }
-            <li>
+            <li class="dev-only">
               <a href={tool.editUrl} target="_blank" rel="noopener" class="flex justify-between text-muted hover:text-accent">
                 <span>✎ edit this tool's JSON</span><span>↗</span>
               </a>
@@ -149,9 +153,10 @@ const jsonLd = {
   </div>
 
   <div class="mx-auto grid max-w-6xl gap-10 px-5 pb-16 lg:grid-cols-[1fr_18rem]">
-    <section aria-labelledby="log">
+    <section aria-labelledby="log" class="min-w-0">
       <h2 id="log" class="mb-4 font-mono text-sm text-muted">
-        <span class="text-accent">$</span> git log --oneline {tool.id}
+        <span class="dev-only"><span class="text-accent">$</span> git log --oneline {tool.id}</span>
+        <span class="simple-only text-lg font-semibold text-text">What's new in {tool.name}</span>
       </h2>
       <ToolTimeline client:visible cards={toolCards} />
     </section>
@@ -161,7 +166,8 @@ const jsonLd = {
         offers.length > 0 && (
           <section aria-labelledby="free">
             <h2 id="free" class="mb-3 font-mono text-sm text-muted">
-              <span class="text-green">$</span> free --tool {tool.id}
+              <span class="dev-only"><span class="text-green">$</span> free --tool {tool.id}</span>
+              <span class="simple-only font-semibold text-text">🎁 Free ways to use it</span>
             </h2>
             <ul class="space-y-2">
               {offers.map((f) => (
@@ -176,7 +182,7 @@ const jsonLd = {
               ))}
             </ul>
             <a href={`/free?q=${tool.id}`} class="mt-2 inline-block font-mono text-xs text-accent hover:underline">
-              all free offers on the radar →
+              see all free AI tools →
             </a>
           </section>
         )
@@ -186,7 +192,8 @@ const jsonLd = {
         alts.length > 0 && (
           <section aria-labelledby="alts">
             <h2 id="alts" class="mb-3 font-mono text-sm text-muted">
-              <span class="text-accent">$</span> diff {tool.id} …
+              <span class="dev-only"><span class="text-accent">$</span> diff {tool.id} …</span>
+              <span class="simple-only font-semibold text-text">Similar tools</span>
             </h2>
             <ul class="space-y-1.5">
               {alts.map((a) => (
@@ -200,7 +207,7 @@ const jsonLd = {
                     class="rounded border border-border px-1.5 py-0.5 font-mono text-[11px] text-muted hover:border-accent hover:text-accent"
                     title={`Compare ${tool.name} and ${a.name}`}
                   >
-                    ± diff
+                    compare
                   </a>
                 </li>
               ))}
@@ -213,7 +220,7 @@ const jsonLd = {
         inBattles.length > 0 && (
           <section aria-labelledby="battles">
             <h2 id="battles" class="mb-3 font-mono text-sm text-muted">
-              <span class="text-red">⚔</span> battles
+              <span class="font-semibold text-text">⚖️ Head-to-head</span>
             </h2>
             <ul class="space-y-1.5">
               {inBattles.map((b) => (
@@ -232,7 +239,7 @@ const jsonLd = {
       {
         tool.tags.length > 0 && (
           <section aria-labelledby="tags">
-            <h2 id="tags" class="mb-2 font-mono text-sm text-muted">tags</h2>
+            <h2 id="tags" class="mb-2 text-sm font-semibold text-muted">Topics</h2>
             <p class="flex flex-wrap gap-1.5 font-mono text-xs">
               {tool.tags.map((t) => (
                 <a href={`/search?q=${t}`} class="rounded-md bg-surface-2 px-2 py-0.5 text-muted hover:text-accent">

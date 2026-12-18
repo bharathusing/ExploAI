@@ -129,15 +129,16 @@ export default function BattleView({ battle, tools }: { battle: Battle; tools: T
       <div className="overflow-x-auto rounded-xl border border-border">
         <div className="min-w-fit">
           <div className="grid border-b border-border bg-surface-2/60" style={grid}>
-            <div className="px-3 py-3 font-mono text-[11px] text-muted">
-              <kbd>J</kbd>/<kbd>K</kbd> row · <kbd>1</kbd>–<kbd>{cols.length}</kbd> pick
+            <div className="px-3 py-3 text-[11px] text-muted">
+              <span className="dev-only font-mono"><kbd>J</kbd>/<kbd>K</kbd> row · <kbd>1</kbd>–<kbd>{cols.length}</kbd> pick</span>
+              <span className="simple-only">Tap the better one in each row</span>
             </div>
             {cols.map((t, c) => (
               <a key={t.id} href={`/tools/${t.id}`} className="flex items-center gap-2 border-l border-border px-3 py-3 hover:bg-surface">
                 <ToolMark name={t.name} category={t.category} size={28} />
                 <span className="min-w-0">
                   <span className="block truncate text-sm font-semibold">{t.name}</span>
-                  <span className="font-mono text-[10px] text-muted">key {c + 1}</span>
+                  <span className="dev-only font-mono text-[10px] text-muted">key {c + 1}</span>
                 </span>
               </a>
             ))}
@@ -186,18 +187,19 @@ export default function BattleView({ battle, tools }: { battle: Battle; tools: T
 
       {revealed ? (
         <div className="mt-5 rounded-xl border border-green/40 bg-surface p-4">
-          <p className="font-mono text-xs text-green">$ cat verdict.md</p>
+          <p className="font-mono text-xs text-green"><span className="dev-only">$ cat verdict.md</span><span className="simple-only font-sans font-semibold">Our verdict</span></p>
           <p className="mt-2">{battle.verdict}</p>
           {editorWins > 0 && picked > 0 && (
             <p className="mt-3 font-mono text-xs text-muted">
               you agreed with us on <span className="text-text">{agree}</span> of {editorWins} rows where we picked a winner.
-              {agree === editorWins ? ' great minds.' : agree === 0 ? ' bold. tell us why on GitHub.' : ''}
+              {agree === editorWins ? ' Great minds think alike!' : agree === 0 ? ' Bold choices!' : ''}
             </p>
           )}
         </div>
       ) : (
         <p className="mt-5 rounded-xl border border-dashed border-border p-4 text-center font-mono text-xs text-muted">
-          pick a winner in each row, then press <kbd>V</kbd> to see if you agree with our verdict
+          <span className="simple-only">Tap your favourite in each row, then tap "reveal our verdict" to see if you agree with us.</span>
+          <span className="dev-only">pick a winner in each row, then press <kbd>V</kbd> to see if you agree with our verdict</span>
         </p>
       )}
     </div>

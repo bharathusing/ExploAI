@@ -75,7 +75,8 @@ export default function Terminal({
 
   useEffect(() => {
     setHistory(readHistory());
-    loadData(); // warm the cache
+    // Warm the data cache only for developers; Simple mode loads it on the first command.
+    if (document.documentElement.dataset.mode === 'dev') loadData();
   }, []);
 
   // Boot animation (home page). Any key or click skips it.

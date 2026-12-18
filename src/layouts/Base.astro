@@ -4,6 +4,7 @@ import StatusBar from '@/components/StatusBar.tsx';
 import Toaster from '@/components/Toaster.tsx';
 import CommandPalette from '@/components/CommandPalette.tsx';
 import TerminalOverlay from '@/components/TerminalOverlay.tsx';
+import Welcome from '@/components/Welcome.tsx';
 import { loadPaletteItems } from '@/lib/data';
 
 interface Props {
@@ -21,7 +22,7 @@ const paletteItems = await loadPaletteItems();
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-mode="simple">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -48,6 +49,10 @@ const paletteItems = await loadPaletteItems();
           theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
         }
         document.documentElement.dataset.theme = theme;
+        // Simple mode unless the visitor chose Developer mode.
+        let mode = null;
+        try { mode = localStorage.getItem('aix:mode'); } catch {}
+        document.documentElement.dataset.mode = mode === 'dev' ? 'dev' : 'simple';
       })();
     </script>
   </head>
@@ -62,6 +67,7 @@ const paletteItems = await loadPaletteItems();
     </main>
     <CommandPalette client:load items={paletteItems} />
     <TerminalOverlay client:load />
+    <Welcome client:load />
     <Toaster client:load />
     <StatusBar client:load />
   </body>

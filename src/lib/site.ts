@@ -9,9 +9,9 @@ export const editUrl = (collection: 'tools' | 'cards' | 'free' | 'battles', id: 
 export const NEW_WINDOW_DAYS = 30;
 
 export const NAV = [
-  { href: '/map', label: 'Map', keys: 'G M' },
-  { href: '/feed', label: 'Feed', keys: 'G F' },
-  { href: '/free', label: 'Free', keys: 'G R' },
-  { href: '/battles', label: 'Battles', keys: 'G B' },
-  { href: '/terminal', label: 'Terminal', keys: '`' },
+  { href: '/feed', label: "What's new", short: 'New', keys: 'G F' },
+  { href: '/map', label: 'Explore', short: 'Explore', keys: 'G M' },
+  { href: '/free', label: 'Free tools', short: 'Free', keys: 'G R' },
+  { href: '/battles', label: 'Compare', short: 'Compare', keys: 'G B' },
+  { href: '/terminal', label: 'Terminal', short: 'Term', keys: '`', devOnly: true },
 ] as const;

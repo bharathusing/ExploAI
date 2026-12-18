@@ -11,13 +11,14 @@ const mapCards = cards.map(({ id, title, type, toolId, publishedOn, isNew }) => 
 
 <Base
   title="Galaxy Map · ExploAI"
-  description="Every AI tool for developers as a planet. Explore by galaxy, see what's new, and jump into each tool's cards."
+  description="Every AI tool as a planet. Explore by galaxy, see what's new, and jump into each tool's cards."
 >
   <div class="starfield min-h-dvh">
     <Header />
     <div class="mx-auto max-w-6xl px-5 pt-4 pb-3">
-      <p class="font-mono text-sm text-muted"><span class="text-accent">$</span> explore map --galaxies</p>
+      <p class="dev-only font-mono text-sm text-muted"><span class="text-accent">$</span> explore map --galaxies</p>
       <h1 class="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">Galaxy Map</h1>
+      <p class="simple-only mt-1 text-sm text-muted">Every dot is an AI tool, grouped by what it does. Tap a dot to learn about it. Glowing dots have news.</p>
     </div>
     <GalaxyMap client:load tools={tools} cards={mapCards} />
   </div>

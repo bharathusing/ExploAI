@@ -2,23 +2,35 @@
 import Base from '@/layouts/Base.astro';
 import Header from '@/components/Header.astro';
 import Terminal from '@/components/Terminal.tsx';
+import { loadData } from '@/lib/data';
+
+const { tools, cards, free } = await loadData();
+const newCount = cards.filter((c) => c.isNew).length;
+
+// Big, plain choices for Simple mode.
+const paths = [
+  { icon: '✨', title: "See what's new", desc: `${newCount} fresh updates from AI tools, one card at a time.`, href: '/feed', cta: 'Start swiping' },
+  { icon: '🎁', title: 'Find free AI tools', desc: `${free.length} free options, each with the catch explained.`, href: '/free', cta: 'Open the radar' },
+  { icon: '⚖️', title: 'Pick the right tool', desc: 'Compare tools side by side and choose your winner.', href: '/battles', cta: 'Compare tools' },
+  { icon: '🪐', title: 'Explore everything', desc: `${tools.length} AI tools as planets, grouped by what they do.`, href: '/map', cta: 'Open the map' },
+];
 
 const features = [
-  { icon: '🪐', name: 'Galaxy Map', desc: 'Every AI tool is a planet. New updates glow.', key: 'G M', href: '/map', live: true },
-  { icon: '🃏', name: 'Swipe Cards', desc: 'New features as cards. Save, skip or try it.', key: 'G F', href: '/feed', live: true },
-  { icon: '⌘', name: 'Command Palette', desc: 'Jump to any tool, card or action from one box.', key: 'Ctrl K', live: true, palette: true },
-  { icon: '📡', name: 'Free Radar', desc: 'Free tiers, credits, open models, and the catch.', key: 'G R', href: '/free', live: true },
-  { icon: '⚔️', name: 'Battle Cards', desc: 'Pick your winner per row, then see our verdict.', key: 'G B', href: '/battles', live: true },
-  { icon: '>_', name: 'Terminal Mode', desc: 'A real CLI over the whole site. Press ` anywhere.', key: '`', href: '/terminal', live: true },
+  { icon: '🃏', name: "What's new, as cards", desc: 'Swipe right to save, left to skip. Each card says why it matters.', key: 'G F', href: '/feed' },
+  { icon: '🪐', name: 'Galaxy map', desc: 'Every AI tool is a planet. The ones with news glow.', key: 'G M', href: '/map' },
+  { icon: '🎁', name: 'Free radar', desc: 'Free plans, open models and student deals, with the catch.', key: 'G R', href: '/free' },
+  { icon: '⚖️', name: 'Head-to-head', desc: 'Pick your winner in each round, then see our verdict.', key: 'G B', href: '/battles' },
+  { icon: '🔎', name: 'Search everything', desc: 'Type a tool, a topic like "images", or a question.', key: 'Ctrl K', palette: true },
+  { icon: '>_', name: 'Terminal mode', desc: 'A real command line over the whole site.', key: '`', href: '/terminal', devOnly: true },
 ];
 
 const log = [
-  { hash: 'done', msg: 'phase 0: project setup, themes, terminal teaser', status: 'done' },
-  { hash: 'done', msg: 'phase 1: content schema + seed tools & cards → /content', status: 'done', href: '/content' },
-  { hash: 'done', msg: 'phase 2: galaxy map, swipe deck, ⌘K, shortcuts, terminal mode → /map', status: 'done', href: '/map' },
-  { hash: 'done', msg: 'phase 3: tool pages, free radar, battles, compare, search → /tools', status: 'done', href: '/tools' },
+  { hash: 'done', msg: 'phase 0–1: setup, themes, content schema, seed content', status: 'done', href: '/content' },
+  { hash: 'done', msg: 'phase 2: galaxy map, swipe deck, ⌘K, shortcuts, terminal mode', status: 'done', href: '/map' },
+  { hash: 'done', msg: 'phase 3: tool pages, free radar, battles, compare, search', status: 'done', href: '/tools' },
+  { hash: 'done', msg: 'simple + developer modes, welcome, plain-language pass', status: 'done' },
   { hash: 'next', msg: 'phase 4: my stack, XP, streaks, badges', status: 'wip' },
-  { hash: '—', msg: 'phase 5: PWA, share cards, a11y, performance', status: 'todo' },
+  { hash: '—', msg: 'phase 5: install as an app, share cards, a11y, performance', status: 'todo' },
   { hash: '—', msg: 'phase 6: launch 🚀', status: 'todo' },
 ];
 ---
@@ -27,61 +39,78 @@ const log = [
   <div class="starfield glow relative">
     <Header />
 
-    <section class="mx-auto grid max-w-6xl items-center gap-10 px-5 pt-10 pb-20 lg:grid-cols-[1fr_1.15fr] lg:pt-16">
+    <section class="mx-auto grid max-w-6xl items-center gap-10 px-5 pt-8 pb-16 lg:grid-cols-[1fr_1.15fr] lg:pt-14">
       <div>
-        <p class="mb-4 font-mono text-xs tracking-widest text-accent-2 uppercase">// for developers</p>
+        <p class="mb-4 text-xs font-semibold tracking-widest text-accent-2 uppercase">
+          <span class="simple-only">For the AI-curious, learners and builders</span>
+          <span class="dev-only font-mono">// for developers (and everyone else)</span>
+        </p>
         <h1 class="text-4xl leading-[1.1] font-bold tracking-tight text-balance sm:text-5xl">
           Don't read about AI tools.{' '}
           <span class="bg-gradient-to-r from-accent to-accent-2 bg-clip-text text-transparent">Explore them.</span>
         </h1>
         <p class="mt-5 max-w-md text-lg text-muted">
-          New features, free tiers and real snippets for every AI tool that matters to developers.
-          Swipe, compare, try. No link dumps.
+          <span class="simple-only">
+            See what's new in AI, which tools are free and which one fits you, by swiping, exploring and comparing. No long articles, no sign-up.
+          </span>
+          <span class="dev-only">New features, free tiers and real snippets for every AI tool that matters. Swipe, compare, try. No link dumps.</span>
         </p>
-        <div class="mt-7 flex flex-wrap gap-3 font-mono text-sm">
-          <a
-            href="/map"
-            class="rounded-lg bg-accent px-4 py-2.5 font-semibold text-bg transition hover:opacity-90"
-          >
-            $ explore the map
-          </a>
-          <a
-            href="/feed"
-            class="rounded-lg border border-border bg-surface px-4 py-2.5 text-text transition hover:border-accent"
-          >
-            swipe the feed
-          </a>
-
+        <div class="mt-7 flex flex-wrap gap-3 text-sm">
+          <a href="/feed" class="rounded-lg bg-accent px-4 py-2.5 font-semibold text-bg transition hover:opacity-90">✨ See what's new</a>
+          <a href="/map" class="rounded-lg border border-border bg-surface px-4 py-2.5 text-text transition hover:border-accent">🪐 Explore the map</a>
         </div>
-        <p class="mt-6 hidden text-xs text-muted sm:block">
+        <p class="dev-only mt-6 hidden text-xs text-muted sm:block">
           Tip: <kbd>Ctrl</kbd> + <kbd>K</kbd> to jump anywhere, <kbd>`</kbd> for the terminal, <kbd>?</kbd> for all shortcuts.
         </p>
       </div>
 
-      <div id="terminal" class="scroll-mt-20">
-        <Terminal client:load mode="embed" boot />
+      <!-- Simple mode: four plain choices -->
+      <div class="simple-only">
+        <h2 class="mb-3 text-sm font-semibold text-muted">What do you want to do?</h2>
+        <ul class="grid gap-3 sm:grid-cols-2">
+          {
+            paths.map((p) => (
+              <li>
+                <a
+                  href={p.href}
+                  class="group flex h-full flex-col rounded-2xl border border-border bg-surface/80 p-5 backdrop-blur transition hover:-translate-y-1 hover:border-accent hover:shadow-xl hover:shadow-accent/10"
+                >
+                  <span class="text-3xl" aria-hidden="true">{p.icon}</span>
+                  <span class="mt-3 text-lg font-semibold">{p.title}</span>
+                  <span class="mt-1 flex-1 text-sm text-muted">{p.desc}</span>
+                  <span class="mt-4 text-sm font-medium text-accent">
+                    {p.cta} <span class="inline-block transition group-hover:translate-x-1">→</span>
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Developer mode: the live terminal -->
+      <div id="terminal" class="dev-only scroll-mt-20">
+        <Terminal client:visible mode="embed" boot />
       </div>
     </section>
   </div>
 
-  <section class="mx-auto max-w-6xl px-5 py-16" aria-labelledby="coming">
-    <h2 id="coming" class="font-mono text-sm text-muted">
-      <span class="text-accent">~/</span>features
+  <section class="mx-auto max-w-6xl px-5 py-14" aria-labelledby="ways">
+    <h2 id="ways" class="text-sm text-muted">
+      <span class="simple-only text-lg font-semibold text-text">Ways to explore</span>
+      <span class="dev-only font-mono"><span class="text-accent">~/</span>features</span>
     </h2>
     <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {
         features.map((f) => {
-          const Tag = f.href ? 'a' : f.palette ? 'button' : 'div';
+          const Tag = f.href ? 'a' : 'button';
           return (
-            <li>
+            <li class={f.devOnly ? 'dev-only' : undefined}>
               <Tag
                 href={f.href}
                 type={f.palette ? 'button' : undefined}
                 data-open-palette={f.palette ? '' : undefined}
-                class:list={[
-                  'group block h-full w-full rounded-xl border border-border bg-surface p-5 text-left transition',
-                  f.live ? 'hover:-translate-y-0.5 hover:border-accent' : 'opacity-60',
-                ]}
+                class="group block h-full w-full rounded-xl border border-border bg-surface p-5 text-left transition hover:-translate-y-0.5 hover:border-accent"
               >
                 <div class="flex items-start justify-between">
                   <span class="grid h-10 w-10 place-items-center rounded-lg bg-surface-2 font-mono text-lg" aria-hidden="true">
@@ -89,10 +118,7 @@ const log = [
                   </span>
                   <kbd class="opacity-60 transition group-hover:opacity-100">{f.key}</kbd>
                 </div>
-                <h3 class="mt-4 font-semibold">
-                  {f.name}
-                  {f.live && <span class="ml-1 font-mono text-[10px] text-green">● live</span>}
-                </h3>
+                <h3 class="mt-4 font-semibold">{f.name}</h3>
                 <p class="mt-1 text-sm text-muted">{f.desc}</p>
               </Tag>
             </li>
@@ -102,7 +128,28 @@ const log = [
     </ul>
   </section>
 
-  <section id="roadmap" class="mx-auto max-w-6xl scroll-mt-10 px-5 pt-4 pb-24" aria-labelledby="roadmap-title">
+  <section class="simple-only mx-auto max-w-6xl px-5 pb-20" aria-labelledby="how">
+    <h2 id="how" class="text-lg font-semibold">How it works</h2>
+    <ol class="mt-4 grid gap-4 sm:grid-cols-3">
+      <li class="rounded-xl border border-border bg-surface p-5">
+        <p class="text-2xl font-bold text-accent">1</p>
+        <p class="mt-2 font-semibold">Swipe through updates</p>
+        <p class="mt-1 text-sm text-muted">Each card is one new thing, explained simply, with why it matters.</p>
+      </li>
+      <li class="rounded-xl border border-border bg-surface p-5">
+        <p class="text-2xl font-bold text-accent">2</p>
+        <p class="mt-2 font-semibold">Save what you like</p>
+        <p class="mt-1 text-sm text-muted">Your saves stay in this browser. No account, no email, nothing to pay.</p>
+      </li>
+      <li class="rounded-xl border border-border bg-surface p-5">
+        <p class="text-2xl font-bold text-accent">3</p>
+        <p class="mt-2 font-semibold">Try or compare</p>
+        <p class="mt-1 text-sm text-muted">Find a free way to try it, or compare it with similar tools before you choose.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="roadmap" class="dev-only mx-auto max-w-6xl scroll-mt-10 px-5 pt-4 pb-24" aria-labelledby="roadmap-title">
     <h2 id="roadmap-title" class="font-mono text-sm text-muted">
       <span class="text-accent">$</span> git log --oneline --roadmap
     </h2>
@@ -110,10 +157,7 @@ const log = [
       {
         log.map((c) => (
           <li class="flex items-center gap-4 border-b border-border px-5 py-3 last:border-b-0">
-            <span
-              class={c.status === 'wip' ? 'text-yellow' : c.status === 'done' ? 'text-green' : 'text-muted'}
-              aria-hidden="true"
-            >
+            <span class={c.status === 'wip' ? 'text-yellow' : c.status === 'done' ? 'text-green' : 'text-muted'} aria-hidden="true">
               {c.status === 'wip' ? '●' : c.status === 'done' ? '✓' : '○'}
             </span>
             <span class="w-16 text-accent-2">{c.hash}</span>
@@ -124,9 +168,7 @@ const log = [
             ) : (
               <span class={c.status === 'todo' ? 'text-muted' : 'text-text'}>{c.msg}</span>
             )}
-            {c.status === 'wip' && (
-              <span class="ml-auto rounded-full bg-yellow/15 px-2 py-0.5 text-[10px] text-yellow">HEAD</span>
-            )}
+            {c.status === 'wip' && <span class="ml-auto rounded-full bg-yellow/15 px-2 py-0.5 text-[10px] text-yellow">HEAD</span>}
           </li>
         ))
       }

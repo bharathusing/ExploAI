@@ -25,7 +25,7 @@ export default function StatusBar() {
   return (
     <footer
       aria-label="Status bar"
-      className="fixed inset-x-0 bottom-0 z-40 flex h-7 items-center justify-between border-t border-border bg-surface px-3 font-mono text-[11px] text-muted"
+      className="dev-only fixed inset-x-0 bottom-0 z-40 flex h-7 items-center justify-between border-t border-border bg-surface px-3 font-mono text-[11px] text-muted"
     >
       <div className="flex items-center gap-4">
         <span className="flex items-center gap-1.5 text-accent">

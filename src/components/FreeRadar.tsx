@@ -235,7 +235,7 @@ export default function FreeRadar({ offers: raw, tools }: { offers: FreeOffer[];
           )}
         </div>
         <p className="mt-3 text-center font-mono text-[11px] text-muted">
-          sector = galaxy (click a number) · ring = how free · <span className="text-green">{matches.size}</span>/{offers.length} on screen
+          slices = topics (tap a number) · closer to the middle = more free · showing <span className="text-green">{matches.size}</span> of {offers.length}
         </p>
       </div>
 
@@ -243,14 +243,14 @@ export default function FreeRadar({ offers: raw, tools }: { offers: FreeOffer[];
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-2">
           <label className="flex min-w-56 flex-1 items-center gap-2 rounded-lg border border-border bg-surface px-3 py-1.5 font-mono text-sm focus-within:border-accent">
-            <span className="text-green">/</span>
+            <span className="text-green" aria-hidden="true">🔎</span>
             <span className="sr-only">Filter offers</span>
             <input
               ref={inputRef}
               data-page-search
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="grep offers: groq, gpu, student…"
+              placeholder="Search: images, coding, student…"
               className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted"
             />
           </label>
@@ -314,7 +314,7 @@ export default function FreeRadar({ offers: raw, tools }: { offers: FreeOffer[];
                       <span className="text-green">{KIND_LABEL[o.kind]}</span>
                       {!o.needsCard && <span className="text-muted">· no card</span>}
                       {o.expires && <span className="text-yellow">· until {o.expires}</span>}
-                      {o.status === 'draft' && <span className="text-yellow">· draft</span>}
+                      {o.status === 'draft' && <span className="text-yellow" title="Not yet double-checked by a person">· unverified</span>}
                     </p>
                     <p className="mt-1 text-sm">{o.offer}</p>
                     {o.limits && <p className="mt-1 font-mono text-[11px] text-muted"># limits: {o.limits}</p>}
@@ -345,7 +345,7 @@ export default function FreeRadar({ offers: raw, tools }: { offers: FreeOffer[];
           })}
           {!visible.length && (
             <li className="rounded-xl border border-dashed border-border p-6 font-mono text-sm text-muted">
-              radar is quiet. <button className="text-accent hover:underline" onClick={() => { setQ(''); setKinds([]); setCat(''); setNoCard(false); }}>clear filters</button>
+              Nothing matches. <button className="text-accent hover:underline" onClick={() => { setQ(''); setKinds([]); setCat(''); setNoCard(false); }}>clear filters</button>
             </li>
           )}
         </ul>

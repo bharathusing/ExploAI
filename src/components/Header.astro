@@ -1,35 +1,34 @@
 ---
 import ThemeSwitcher from '@/components/ThemeSwitcher.tsx';
-import { NAV, SITE_NAME } from '@/lib/site';
+import ModeSwitch from '@/components/ModeSwitch.tsx';
+import { NAV } from '@/lib/site';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => path === href || path.startsWith(href + '/') || (href === '/battles' && path === '/compare');
 ---
 
 <header class="sticky top-0 z-30 border-b border-transparent backdrop-blur-md [&.scrolled]:border-border" data-header>
-  <div class="mx-auto flex max-w-6xl items-center gap-4 px-5 py-3.5">
-    <a href="/" class="flex items-center gap-2.5 font-mono text-sm font-semibold tracking-tight">
+  <div class="mx-auto flex max-w-6xl items-center gap-3 px-5 py-3">
+    <a href="/" class="flex shrink-0 items-center gap-2.5 text-sm font-semibold tracking-tight">
       <img src="/favicon.svg" alt="" width="28" height="28" class="rounded-lg" />
-      <span>Explo<span class="text-accent">AI</span></span>
+      <span class="font-mono">Explo<span class="text-accent">AI</span></span>
     </a>
 
-    <nav aria-label="Main" class="ml-2 hidden items-center gap-1 sm:flex">
+    <nav aria-label="Main" class="ml-2 hidden items-center gap-1 md:flex">
       {
-        NAV.map((n) => {
-          const active = path === n.href;
-          return (
-            <a
-              href={n.href}
-              aria-current={active ? 'page' : undefined}
-              class:list={[
-                'rounded-md px-3 py-1.5 font-mono text-xs transition',
-                active ? 'bg-surface-2 text-text' : 'text-muted hover:bg-surface hover:text-text',
-              ]}
-              title={`${n.label} (${n.keys})`}
-            >
-              {n.label}
-            </a>
-          );
-        })
+        NAV.map((n) => (
+          <a
+            href={n.href}
+            aria-current={isActive(n.href) ? 'page' : undefined}
+            class:list={[
+              'rounded-md px-3 py-1.5 text-sm transition',
+              isActive(n.href) ? 'bg-surface-2 text-text' : 'text-muted hover:bg-surface hover:text-text',
+              'devOnly' in n && n.devOnly && 'dev-only font-mono text-xs',
+            ]}
+          >
+            {n.label}
+          </a>
+        ))
       }
     </nav>
 
@@ -37,32 +36,34 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
       <button
         type="button"
         data-open-palette
-        class="flex items-center gap-2 rounded-lg border border-border bg-surface px-3 py-1.5 font-mono text-xs text-muted transition hover:border-accent hover:text-text"
-        aria-label="Open command palette"
+        class="flex items-center gap-2 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs text-muted transition hover:border-accent hover:text-text"
+        aria-label="Search"
       >
-        <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
           ><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg
         >
-        <span class="hidden md:inline">Search or jump to…</span>
-        <kbd class="hidden md:inline">Ctrl K</kbd>
+        <span class="hidden lg:inline">Search</span>
+        <kbd class="hidden lg:inline">Ctrl K</kbd>
       </button>
+      <ModeSwitch client:load />
       <ThemeSwitcher client:load />
     </div>
   </div>
 
-  <!-- Mobile nav -->
-  <nav aria-label="Main mobile" class="flex gap-1 px-5 pb-2 sm:hidden">
+  <!-- Mobile / tablet nav -->
+  <nav aria-label="Main mobile" class="flex gap-1 px-3 pb-2 md:hidden">
     {
       NAV.map((n) => (
         <a
           href={n.href}
-          aria-current={path === n.href ? 'page' : undefined}
+          aria-current={isActive(n.href) ? 'page' : undefined}
           class:list={[
-            'flex-1 rounded-md py-1.5 text-center font-mono text-xs',
-            path === n.href ? 'bg-surface-2 text-text' : 'text-muted',
+            'flex-1 rounded-md py-1.5 text-center text-xs',
+            isActive(n.href) ? 'bg-surface-2 text-text' : 'text-muted',
+            'devOnly' in n && n.devOnly && 'dev-only font-mono',
           ]}
         >
-          {n.label}
+          {n.short}
         </a>
       ))
     }

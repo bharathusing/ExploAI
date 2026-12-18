@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { setMode } from '@/lib/mode';
 import type { PaletteItem } from '@/lib/types';
 import { getTheme, setTheme, THEMES, themeLabel } from '@/lib/theme';
 import { clearList } from '@/lib/store';
@@ -84,6 +85,11 @@ export default function CommandPalette({ items }: { items: PaletteItem[] }) {
       toast(`Theme: ${themeLabel(id)}`);
     } else if (action === 'terminal') {
       window.dispatchEvent(new CustomEvent('aix:terminal-toggle'));
+    } else if (action === 'mode:dev' || action === 'mode:simple') {
+      setMode(action === 'mode:dev' ? 'dev' : 'simple');
+      toast(action === 'mode:dev' ? '</> Developer mode on' : '✓ Simple mode on');
+    } else if (action === 'welcome') {
+      window.dispatchEvent(new CustomEvent('aix:welcome-open'));
     } else if (action === 'shortcuts') {
       setHelp(true);
     } else if (action === 'feed:reset') {
@@ -270,8 +276,8 @@ export default function CommandPalette({ items }: { items: PaletteItem[] }) {
               setActive(0);
             }}
             onKeyDown={onInputKey}
-            placeholder="Search tools, cards, pages…   > actions   @ tools   # cards"
-            className="flex-1 bg-transparent font-mono text-sm text-text outline-none placeholder:text-muted"
+            placeholder="Search AI tools, news, free offers…"
+            className="flex-1 bg-transparent text-sm text-text outline-none placeholder:text-muted"
             role="combobox"
             aria-expanded="true"
             aria-controls="palette-list"
@@ -320,9 +326,13 @@ export default function CommandPalette({ items }: { items: PaletteItem[] }) {
           <span>
             <kbd>↵</kbd> open
           </span>
-          <span className="ml-auto">
+          <span className="dev-only">
+            <code>&gt;</code> actions · <code>@</code> tools · <code>#</code> cards
+          </span>
+          <span className="ml-auto dev-only">
             <kbd>?</kbd> all shortcuts
           </span>
+          <span className="simple-only">type a tool, a topic ("images", "free") or a question</span>
         </div>
       </div>
     </div>

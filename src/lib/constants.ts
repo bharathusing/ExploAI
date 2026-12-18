@@ -50,3 +50,27 @@ export const SNIPPET_LANGS = ['bash', 'powershell', 'js', 'ts', 'tsx', 'python',
 
 /** draft = written but not yet checked against the official source; verified = a human checked it. */
 export const STATUSES = ['draft', 'verified'] as const;
+
+/** Plain-English explanation of each galaxy, for people who don't know the jargon. */
+export const CATEGORY_HINTS: Record<(typeof CATEGORIES)[number], string> = {
+  'coding-agents': 'AI that writes, explains and fixes code with you.',
+  'llm-apis': 'The AI "brains" (like the ones behind ChatGPT or Gemini) that apps plug into.',
+  'open-local-models': 'Free AI models you can download and run on your own computer, privately.',
+  'agents-mcp': 'Tools for building AI assistants that can take actions, not just chat.',
+  'ai-dev-infra': 'Behind-the-scenes building blocks for AI apps, like memory and search.',
+  'image-video': 'Create and edit images and videos from a text description.',
+  'voice-audio': 'Realistic voices, speech-to-text and AI audio.',
+  'design-ui-generators': 'Turn an idea or a sentence into app screens and websites.',
+};
+
+/** What each platform tag means, in plain words (used as tooltips). */
+export const PLATFORM_HINTS: Record<(typeof PLATFORMS)[number], string> = {
+  web: 'Works in your web browser',
+  cli: 'Runs in the command line (for developers)',
+  vscode: 'Plugin for the VS Code editor',
+  jetbrains: 'Plugin for JetBrains editors',
+  desktop: 'Desktop app for your computer',
+  mobile: 'Phone app',
+  api: 'Used from code by developers',
+  'self-host': 'You can run it on your own server',
+};

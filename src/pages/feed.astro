@@ -9,13 +9,14 @@ const { cards } = await loadData();
 
 <Base
   title="Feed · ExploAI"
-  description="Swipe through new AI features, tips and free offers for developers. Save, skip or try each one."
+  description="Swipe through new AI features, tips and free offers. Save what you like, skip the rest."
 >
   <div class="starfield glow min-h-dvh">
     <Header />
     <div class="mx-auto max-w-6xl px-5 pt-6">
-      <p class="font-mono text-sm text-muted"><span class="text-accent">$</span> explore feed --swipe</p>
-      <h1 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Swipe through what's new</h1>
+      <p class="dev-only font-mono text-sm text-muted"><span class="text-accent">$</span> explore feed --swipe</p>
+      <h1 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">What's new in AI tools</h1>
+      <p class="simple-only mt-1 text-sm text-muted">Swipe right (or tap ★) to save, left (✕) to skip. Tap ✓ if you already tried it.</p>
     </div>
     <SwipeDeck client:load cards={cards} />
   </div>

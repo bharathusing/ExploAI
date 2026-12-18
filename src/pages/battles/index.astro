@@ -12,9 +12,9 @@ const tool = (id: string) => tools.find((t) => t.id === id);
   <div class="starfield glow">
     <Header />
     <section class="mx-auto max-w-6xl px-5 pt-6 pb-6">
-      <p class="font-mono text-sm text-muted"><span class="text-red">$</span> battle --list</p>
-      <h1 class="mt-2 text-3xl font-bold tracking-tight">Battle Cards</h1>
-      <p class="mt-1 max-w-2xl text-muted">Not "which is best", but "which is best <em>for this job</em>". Pick your winner in each row, then see if you agree with us.</p>
+      <p class="dev-only font-mono text-sm text-muted"><span class="text-red">$</span> battle --list</p>
+      <h1 class="mt-2 text-3xl font-bold tracking-tight">Compare tools</h1>
+      <p class="mt-1 max-w-2xl text-muted">Not "which is best", but "which is best <em>for what you want to do</em>". Pick your winner in each round, then see if you agree with us.</p>
     </section>
   </div>
   <div class="mx-auto max-w-6xl px-5 pb-16">
@@ -33,7 +33,7 @@ const tool = (id: string) => tools.find((t) => t.id === id);
                     </>
                   );
                 })}
-                <span class="ml-auto font-mono text-[11px] text-muted">{b.rows.length} rounds</span>
+                <span class="ml-auto text-[11px] text-muted">{b.rows.length} rounds</span>
               </div>
               <h2 class="mt-4 text-lg font-semibold group-hover:text-red">{b.title}</h2>
               <p class="mt-1 text-sm text-muted">{b.job}</p>
@@ -44,9 +44,9 @@ const tool = (id: string) => tools.find((t) => t.id === id);
       }
       <li>
         <a href="/compare" class="flex h-full flex-col justify-center rounded-2xl border border-dashed border-border p-5 transition hover:border-accent">
-          <p class="font-mono text-sm text-accent">$ diff &lt;any&gt; &lt;tools&gt;</p>
+          <p class="dev-only font-mono text-sm text-accent">$ diff &lt;any&gt; &lt;tools&gt;</p><p class="simple-only text-2xl" aria-hidden="true">⚖️</p>
           <h2 class="mt-2 text-lg font-semibold">Build your own comparison</h2>
-          <p class="mt-1 text-sm text-muted">Pick any 2–4 of the {tools.length} tools and get a git-style diff.</p>
+          <p class="mt-1 text-sm text-muted">Pick any 2 to 4 of the {tools.length} tools and see their differences.</p>
         </a>
       </li>
     </ul>

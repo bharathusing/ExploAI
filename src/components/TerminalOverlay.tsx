@@ -14,6 +14,8 @@ export default function TerminalOverlay() {
       const el = e.target as HTMLElement;
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName) || el.isContentEditable) return;
       if (document.body.dataset.overlay && document.body.dataset.overlay !== 'terminal') return;
+      // The ` key is a power-user shortcut; in Simple mode only buttons open the terminal.
+      if (document.documentElement.dataset.mode !== 'dev' && !document.body.dataset.overlay) return;
       e.preventDefault();
       setOpen((o) => !o);
     };

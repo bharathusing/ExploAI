@@ -66,9 +66,9 @@ export default function ToolTimeline({ cards }: { cards: CardView[] }) {
   if (!cards.length) {
     return (
       <p className="rounded-xl border border-dashed border-border p-6 font-mono text-sm text-muted">
-        $ git log → <span className="text-yellow">no cards yet</span> for this tool. Know a good one?{' '}
+        <span className="text-yellow">No updates yet</span> for this tool. Know something new?{' '}
         <a className="text-accent hover:underline" href="https://github.com/bharathusing/ExploAI/tree/main/content/cards" target="_blank" rel="noopener">
-          add it on GitHub
+          suggest it on GitHub
         </a>
         .
       </p>
@@ -94,7 +94,7 @@ export default function ToolTimeline({ cards }: { cards: CardView[] }) {
             </button>
           ) : null,
         )}
-        <span className="ml-auto hidden self-center text-muted sm:block">
+        <span className="dev-only ml-auto hidden self-center text-muted sm:block">
           <kbd>J</kbd>/<kbd>K</kbd> move · <kbd>Enter</kbd> expand · <kbd>S</kbd> save · <kbd>C</kbd> copy
         </span>
       </div>
@@ -104,7 +104,7 @@ export default function ToolTimeline({ cards }: { cards: CardView[] }) {
           const isOpen = open === c.id;
           const isLast = i === list.length - 1;
           return (
-            <li key={c.id} className="relative pl-8">
+            <li key={c.id} className="relative min-w-0 pl-8">
               {/* graph line + commit dot */}
               {!isLast && <span aria-hidden="true" className="absolute top-5 bottom-0 left-[11px] w-px bg-border" />}
               <span

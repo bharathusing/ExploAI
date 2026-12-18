@@ -27,10 +27,11 @@ function rawJson(card: CardView) {
 
 export default function FeatureCard({ card, saved, tried, onSave, onTried, hints }: Props) {
   const [showJson, setShowJson] = useState(false);
+  const [showCode, setShowCode] = useState(false);
 
   return (
     <article
-      className="flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-xl shadow-black/10"
+      className="flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-xl shadow-black/10"
       aria-labelledby={`card-title-${card.id}`}
     >
       {/* header */}
@@ -61,9 +62,10 @@ export default function FeatureCard({ card, saved, tried, onSave, onTried, hints
           {card.status === 'draft' && (
             <span
               className="rounded-full border border-dashed border-yellow/50 px-2 py-0.5 font-mono text-[10px] text-yellow uppercase"
-              title="Not yet checked by a human against the source"
+              title="Written from official sources but not yet double-checked by a person"
             >
-              draft
+              <span className="dev-only">draft</span>
+              <span className="simple-only">unverified</span>
             </span>
           )}
         </div>
@@ -82,13 +84,29 @@ export default function FeatureCard({ card, saved, tried, onSave, onTried, hints
             </h2>
             <p className="text-[15px] leading-relaxed">{card.what}</p>
             <p className="rounded-lg border-l-2 border-accent-2 bg-surface-2/60 px-3 py-2 text-sm">
-              <span className="font-mono text-xs text-accent-2">// why devs care</span>
+              <span className="font-mono text-xs text-accent-2">
+                <span className="dev-only">// why devs care</span>
+                <span className="simple-only font-sans font-semibold">Why it matters</span>
+              </span>
               <br />
               {card.whyDevsCare}
             </p>
 
             {card.tryIt && (
-              <div className="overflow-hidden rounded-xl border border-border bg-bg">
+              <button
+                type="button"
+                onPointerDown={(e) => e.stopPropagation()}
+                onClick={() => setShowCode((v) => !v)}
+                aria-expanded={showCode}
+                className="code-reveal flex w-full items-center gap-2 rounded-lg border border-dashed border-border px-3 py-2 text-left text-sm text-muted transition hover:border-accent hover:text-text"
+              >
+                <span aria-hidden="true">{showCode ? '▾' : '▸'}</span>
+                {showCode ? 'Hide how to try it' : 'Show me how to try it'}
+                <span className="ml-auto text-xs">for developers</span>
+              </button>
+            )}
+            {card.tryIt && (
+              <div className={`code-gated overflow-hidden rounded-xl border border-border bg-bg ${showCode ? 'revealed' : ''}`}>
                 <div className="flex items-center gap-2 border-b border-border px-3 py-1.5 font-mono text-[11px] text-muted">
                   <span className="text-accent">▶</span> try it
                   <span className="rounded bg-surface-2 px-1.5">{card.tryIt.lang}</span>
@@ -134,17 +152,18 @@ export default function FeatureCard({ card, saved, tried, onSave, onTried, hints
         onPointerDown={(e) => e.stopPropagation()}
       >
         <a href={card.source} target="_blank" rel="noopener" className="rounded px-2 py-1 hover:bg-surface-2 hover:text-text">
-          ↗ source
+          ↗ <span className="dev-only">source</span>
+          <span className="simple-only">read more</span>
         </a>
         <button
           type="button"
           aria-pressed={showJson}
           onClick={() => setShowJson((v) => !v)}
-          className={`rounded px-2 py-1 hover:bg-surface-2 hover:text-text ${showJson ? 'text-accent' : ''}`}
+          className={`dev-only rounded px-2 py-1 hover:bg-surface-2 hover:text-text ${showJson ? 'text-accent' : ''}`}
         >
           {'{ }'} json
         </button>
-        <a href={card.editUrl} target="_blank" rel="noopener" className="rounded px-2 py-1 hover:bg-surface-2 hover:text-text">
+        <a href={card.editUrl} target="_blank" rel="noopener" className="dev-only rounded px-2 py-1 hover:bg-surface-2 hover:text-text">
           ✎ edit
         </a>
         <span className="ml-auto flex gap-1">

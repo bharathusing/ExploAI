@@ -21,13 +21,14 @@ const others = battles.filter((b) => b.id !== battle.id);
   <div class="starfield glow">
     <Header />
     <section class="mx-auto max-w-6xl px-5 pt-6 pb-6">
-      <nav aria-label="Breadcrumb" class="font-mono text-sm text-muted">
-        <span class="text-red">⚔ </span><a href="/battles" class="hover:text-text">battles</a>/<span class="text-text">{battle.id}</span>
+      <nav aria-label="Breadcrumb" class="text-sm text-muted">
+        <a href="/battles" class="simple-only hover:text-text">← All comparisons</a>
+        <span class="dev-only font-mono"><span class="text-red">⚔ </span><a href="/battles" class="hover:text-text">battles</a>/<span class="text-text">{battle.id}</span></span>
       </nav>
       <h1 class="mt-2 text-3xl font-bold tracking-tight">{battle.title}</h1>
-      <p class="mt-1 text-muted"><span class="font-mono text-xs text-accent-2">// the job:</span> {battle.job}</p>
+      <p class="mt-1 text-muted"><span class="font-mono text-xs text-accent-2"><span class="dev-only">// the job:</span><span class="simple-only">The situation:</span></span> {battle.job}</p>
       <p class="mt-1 font-mono text-[11px] text-muted">
-        updated {battle.updatedAt}{battle.status === 'draft' && <span class="text-yellow"> · draft, not yet verified</span>}
+        updated {battle.updatedAt}{battle.status === 'draft' && <span class="text-yellow"> · not yet fact-checked</span>}
       </p>
     </section>
   </div>
@@ -35,7 +36,7 @@ const others = battles.filter((b) => b.id !== battle.id);
     <BattleView client:load battle={battle} tools={toolsLite} />
 
     <section class="mt-12" aria-labelledby="more">
-      <h2 id="more" class="mb-3 font-mono text-sm text-muted"><span class="text-red">⚔</span> more battles</h2>
+      <h2 id="more" class="mb-3 text-sm font-semibold text-muted">More comparisons</h2>
       <ul class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {
           others.map((b) => (

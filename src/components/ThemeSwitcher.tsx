@@ -39,11 +39,13 @@ export default function ThemeSwitcher() {
         type="button"
         aria-haspopup="listbox"
         aria-expanded={open}
+        aria-label={`Colour theme: ${active.label}`}
+        title="Colour theme"
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-2 rounded-lg border border-border bg-surface px-3 py-1.5 font-mono text-xs text-muted transition hover:border-accent hover:text-text"
+        className="flex items-center gap-2 rounded-lg border border-border bg-surface px-2.5 py-2 font-mono text-xs text-muted transition hover:border-accent hover:text-text"
       >
         <Swatch colors={active.swatch} />
-        <span className="hidden sm:inline">{active.label}</span>
+        <span className="dev-only hidden lg:inline">{active.label}</span>
         <kbd className="hidden md:inline">Alt+T</kbd>
       </button>
       {open && (

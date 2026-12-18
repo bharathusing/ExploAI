@@ -106,6 +106,9 @@ export async function loadPaletteItems(): Promise<PaletteItem[]> {
     { id: 'action:saved', kind: 'action', title: 'Show saved cards', href: '/feed?view=saved', keywords: 'my stack bookmarks' },
     { id: 'action:reset', kind: 'action', title: 'Reset feed progress', action: 'feed:reset', keywords: 'clear skipped' },
     { id: 'action:terminal', kind: 'action', title: 'Open terminal', subtitle: '`', action: 'terminal', keywords: 'cli console shell command line' },
+    { id: 'action:mode-dev', kind: 'action', title: 'Switch to Developer mode', action: 'mode:dev', keywords: 'dev code shortcuts terminal advanced' },
+    { id: 'action:mode-simple', kind: 'action', title: 'Switch to Simple mode', action: 'mode:simple', keywords: 'easy plain beginner' },
+    { id: 'action:welcome', kind: 'action', title: 'Show the welcome again', action: 'welcome', keywords: 'intro start onboarding' },
   ];
   const toolItems: PaletteItem[] = tools.map((t) => ({
     id: `tool:${t.id}`,

@@ -235,6 +235,38 @@
   100% { opacity: 0; transform: scale(2.4); }
 }
 
+/* ── Simple / Developer mode ──
+   Simple is the default for everyone; Developer adds the power-user layer. */
+[data-mode='simple'] .dev-only,
+[data-mode='dev'] .simple-only {
+  display: none !important;
+}
+/* Keyboard hints are noise for most people; shortcuts still work in Simple mode. */
+[data-mode='simple'] kbd:not(.keep-kbd) {
+  display: none;
+}
+[data-mode='simple'] body {
+  padding-bottom: 0;
+}
+/* Diff colours: red/green read as bad/good to non-developers, so Simple mode uses one neutral highlight. */
+[data-mode='dev'] .diff-a {
+  background: color-mix(in oklab, var(--red) 7%, transparent);
+}
+[data-mode='dev'] .diff-b {
+  background: color-mix(in oklab, var(--green) 7%, transparent);
+}
+[data-mode='simple'] .diff-a,
+[data-mode='simple'] .diff-b {
+  background: color-mix(in oklab, var(--yellow) 7%, transparent);
+}
+/* Code snippets stay one tap away in Simple mode. */
+[data-mode='simple'] .code-gated:not(.revealed) {
+  display: none;
+}
+[data-mode='dev'] .code-reveal {
+  display: none;
+}
+
 @keyframes term-down {
   from { transform: translateY(-24px); opacity: 0; }
 }

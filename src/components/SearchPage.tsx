@@ -8,10 +8,12 @@ type Hit = { kind: Kind; id: string; title: string; sub: string; body: string; h
 const KINDS: { k: Kind | 'all'; label: string }[] = [
   { k: 'all', label: 'all' },
   { k: 'tool', label: 'tools' },
-  { k: 'card', label: 'cards' },
+  { k: 'card', label: 'updates' },
   { k: 'free', label: 'free' },
-  { k: 'battle', label: 'battles' },
+  { k: 'battle', label: 'comparisons' },
 ];
+
+const KIND_NAME: Record<Kind, string> = { tool: 'tool', card: 'update', free: 'free', battle: 'compare' };
 
 let dataPromise: Promise<TermData> | undefined;
 const load = () => (dataPromise ??= fetch('/api/explore.json').then((r) => r.json()));
@@ -152,14 +154,15 @@ export default function SearchPage() {
   return (
     <div onKeyDown={onKeyDown}>
       <label className="flex items-center gap-3 rounded-2xl border border-border bg-surface px-4 py-3 shadow-lg focus-within:border-accent">
-        <span className="font-mono text-accent">grep -ri</span>
+        <span className="dev-only font-mono text-accent">grep -ri</span>
+        <span className="simple-only text-lg" aria-hidden="true">🔎</span>
         <span className="sr-only">Search</span>
         <input
           ref={inputRef}
           data-page-search
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder="mcp, free gpu, hooks, local models…"
+          placeholder="Try: free image tools, coding, voice…"
           className="min-w-0 flex-1 bg-transparent text-lg outline-none placeholder:text-muted"
           autoComplete="off"
           spellCheck={false}
@@ -180,15 +183,15 @@ export default function SearchPage() {
           </button>
         ))}
         <span className="ml-auto hidden text-muted sm:block">
-          <kbd>↑</kbd>/<kbd>↓</kbd> select · <kbd>Enter</kbd> open · <kbd>Tab</kbd> next type
+          <span className="dev-only"><kbd>↑</kbd>/<kbd>↓</kbd> select · <kbd>Enter</kbd> open · <kbd>Tab</kbd> next type</span>
         </span>
       </div>
 
       {terms.length === 0 ? (
         <div className="mt-8 font-mono text-sm text-muted">
-          <p>try one of these:</p>
+          <p className="font-sans">Try one of these:</p>
           <div className="mt-2 flex flex-wrap gap-2">
-            {['mcp', 'free', 'local', 'hooks', 'open source', 'student', 'agent', 'vector'].map((s) => (
+            {['free', 'images', 'video', 'voice', 'coding', 'student', 'open source', 'mcp'].map((s) => (
               <button key={s} type="button" onClick={() => setQ(s)} className="rounded-md border border-border px-2.5 py-1 hover:border-accent hover:text-accent">
                 {s}
               </button>
@@ -197,11 +200,7 @@ export default function SearchPage() {
         </div>
       ) : shown.length === 0 && data ? (
         <p className="mt-8 font-mono text-sm text-muted">
-          no matches for "<span className="text-text">{q}</span>". try fewer words, or the{' '}
-          <button className="text-accent hover:underline" onClick={() => window.dispatchEvent(new CustomEvent('aix:terminal-run', { detail: `search ${q}` }))}>
-            terminal
-          </button>
-          .
+          Nothing found for "<span className="text-text">{q}</span>". Try fewer or simpler words, like "images" or "free".
         </p>
       ) : (
         <ul className="mt-4 space-y-1.5" role="listbox" aria-label="Results">
@@ -219,13 +218,13 @@ export default function SearchPage() {
                   <ToolMark name={h.title} category={h.category as never} size={30} />
                 ) : (
                   <span className="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-lg bg-surface-2 font-mono text-xs text-muted">
-                    {h.kind === 'card' ? '▤' : h.kind === 'free' ? '$' : '⚔'}
+                    {h.kind === 'card' ? '✨' : h.kind === 'free' ? '🎁' : '⚖️'}
                   </span>
                 )}
                 <span className="min-w-0 flex-1">
                   <span className="flex items-baseline gap-2">
                     <span className="truncate font-medium">{highlight(h.title, terms)}</span>
-                    <span className="shrink-0 font-mono text-[10px] text-muted uppercase">{h.kind}</span>
+                    <span className="shrink-0 font-mono text-[10px] text-muted uppercase">{KIND_NAME[h.kind]}</span>
                   </span>
                   <span className="block font-mono text-[11px] text-muted">{h.sub}</span>
                   <span className="mt-0.5 block text-sm text-muted">{highlight(excerpt(h.body, terms), terms)}</span>

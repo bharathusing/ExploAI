@@ -12,17 +12,17 @@ type BattleRef = { id: string; title: string; tools: string[] };
 const MAX = 4;
 type Row = { label: string; get: (t: CompareTool) => string; href?: (t: CompareTool) => string | undefined };
 const ROWS: Row[] = [
-  { label: 'tagline', get: (t) => t.tagline },
-  { label: 'galaxy', get: (t) => CATEGORY_LABELS[t.category] },
-  { label: 'vendor', get: (t) => t.vendor },
-  { label: 'pricing', get: (t) => t.pricing.model + (t.pricing.note ? ` — ${t.pricing.note}` : '') },
-  { label: 'free tier', get: (t) => (t.pricing.freeTier ? 'yes' : 'no') },
+  { label: 'what it is', get: (t) => t.tagline },
+  { label: 'category', get: (t) => CATEGORY_LABELS[t.category] },
+  { label: 'made by', get: (t) => t.vendor },
+  { label: 'price', get: (t) => t.pricing.model + (t.pricing.note ? ` — ${t.pricing.note}` : '') },
+  { label: 'free plan', get: (t) => (t.pricing.freeTier ? 'yes' : 'no') },
   { label: 'open source', get: (t) => (t.openSource ? 'yes' : 'no') },
-  { label: 'platforms', get: (t) => [...t.platforms].sort().join(', ') },
-  { label: 'stacks', get: (t) => [...t.stacks].sort().join(', ') },
-  { label: 'free offers', get: (t) => t.offers.join(' · ') || '—' },
-  { label: 'cards', get: (t) => String(t.cardCount) },
-  { label: 'latest', get: (t) => (t.latest ? `${t.latest.date ? t.latest.date + ' · ' : ''}${t.latest.title}` : '—'), href: (t) => (t.latest ? `/feed?card=${t.latest.id}` : undefined) },
+  { label: 'works on', get: (t) => [...t.platforms].sort().join(', ') },
+  { label: 'good for', get: (t) => [...t.stacks].sort().join(', ') },
+  { label: 'free options', get: (t) => t.offers.join(' · ') || '—' },
+  { label: 'updates', get: (t) => String(t.cardCount) },
+  { label: 'latest news', get: (t) => (t.latest ? `${t.latest.date ? t.latest.date + ' · ' : ''}${t.latest.title}` : '—'), href: (t) => (t.latest ? `/feed?card=${t.latest.id}` : undefined) },
 ];
 
 /** Pick 2–4 tools and diff them like a code review. ?tools=a,b,c */
@@ -98,7 +98,7 @@ export default function CompareView({ tools, battles }: { tools: CompareTool[]; 
       <div className="flex flex-wrap items-center gap-2">
         {chosen.map((t, i) => (
           <span key={t.id} className={`flex items-center gap-2 rounded-lg border px-2 py-1 ${i === 0 ? 'border-red/50' : 'border-green/50'}`}>
-            <span className={`font-mono text-xs ${i === 0 ? 'text-red' : 'text-green'}`}>{i === 0 ? 'a/' : `${'bcd'[i - 1]}/`}</span>
+            <span className={`dev-only font-mono text-xs ${i === 0 ? 'text-red' : 'text-green'}`}>{i === 0 ? 'a/' : `${'bcd'[i - 1]}/`}</span>
             <ToolMark name={t.name} category={t.category} size={22} />
             <span className="text-sm font-medium">{t.name}</span>
             <button type="button" onClick={() => remove(t.id)} className="font-mono text-xs text-muted hover:text-red" aria-label={`Remove ${t.name}`}>
@@ -138,7 +138,7 @@ export default function CompareView({ tools, battles }: { tools: CompareTool[]; 
                     inputRef.current?.blur();
                   }
                 }}
-                placeholder={ids.length ? 'add another…' : 'add a tool… (A)'}
+                placeholder={ids.length ? 'Add another tool…' : 'Type a tool name…'}
                 className="w-44 bg-transparent outline-none placeholder:text-muted"
               />
             </label>
@@ -172,7 +172,7 @@ export default function CompareView({ tools, battles }: { tools: CompareTool[]; 
               onClick={() => setHideSame((v) => !v)}
               className={`rounded-md border px-2 py-1 ${hideSame ? 'border-yellow text-yellow' : 'border-border text-muted hover:text-text'}`}
             >
-              only differences <kbd>D</kbd>
+              only show differences <kbd>D</kbd>
             </button>
             <button type="button" onClick={() => copyText(location.href, 'Compare link copied')} className="rounded-md border border-border px-2 py-1 text-muted hover:text-text">
               copy link
@@ -183,17 +183,17 @@ export default function CompareView({ tools, battles }: { tools: CompareTool[]; 
 
       {battle && (
         <a href={`/battles/${battle.id}`} className="mt-4 flex items-center gap-2 rounded-xl border border-red/40 bg-red/5 px-4 py-3 text-sm transition hover:border-red">
-          <span className="text-red">⚔</span> We have a full battle for this: <span className="font-semibold">{battle.title}</span>
-          <span className="ml-auto font-mono text-xs text-muted">pick your winners →</span>
+          <span aria-hidden="true">⚖️</span> We have a full head-to-head for this: <span className="font-semibold">{battle.title}</span>
+          <span className="ml-auto text-xs text-muted">pick your winners →</span>
         </a>
       )}
 
       {chosen.length < 2 ? (
         <div className="mt-6 rounded-xl border border-dashed border-border p-6">
-          <p className="font-mono text-sm text-muted">
+          <p className="dev-only font-mono text-sm text-muted">
             $ diff <span className="text-red">a/{chosen[0]?.id ?? '???'}</span> <span className="text-green">b/???</span>
           </p>
-          <p className="mt-2 text-sm text-muted">Add {chosen.length ? 'one more tool' : 'two tools'} to see the diff. Popular matchups:</p>
+          <p className="mt-2 text-sm text-muted">Add {chosen.length ? 'one more tool' : 'two tools'} to compare them. Or try a popular match-up:</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {[
               ['claude-code', 'codex-cli'],
@@ -210,7 +210,7 @@ export default function CompareView({ tools, battles }: { tools: CompareTool[]; 
                   onClick={() => setIds(pair)}
                   className="rounded-md border border-border px-2.5 py-1 font-mono text-xs hover:border-accent hover:text-accent"
                 >
-                  {pair.join(' ↔ ')}
+                  {pair.map((id) => tools.find((t) => t.id === id)?.name ?? id).join(' vs ')}
                 </button>
               ))}
           </div>
@@ -220,11 +220,13 @@ export default function CompareView({ tools, battles }: { tools: CompareTool[]; 
           <div className="min-w-fit">
             <div className="grid border-b border-border bg-surface-2/60 text-xs" style={grid}>
               <div className="px-3 py-2 text-accent-2">
-                @@ {diffCount} of {rows.length} differ @@
+                <span className="dev-only">@@ {diffCount} of {rows.length} differ @@</span>
+                <span className="simple-only font-sans">{diffCount} of {rows.length} differ</span>
               </div>
               {chosen.map((t, i) => (
-                <a key={t.id} href={`/tools/${t.id}`} className={`border-l border-border px-3 py-2 hover:underline ${i === 0 ? 'text-red' : 'text-green'}`}>
-                  {i === 0 ? '---' : '+++'} {t.name}
+                <a key={t.id} href={`/tools/${t.id}`} className="border-l border-border px-3 py-2 font-sans text-sm font-semibold text-text hover:underline">
+                  <span className={`dev-only font-mono text-xs ${i === 0 ? 'text-red' : 'text-green'}`}>{i === 0 ? '--- ' : '+++ '}</span>
+                  {t.name}
                 </a>
               ))}
             </div>
@@ -233,15 +235,16 @@ export default function CompareView({ tools, battles }: { tools: CompareTool[]; 
               .map((r) => (
                 <div key={r.label} className={`grid border-b border-border last:border-b-0 ${r.same ? 'text-muted' : ''}`} style={grid}>
                   <div className="flex gap-2 px-3 py-2 text-xs">
-                    <span className={r.same ? 'text-muted' : 'text-yellow'}>{r.same ? '=' : '±'}</span>
+                    <span className={`dev-only ${r.same ? 'text-muted' : 'text-yellow'}`}>{r.same ? '=' : '±'}</span>
+                    <span className={`simple-only ${r.same ? 'text-muted' : 'text-yellow'}`} title={r.same ? 'Same' : 'Different'}>{r.same ? '·' : '●'}</span>
                     {r.label}
                   </div>
                   {r.vals.map((v, i) => {
                     const href = r.href?.(chosen[i]);
-                    const tint = r.same ? '' : i === 0 ? 'bg-red/[.06]' : 'bg-green/[.06]';
+                    const tint = r.same ? '' : i === 0 ? 'diff-a' : 'diff-b';
                     return (
                       <div key={i} className={`border-l border-border px-3 py-2 font-sans text-sm ${tint}`}>
-                        {!r.same && <span className={`mr-1 font-mono ${i === 0 ? 'text-red' : 'text-green'}`}>{i === 0 ? '-' : '+'}</span>}
+                        {!r.same && <span className={`dev-only mr-1 font-mono ${i === 0 ? 'text-red' : 'text-green'}`}>{i === 0 ? '-' : '+'}</span>}
                         {href ? (
                           <a href={href} className="hover:text-accent hover:underline">
                             {v}

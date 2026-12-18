@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { CATEGORIES, CATEGORY_LABELS } from '@/lib/constants';
+import { CATEGORIES, CATEGORY_HINTS, CATEGORY_LABELS } from '@/lib/constants';
 import type { ToolView } from '@/lib/types';
 import { ToolMark } from './ui';
 
@@ -94,8 +94,8 @@ export default function ToolIndex({ tools }: { tools: T[] }) {
             <span className="mt-1.5 flex gap-2 font-mono text-[10px] text-muted">
               {t.pricing.freeTier && <span className="text-green">free</span>}
               {t.openSource && <span className="text-green">oss</span>}
-              <span>{t.cardCount} cards</span>
-              {t.freeCount > 0 && <span>{t.freeCount} offers</span>}
+              <span>{t.cardCount} updates</span>
+              {t.freeCount > 0 && <span>{t.freeCount} free option{t.freeCount > 1 ? 's' : ''}</span>}
             </span>
           </span>
         </a>
@@ -118,7 +118,7 @@ export default function ToolIndex({ tools }: { tools: T[] }) {
     <div>
       <div className="mb-6 flex flex-wrap items-center gap-2">
         <label className="flex min-w-60 flex-1 items-center gap-2 rounded-lg border border-border bg-surface px-3 py-1.5 font-mono text-sm focus-within:border-accent">
-          <span className="text-accent">/</span>
+          <span className="text-accent" aria-hidden="true">🔎</span>
           <span className="sr-only">Filter tools</span>
           <input
             ref={inputRef}
@@ -128,7 +128,7 @@ export default function ToolIndex({ tools }: { tools: T[] }) {
               setQ(e.target.value);
               setFocus(-1);
             }}
-            placeholder="filter: name, vendor, tag, galaxy…"
+            placeholder="Find a tool: name, company or topic…"
             className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted"
           />
           <span className="text-xs text-muted">{list.length}</span>
@@ -140,13 +140,13 @@ export default function ToolIndex({ tools }: { tools: T[] }) {
           onClick={() => setSort((s) => (s === 'name' ? 'cards' : s === 'cards' ? 'new' : 'name'))}
           className="rounded-md border border-border px-2.5 py-1 font-mono text-xs text-muted hover:text-text"
         >
-          sort: <span className="text-text">{sort}</span> <kbd className="ml-1">N</kbd>
+          sort: <span className="text-text">{sort === 'name' ? 'A–Z' : sort === 'cards' ? 'most updates' : 'newest'}</span> <kbd className="ml-1">N</kbd>
         </button>
       </div>
 
       {list.length === 0 && (
         <p className="rounded-xl border border-dashed border-border p-6 font-mono text-sm text-muted">
-          grep: no tools match. <button className="text-accent hover:underline" onClick={() => { setQ(''); setFree(false); setOss(false); }}>reset filters</button>
+          No tools match. <button className="text-accent hover:underline" onClick={() => { setQ(''); setFree(false); setOss(false); }}>reset filters</button>
         </p>
       )}
 
@@ -161,9 +161,10 @@ export default function ToolIndex({ tools }: { tools: T[] }) {
                 <span>{CATEGORY_LABELS[cat]}</span>
                 <span className="text-muted">({items.length})</span>
                 <a href={`/map?galaxy=${gi + 1}`} className="ml-auto text-xs text-muted hover:text-accent">
-                  view galaxy →
+                  see on map →
                 </a>
               </h2>
+              <p className="-mt-1 mb-3 text-sm text-muted">{CATEGORY_HINTS[cat]}</p>
               <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">{items.map(renderTool)}</ul>
             </section>
           );

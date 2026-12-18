@@ -177,13 +177,13 @@ export default function SwipeDeck({ cards }: { cards: CardView[] }) {
           ))}
         </div>
         <label className="flex items-center gap-2 font-mono text-xs text-muted">
-          <span className="sr-only sm:not-sr-only">galaxy</span>
+          <span className="sr-only">Topic</span>
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
             className="rounded-lg border border-border bg-surface px-2.5 py-1.5 text-text"
           >
-            <option value="all">all galaxies</option>
+            <option value="all">All topics</option>
             {CATEGORIES.map((c) => (
               <option key={c} value={c}>
                 {CATEGORY_LABELS[c]}
@@ -304,8 +304,20 @@ export default function SwipeDeck({ cards }: { cards: CardView[] }) {
             </div>
           </section>
 
-          <aside className="hidden lg:block" aria-label="Keyboard controls">
-            <div className="sticky top-24 rounded-xl border border-border bg-surface p-4 font-mono text-xs">
+          <aside className="hidden lg:block" aria-label="How to use">
+            <div className="simple-only sticky top-24 rounded-xl border border-border bg-surface p-4 text-sm">
+              <p className="mb-3 font-semibold">How it works</p>
+              <ul className="space-y-2.5 text-muted">
+                <li><span className="text-green">★ Save</span>: drag right or tap ★. Find it later under "saved".</li>
+                <li><span className="text-red">✕ Skip</span>: drag left or tap ✕.</li>
+                <li><span className="text-accent-2">✓ Tried it</span>: drag up if you already used it.</li>
+                <li><span className="text-text">↶ Undo</span>: bring back the last card.</li>
+              </ul>
+              <p className="mt-4 border-t border-border pt-3 text-xs leading-relaxed text-muted">
+                Your progress stays in this browser. No account needed.
+              </p>
+            </div>
+            <div className="dev-only sticky top-24 rounded-xl border border-border bg-surface p-4 font-mono text-xs">
               <p className="mb-3 text-muted">// controls</p>
               <ul className="space-y-2">
                 {[

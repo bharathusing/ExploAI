@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import type { ToolView } from '@/lib/types';
-import { CATEGORIES, CATEGORY_LABELS } from '@/lib/constants';
+import { CATEGORIES, CATEGORY_HINTS, CATEGORY_LABELS } from '@/lib/constants';
 import type { Card } from '@/lib/schema';
 import { catVar, ToolMark, Badge } from './ui';
 
@@ -332,7 +332,7 @@ export default function GalaxyMap({ tools, cards }: Props) {
                 }
               }
             }}
-            placeholder="filter planets: mcp, free, python…"
+            placeholder="Find a tool: images, free, coding…"
             className="w-full bg-transparent text-text outline-none placeholder:text-muted"
           />
         </label>
@@ -345,7 +345,7 @@ export default function GalaxyMap({ tools, cards }: Props) {
           </MapBtn>
         </div>
         <p className="ml-auto hidden font-mono text-xs text-muted md:block">
-          <span className="text-accent">●</span> glowing = new in the last 30 days · {hotCount} planets
+          <span className="text-accent">●</span> glowing = news this month · {hotCount} tools
         </p>
       </div>
 
@@ -514,6 +514,7 @@ export default function GalaxyMap({ tools, cards }: Props) {
           <li key={c}>
             <button
               onClick={() => focusGalaxy(i)}
+              title={CATEGORY_HINTS[c]}
               className="flex items-center gap-2 rounded-lg border border-border bg-surface px-2 py-1 text-muted transition hover:border-accent hover:text-text"
             >
               <kbd>{i + 1}</kbd>
@@ -524,7 +525,10 @@ export default function GalaxyMap({ tools, cards }: Props) {
         ))}
       </ol>
 
-      <p className="mx-auto mt-3 max-w-6xl px-5 font-mono text-[11px] text-muted">
+      <p className="simple-only mx-auto mt-3 max-w-6xl px-5 text-xs text-muted">
+        Drag to move around · scroll or use + − to zoom · tap a planet to learn about it · tap a topic above to fly there
+      </p>
+      <p className="dev-only mx-auto mt-3 max-w-6xl px-5 font-mono text-[11px] text-muted">
         drag to pan · scroll to zoom · <kbd>←↑↓→</kbd> move between tools · <kbd>Enter</kbd> swipe its cards · <kbd>1–8</kbd> jump to a galaxy ·{' '}
         <kbd>0</kbd> reset · <kbd>P</kbd> pause · <kbd>/</kbd> filter
       </p>
@@ -588,12 +592,15 @@ function ToolPanel({
       <div className="space-y-4 p-4 text-sm">
         <p className="font-medium">{tool.tagline}</p>
         <p className="text-muted">{tool.description}</p>
+        <p className="simple-only rounded-lg bg-surface-2/60 px-3 py-2 text-xs text-muted">
+          <span className="font-semibold text-text">{CATEGORY_LABELS[tool.category]}:</span> {CATEGORY_HINTS[tool.category]}
+        </p>
 
         <div className="flex flex-wrap gap-1.5">
           {tool.pricing.freeTier && <Badge kind="free">free tier</Badge>}
           {tool.openSource && <Badge kind="open-source">open source</Badge>}
           {tool.pricing.model !== 'open-source' && <Badge kind={tool.pricing.model}>{tool.pricing.model}</Badge>}
-          {tool.status === 'draft' && <Badge kind="beta">draft</Badge>}
+          {tool.status === 'draft' && <Badge kind="beta">unverified</Badge>}
         </div>
         {tool.pricing.note && <p className="font-mono text-xs text-muted"># {tool.pricing.note}</p>}
 
@@ -625,7 +632,7 @@ function ToolPanel({
         {cards.length > 0 && (
           <div>
             <p className="mb-2 font-mono text-xs text-muted">
-              // {cards.length} card{cards.length > 1 ? 's' : ''}
+              {cards.length} update{cards.length > 1 ? 's' : ''}
             </p>
             <ul className="space-y-1">
               {cards.map((c) => (
@@ -642,14 +649,14 @@ function ToolPanel({
               href={`/feed?tool=${tool.id}`}
               className="mt-3 flex items-center justify-center gap-2 rounded-lg bg-accent px-3 py-2 font-mono text-xs font-semibold text-bg hover:opacity-90"
             >
-              swipe {tool.name} cards <kbd className="border-bg/30 bg-transparent text-bg">Enter</kbd>
+              See {tool.name} updates <kbd className="border-bg/30 bg-transparent text-bg">Enter</kbd>
             </a>
           </div>
         )}
 
         {alternatives.length > 0 && (
           <div>
-            <p className="mb-2 font-mono text-xs text-muted">// alternatives</p>
+            <p className="mb-2 text-xs font-semibold text-muted">Similar tools</p>
             <div className="flex flex-wrap gap-1.5">
               {alternatives.map((a) => (
                 <button
