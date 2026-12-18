@@ -1,0 +1,30 @@
+{
+  "id": "lovable",
+  "name": "Lovable",
+  "category": "design-ui-generators",
+  "tagline": "Build full-stack apps by chatting, with Supabase built in.",
+  "description": "Chat-driven app builder that generates React apps with a backend, auth and database, and syncs code to GitHub.",
+  "url": "https://lovable.dev",
+  "vendor": "Lovable",
+  "pricing": {
+    "model": "freemium",
+    "freeTier": true,
+    "note": "Free plan with daily credits."
+  },
+  "openSource": false,
+  "platforms": [
+    "web"
+  ],
+  "tags": [
+    "app-builder"
+  ],
+  "stacks": [
+    "react"
+  ],
+  "alternatives": [
+    "v0",
+    "bolt"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

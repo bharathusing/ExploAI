@@ -1,0 +1,35 @@
+{
+  "id": "ollama",
+  "name": "Ollama",
+  "category": "open-local-models",
+  "tagline": "Run open models locally with one command.",
+  "description": "Download and run open models on your own machine from the terminal or desktop app, with an OpenAI-compatible local API.",
+  "url": "https://ollama.com",
+  "github": "https://github.com/ollama/ollama",
+  "vendor": "Ollama",
+  "pricing": {
+    "model": "open-source",
+    "freeTier": true,
+    "note": "Free and open source; optional paid cloud models."
+  },
+  "openSource": true,
+  "platforms": [
+    "cli",
+    "desktop",
+    "api"
+  ],
+  "tags": [
+    "local",
+    "cli"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "alternatives": [
+    "lm-studio",
+    "llama-cpp",
+    "vllm"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

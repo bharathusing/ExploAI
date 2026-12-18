@@ -1,0 +1,11 @@
+{
+  "id": "hugging-face-free",
+  "toolId": "hugging-face",
+  "kind": "free-tier",
+  "offer": "Free Hub, free CPU Spaces and small monthly Inference Providers credits.",
+  "catch": "Credits are small; GPU Spaces cost money.",
+  "needsCard": false,
+  "expires": null,
+  "source": "https://huggingface.co/pricing",
+  "status": "draft"
+}

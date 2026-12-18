@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-18-flux-license-check",
+  "toolId": "flux",
+  "type": "tip",
+  "title": "Check FLUX licenses before commercial use",
+  "what": "Some FLUX models have open weights for non-commercial use only; commercial use needs the API or a license.",
+  "whyDevsCare": "Pick the right variant before you build a product on it.",
+  "badges": [],
+  "stacks": [
+    "any"
+  ],
+  "level": "beginner",
+  "source": "https://bfl.ai",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "windsurf-free",
+  "toolId": "windsurf",
+  "kind": "free-tier",
+  "offer": "Windsurf Free plan with a monthly allowance of agent credits.",
+  "catch": "Credit allowance is small for daily heavy use.",
+  "needsCard": false,
+  "expires": null,
+  "source": "https://windsurf.com/pricing",
+  "status": "draft"
+}

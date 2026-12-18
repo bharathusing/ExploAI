@@ -1,0 +1,11 @@
+{
+  "id": "chroma-open-source",
+  "toolId": "chroma",
+  "kind": "open-source",
+  "offer": "Chroma: free, open-source vector database, runs in-process.",
+  "catch": "Hosted cloud is paid beyond its free allowance.",
+  "needsCard": false,
+  "expires": null,
+  "source": "https://github.com/chroma-core/chroma",
+  "status": "draft"
+}

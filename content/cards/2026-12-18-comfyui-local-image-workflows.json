@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-18-comfyui-local-image-workflows",
+  "toolId": "comfyui",
+  "type": "feature",
+  "title": "Visual pipelines for image generation",
+  "what": "ComfyUI lets you wire models, prompts and post-processing as nodes and share whole workflows as files.",
+  "whyDevsCare": "Reproducible image pipelines you can version and automate.",
+  "badges": [
+    "free",
+    "open-source"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "intermediate",
+  "source": "https://github.com/comfyanonymous/ComfyUI",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

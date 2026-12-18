@@ -1,0 +1,22 @@
+{
+  "id": "2026-12-18-github-copilot-custom-instructions",
+  "toolId": "github-copilot",
+  "type": "tip",
+  "title": "Repo-wide instructions for Copilot",
+  "what": "Add .github/copilot-instructions.md to your repo. Copilot chat and agent mode include it in every request for that repository.",
+  "whyDevsCare": "Your whole team gets the same project context automatically.",
+  "tryIt": {
+    "lang": "markdown",
+    "code": "# Copilot instructions\n- This is a Next.js app using the App Router.\n- Use pnpm, not npm.\n- Write tests with Vitest next to the file.",
+    "note": "Save as .github/copilot-instructions.md"
+  },
+  "badges": [],
+  "stacks": [
+    "any"
+  ],
+  "level": "beginner",
+  "source": "https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

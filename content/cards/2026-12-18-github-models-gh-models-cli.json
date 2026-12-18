@@ -1,0 +1,23 @@
+{
+  "id": "2026-12-18-github-models-gh-models-cli",
+  "toolId": "github-models",
+  "type": "free",
+  "title": "Try models from the GitHub CLI for free",
+  "what": "The gh models extension lets you chat with and compare models from the terminal using your GitHub account.",
+  "whyDevsCare": "Free model access with an account you already have.",
+  "tryIt": {
+    "lang": "bash",
+    "code": "gh extension install https://github.com/github/gh-models\ngh models list\ngh models run <model-id> \"Explain RAG in one line\""
+  },
+  "badges": [
+    "free"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "beginner",
+  "source": "https://docs.github.com/en/github-models",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

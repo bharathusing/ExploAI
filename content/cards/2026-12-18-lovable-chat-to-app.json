@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-18-lovable-chat-to-app",
+  "toolId": "lovable",
+  "type": "free",
+  "title": "Chat your way to a working app with a database",
+  "what": "Lovable generates a React app with Supabase auth and database from a conversation and syncs it to GitHub.",
+  "whyDevsCare": "Ship an MVP fast and keep the code.",
+  "badges": [
+    "free"
+  ],
+  "stacks": [
+    "react"
+  ],
+  "level": "beginner",
+  "source": "https://lovable.dev",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "2026-12-18-claude-code-claude-md-init",
+  "toolId": "claude-code",
+  "type": "tip",
+  "title": "Give the agent project memory with CLAUDE.md",
+  "what": "Run /init inside Claude Code to generate a CLAUDE.md with your build commands, conventions and architecture notes. It is loaded every session.",
+  "whyDevsCare": "Stops you repeating \"we use pnpm, run tests with…\" in every chat.",
+  "tryIt": {
+    "lang": "text",
+    "code": "/init",
+    "note": "Type it inside a Claude Code session."
+  },
+  "badges": [],
+  "stacks": [
+    "any"
+  ],
+  "level": "beginner",
+  "source": "https://code.claude.com/docs/en/memory",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

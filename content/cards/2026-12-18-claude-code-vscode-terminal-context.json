@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-18-claude-code-vscode-terminal-context",
+  "toolId": "claude-code",
+  "type": "feature",
+  "title": "Ask Claude about your VS Code terminal output",
+  "what": "In the VS Code extension, Claude can read your integrated terminal and open tabs, so you can ask \"why did this fail?\" without pasting logs.",
+  "whyDevsCare": "Removes the copy-paste step from every debugging question.",
+  "badges": [
+    "new"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "beginner",
+  "source": "https://claude.com/changelog/vs-code-reads-terminal-and-tabs",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

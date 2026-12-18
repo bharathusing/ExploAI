@@ -1,0 +1,11 @@
+{
+  "id": "whisper-open-source",
+  "toolId": "whisper",
+  "kind": "open-source",
+  "offer": "Whisper speech-to-text, free and open source.",
+  "catch": "Slow on CPU for long audio; use a smaller model or a GPU.",
+  "needsCard": false,
+  "expires": null,
+  "source": "https://github.com/openai/whisper",
+  "status": "draft"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-18-claude-code-resume-workflows",
+  "toolId": "claude-code",
+  "type": "feature",
+  "title": "Resume failed or stopped workflows",
+  "what": "Workflows that failed or were stopped can now be resumed from /workflows instead of starting over.",
+  "whyDevsCare": "Long multi-step runs no longer lose all progress to one failure.",
+  "badges": [
+    "new"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "intermediate",
+  "source": "https://code.claude.com/docs/en/changelog",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

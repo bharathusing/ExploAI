@@ -1,0 +1,11 @@
+{
+  "id": "qdrant-free-cluster",
+  "toolId": "qdrant",
+  "kind": "free-tier",
+  "offer": "Qdrant Cloud free cluster for small projects, no card.",
+  "catch": "Small storage; free clusters can be suspended when idle.",
+  "needsCard": false,
+  "expires": null,
+  "source": "https://qdrant.tech/pricing/",
+  "status": "draft"
+}

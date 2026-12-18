@@ -1,0 +1,33 @@
+{
+  "id": "lm-studio",
+  "name": "LM Studio",
+  "category": "open-local-models",
+  "tagline": "Desktop app to discover, download and run local models.",
+  "description": "A friendly desktop app for running open models locally, with a chat UI, a model browser and a local OpenAI-compatible server.",
+  "url": "https://lmstudio.ai",
+  "vendor": "LM Studio",
+  "pricing": {
+    "model": "free",
+    "freeTier": true,
+    "note": "Free, including for work use."
+  },
+  "openSource": false,
+  "platforms": [
+    "desktop",
+    "cli",
+    "api"
+  ],
+  "tags": [
+    "local",
+    "desktop"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "alternatives": [
+    "ollama",
+    "llama-cpp"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

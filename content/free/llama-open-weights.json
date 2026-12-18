@@ -1,0 +1,11 @@
+{
+  "id": "llama-open-weights",
+  "toolId": "meta-llama",
+  "kind": "open-source",
+  "offer": "Llama open weights, free to download and run.",
+  "catch": "Llama license has conditions (e.g. for very large companies and naming).",
+  "needsCard": false,
+  "expires": null,
+  "source": "https://www.llama.com",
+  "status": "draft"
+}

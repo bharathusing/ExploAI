@@ -1,0 +1,23 @@
+{
+  "id": "2026-12-18-openai-codex-install-cli",
+  "toolId": "openai-codex",
+  "type": "tip",
+  "title": "Run the Codex CLI locally",
+  "what": "Install the open-source Codex CLI and run it in a repo. Sign in with ChatGPT or use an API key.",
+  "whyDevsCare": "A terminal agent you can read the source of and run anywhere.",
+  "tryIt": {
+    "lang": "bash",
+    "code": "npm install -g @openai/codex\ncodex"
+  },
+  "badges": [
+    "open-source"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "beginner",
+  "source": "https://github.com/openai/codex",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

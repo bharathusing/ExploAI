@@ -1,0 +1,38 @@
+{
+  "id": "github-copilot",
+  "name": "GitHub Copilot",
+  "category": "coding-agents",
+  "tagline": "AI pair programmer, coding agent and code review across GitHub.",
+  "description": "Completions, chat, agent mode and a cloud coding agent that opens pull requests, plus Copilot code review. Works in VS Code, JetBrains, Xcode, the CLI and on github.com.",
+  "url": "https://github.com/features/copilot",
+  "docs": "https://docs.github.com/en/copilot",
+  "changelog": "https://github.blog/changelog/label/copilot/",
+  "vendor": "GitHub",
+  "pricing": {
+    "model": "freemium",
+    "freeTier": true,
+    "note": "Copilot Free plan; free Pro for verified students."
+  },
+  "openSource": false,
+  "platforms": [
+    "vscode",
+    "jetbrains",
+    "cli",
+    "web"
+  ],
+  "tags": [
+    "ide",
+    "agent",
+    "code-review"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "alternatives": [
+    "cursor",
+    "claude-code",
+    "windsurf"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

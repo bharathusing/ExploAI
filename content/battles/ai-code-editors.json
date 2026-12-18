@@ -1,0 +1,63 @@
+{
+  "id": "ai-code-editors",
+  "title": "AI code editors",
+  "job": "You want AI built into the editor you code in all day.",
+  "tools": [
+    "cursor",
+    "windsurf",
+    "github-copilot",
+    "zed"
+  ],
+  "rows": [
+    {
+      "label": "Base",
+      "values": [
+        "VS Code fork",
+        "VS Code fork",
+        "Extension for many IDEs",
+        "Own editor (Rust)"
+      ]
+    },
+    {
+      "label": "Free plan",
+      "values": [
+        "Hobby (limited)",
+        "Free (limited credits)",
+        "Copilot Free",
+        "Free editor + AI allowance"
+      ]
+    },
+    {
+      "label": "Agent mode",
+      "values": [
+        "Yes, plus cloud agents",
+        "Cascade",
+        "Agent mode + cloud agent",
+        "Agent panel + external agents"
+      ]
+    },
+    {
+      "label": "Keeps your IDE",
+      "values": [
+        "No, switch editors",
+        "No, switch editors",
+        "Yes",
+        "No, switch editors"
+      ],
+      "winner": "github-copilot"
+    },
+    {
+      "label": "Open source",
+      "values": [
+        "No",
+        "No",
+        "No",
+        "Yes"
+      ],
+      "winner": "zed"
+    }
+  ],
+  "verdict": "Want to keep VS Code or JetBrains? Copilot. Want the most AI-native editor? Cursor. Care about speed and open source? Zed.",
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "mcp",
+  "name": "Model Context Protocol",
+  "category": "agents-mcp",
+  "tagline": "The open standard for connecting AI apps to tools and data.",
+  "description": "An open protocol that lets AI apps and agents use tools, data and prompts from MCP servers. Supported by most major AI clients and IDEs.",
+  "url": "https://modelcontextprotocol.io",
+  "github": "https://github.com/modelcontextprotocol",
+  "vendor": "Agentic AI Foundation",
+  "pricing": {
+    "model": "open-source",
+    "freeTier": true
+  },
+  "openSource": true,
+  "platforms": [
+    "api"
+  ],
+  "tags": [
+    "protocol",
+    "tools"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "alternatives": [],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

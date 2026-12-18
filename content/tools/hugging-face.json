@@ -1,0 +1,35 @@
+{
+  "id": "hugging-face",
+  "name": "Hugging Face",
+  "category": "open-local-models",
+  "tagline": "The home of open models, datasets and demos.",
+  "description": "Hub for open models and datasets, Spaces for hosting demos, and Inference Providers to call many models through one API.",
+  "url": "https://huggingface.co",
+  "docs": "https://huggingface.co/docs",
+  "vendor": "Hugging Face",
+  "pricing": {
+    "model": "freemium",
+    "freeTier": true,
+    "note": "Free hub; small free inference credits."
+  },
+  "openSource": false,
+  "platforms": [
+    "web",
+    "api",
+    "cli"
+  ],
+  "tags": [
+    "models",
+    "datasets"
+  ],
+  "stacks": [
+    "python",
+    "data-ml"
+  ],
+  "alternatives": [
+    "ollama",
+    "openrouter"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

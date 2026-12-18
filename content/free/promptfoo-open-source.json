@@ -1,0 +1,11 @@
+{
+  "id": "promptfoo-open-source",
+  "toolId": "promptfoo",
+  "kind": "open-source",
+  "offer": "promptfoo CLI for evals and red-teaming, free and open source.",
+  "catch": "You still pay for the model calls your tests make.",
+  "needsCard": false,
+  "expires": null,
+  "source": "https://github.com/promptfoo/promptfoo",
+  "status": "draft"
+}

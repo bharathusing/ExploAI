@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-18-claude-code-install-and-start",
+  "toolId": "claude-code",
+  "type": "tip",
+  "title": "Start Claude Code in any repo in 30 seconds",
+  "what": "Install the CLI, open a project folder and run claude. It reads your code and can edit files and run commands with your approval.",
+  "whyDevsCare": "The fastest way to try an agent on real code without changing editors.",
+  "tryIt": {
+    "lang": "bash",
+    "code": "npm install -g @anthropic-ai/claude-code\ncd my-project\nclaude",
+    "note": "Needs a Claude plan or an API key on first run."
+  },
+  "badges": [
+    "paid"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "beginner",
+  "source": "https://code.claude.com/docs/en/quickstart",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

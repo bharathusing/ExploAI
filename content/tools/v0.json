@@ -1,0 +1,33 @@
+{
+  "id": "v0",
+  "name": "v0",
+  "category": "design-ui-generators",
+  "tagline": "Generate React + Tailwind UIs and apps from a prompt.",
+  "description": "Describe a UI or app and v0 builds it with React, Tailwind and shadcn/ui, ready to export or deploy to Vercel.",
+  "url": "https://v0.app",
+  "vendor": "Vercel",
+  "pricing": {
+    "model": "freemium",
+    "freeTier": true,
+    "note": "Free plan with monthly credits."
+  },
+  "openSource": false,
+  "platforms": [
+    "web"
+  ],
+  "tags": [
+    "ui",
+    "react"
+  ],
+  "stacks": [
+    "react",
+    "nextjs"
+  ],
+  "alternatives": [
+    "bolt",
+    "lovable",
+    "google-ai-studio"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

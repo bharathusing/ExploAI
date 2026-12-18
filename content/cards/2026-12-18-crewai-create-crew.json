@@ -1,0 +1,21 @@
+{
+  "id": "2026-12-18-crewai-create-crew",
+  "toolId": "crewai",
+  "type": "tip",
+  "title": "Spin up a multi-agent crew",
+  "what": "The crewai CLI scaffolds a project with agents and tasks defined in YAML, ready to run.",
+  "whyDevsCare": "See how role-based multi-agent setups work in minutes.",
+  "tryIt": {
+    "lang": "bash",
+    "code": "pip install crewai\ncrewai create crew my_crew\ncd my_crew && crewai run"
+  },
+  "badges": [],
+  "stacks": [
+    "python"
+  ],
+  "level": "intermediate",
+  "source": "https://docs.crewai.com",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-07-cursor-team-agents-agent-sdk",
+  "toolId": "cursor",
+  "type": "news",
+  "title": "Cursor adds shared team agents and an Agent SDK",
+  "what": "Teams can share agents they own together, build and share live apps from Cursor, and use a new Agent SDK. Cloud agents now handle up to 300 repos.",
+  "whyDevsCare": "Agents become team infrastructure instead of one person's chat history.",
+  "badges": [
+    "new"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "intermediate",
+  "source": "https://cursor.com/changelog",
+  "publishedOn": "2026-12-07",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

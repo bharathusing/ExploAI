@@ -1,0 +1,41 @@
+{
+  "id": "claude-code",
+  "name": "Claude Code",
+  "category": "coding-agents",
+  "tagline": "Agentic coding in your terminal, IDE, desktop and browser.",
+  "description": "Anthropic's coding agent: reads your repo, edits files, runs commands and tests, and works with MCP servers, hooks and subagents. Runs in the terminal, VS Code, JetBrains, the desktop app and the web.",
+  "url": "https://www.claude.com/product/claude-code",
+  "docs": "https://code.claude.com/docs",
+  "changelog": "https://code.claude.com/docs/en/changelog",
+  "github": "https://github.com/anthropics/claude-code",
+  "vendor": "Anthropic",
+  "pricing": {
+    "model": "paid",
+    "freeTier": false,
+    "note": "Needs a Claude subscription or API key."
+  },
+  "openSource": false,
+  "platforms": [
+    "cli",
+    "vscode",
+    "jetbrains",
+    "desktop",
+    "web"
+  ],
+  "tags": [
+    "agent",
+    "cli",
+    "mcp"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "alternatives": [
+    "openai-codex",
+    "gemini-cli",
+    "opencode",
+    "cursor"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

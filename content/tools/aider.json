@@ -1,0 +1,34 @@
+{
+  "id": "aider",
+  "name": "Aider",
+  "category": "coding-agents",
+  "tagline": "AI pair programming in your terminal, git-native.",
+  "description": "Open-source terminal tool that edits code in your local git repo and commits each change with a sensible message. Works with most model providers and local models.",
+  "url": "https://aider.chat",
+  "github": "https://github.com/Aider-AI/aider",
+  "vendor": "Aider",
+  "pricing": {
+    "model": "open-source",
+    "freeTier": true,
+    "note": "Free; you pay your model provider."
+  },
+  "openSource": true,
+  "platforms": [
+    "cli"
+  ],
+  "tags": [
+    "cli",
+    "git",
+    "byok"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "alternatives": [
+    "claude-code",
+    "opencode",
+    "cline"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

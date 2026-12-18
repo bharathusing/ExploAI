@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-18-cline-approval-flow",
+  "toolId": "cline",
+  "type": "feature",
+  "title": "Cline asks before every action",
+  "what": "Cline shows each file edit and terminal command for approval, or lets you auto-approve chosen actions.",
+  "whyDevsCare": "Agent power with full control: good for learning what agents actually do.",
+  "badges": [
+    "open-source"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "beginner",
+  "source": "https://github.com/cline/cline",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-18-ollama-openai-compatible-api",
+  "toolId": "ollama",
+  "type": "tip",
+  "title": "Ollama speaks the OpenAI API locally",
+  "what": "Ollama serves an OpenAI-compatible API on localhost:11434/v1, so existing OpenAI code can talk to local models.",
+  "whyDevsCare": "Develop offline and for free, then switch to a hosted model by changing the base URL.",
+  "tryIt": {
+    "lang": "bash",
+    "code": "ollama pull qwen3\ncurl http://localhost:11434/v1/chat/completions \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"model\":\"qwen3\",\"messages\":[{\"role\":\"user\",\"content\":\"Hi\"}]}'"
+  },
+  "badges": [
+    "free",
+    "open-source"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "beginner",
+  "source": "https://docs.ollama.com/api/openai-compatibility",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

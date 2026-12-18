@@ -1,0 +1,11 @@
+{
+  "id": "ollama-open-source",
+  "toolId": "ollama",
+  "kind": "open-source",
+  "offer": "Run open models locally for free with Ollama.",
+  "catch": "Needs a decent machine; big models need lots of RAM or VRAM.",
+  "needsCard": false,
+  "expires": null,
+  "source": "https://github.com/ollama/ollama",
+  "status": "draft"
+}

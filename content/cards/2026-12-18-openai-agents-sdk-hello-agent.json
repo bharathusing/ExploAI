@@ -1,0 +1,21 @@
+{
+  "id": "2026-12-18-openai-agents-sdk-hello-agent",
+  "toolId": "openai-agents-sdk",
+  "type": "tip",
+  "title": "Hello world with the OpenAI Agents SDK",
+  "what": "Define an Agent with instructions and run it with Runner. Add tools and handoffs as you grow.",
+  "whyDevsCare": "A small, readable starting point for Python agents.",
+  "tryIt": {
+    "lang": "python",
+    "code": "pip install openai-agents\n\nfrom agents import Agent, Runner\nagent = Agent(name=\"Helper\", instructions=\"Be concise.\")\nprint(Runner.run_sync(agent, \"What is MCP?\").final_output)"
+  },
+  "badges": [],
+  "stacks": [
+    "python"
+  ],
+  "level": "beginner",
+  "source": "https://openai.github.io/openai-agents-python/",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

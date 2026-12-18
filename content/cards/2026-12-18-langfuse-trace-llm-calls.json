@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-18-langfuse-trace-llm-calls",
+  "toolId": "langfuse",
+  "type": "feature",
+  "title": "See every LLM call your app makes",
+  "what": "Langfuse traces prompts, responses, latency and cost across your app and agents, and lets you score outputs.",
+  "whyDevsCare": "You can't improve what you can't see; debugging agents gets much easier.",
+  "badges": [
+    "free",
+    "open-source"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "intermediate",
+  "source": "https://langfuse.com/docs",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

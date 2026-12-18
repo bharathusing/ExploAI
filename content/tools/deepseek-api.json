@@ -1,0 +1,33 @@
+{
+  "id": "deepseek-api",
+  "name": "DeepSeek API",
+  "category": "llm-apis",
+  "tagline": "Low-cost reasoning and chat models, OpenAI-compatible.",
+  "description": "API for DeepSeek models with an OpenAI-compatible interface and very low per-token prices. Weights are also released openly.",
+  "url": "https://platform.deepseek.com",
+  "docs": "https://api-docs.deepseek.com",
+  "vendor": "DeepSeek",
+  "pricing": {
+    "model": "paid",
+    "freeTier": false,
+    "note": "Pay as you go, low prices."
+  },
+  "openSource": false,
+  "platforms": [
+    "api"
+  ],
+  "tags": [
+    "llm",
+    "api",
+    "cheap"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "alternatives": [
+    "openai-api",
+    "mistral-api"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "gpt-oss",
+  "name": "gpt-oss",
+  "category": "open-local-models",
+  "tagline": "OpenAI's open-weight reasoning models, Apache 2.0.",
+  "description": "Open-weight reasoning models from OpenAI that you can run locally or on many providers, under the Apache 2.0 license.",
+  "url": "https://github.com/openai/gpt-oss",
+  "github": "https://github.com/openai/gpt-oss",
+  "vendor": "OpenAI",
+  "pricing": {
+    "model": "open-source",
+    "freeTier": true,
+    "note": "Apache 2.0 open weights."
+  },
+  "openSource": true,
+  "platforms": [
+    "self-host"
+  ],
+  "tags": [
+    "open-weights",
+    "reasoning"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "alternatives": [
+    "qwen",
+    "meta-llama"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

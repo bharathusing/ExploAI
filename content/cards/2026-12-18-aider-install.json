@@ -1,0 +1,23 @@
+{
+  "id": "2026-12-18-aider-install",
+  "toolId": "aider",
+  "type": "tip",
+  "title": "Aider commits every AI change to git",
+  "what": "Aider edits files in your repo and makes a git commit for each change, so you can undo anything.",
+  "whyDevsCare": "Easy review and rollback of AI edits.",
+  "tryIt": {
+    "lang": "bash",
+    "code": "python -m pip install aider-install\naider-install\naider"
+  },
+  "badges": [
+    "open-source"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "beginner",
+  "source": "https://aider.chat/docs/install.html",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

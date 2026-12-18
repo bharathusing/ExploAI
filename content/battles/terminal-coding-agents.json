@@ -1,0 +1,62 @@
+{
+  "id": "terminal-coding-agents",
+  "title": "Terminal coding agents",
+  "job": "You want an AI agent that edits your repo and runs commands from the terminal.",
+  "tools": [
+    "claude-code",
+    "openai-codex",
+    "gemini-cli",
+    "opencode"
+  ],
+  "rows": [
+    {
+      "label": "Open source",
+      "values": [
+        "No",
+        "Yes (CLI)",
+        "Yes",
+        "Yes"
+      ]
+    },
+    {
+      "label": "Cost to start",
+      "values": [
+        "Claude plan or API key",
+        "ChatGPT plan or API key",
+        "Free with Google account",
+        "Free + your model provider"
+      ],
+      "winner": "gemini-cli"
+    },
+    {
+      "label": "Models",
+      "values": [
+        "Claude",
+        "OpenAI",
+        "Gemini",
+        "Any provider or local"
+      ]
+    },
+    {
+      "label": "Extensibility",
+      "values": [
+        "MCP, hooks, skills, subagents, plugins",
+        "MCP, AGENTS.md",
+        "MCP, extensions",
+        "MCP, custom agents"
+      ]
+    },
+    {
+      "label": "Also runs in",
+      "values": [
+        "VS Code, JetBrains, desktop, web",
+        "IDE extension, cloud",
+        "IDE companion",
+        "Terminal-first"
+      ]
+    }
+  ],
+  "verdict": "Start free with Gemini CLI or opencode. For the deepest agent features (hooks, subagents, plugins), Claude Code leads; Codex fits teams already on ChatGPT plans.",
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

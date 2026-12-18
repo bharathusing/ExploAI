@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-18-chroma-in-memory-rag",
+  "toolId": "chroma",
+  "type": "tip",
+  "title": "RAG prototype in 4 lines with Chroma",
+  "what": "Chroma runs in-process and embeds documents for you, so you can test retrieval with no server.",
+  "whyDevsCare": "The fastest way to see whether RAG helps your use case.",
+  "tryIt": {
+    "lang": "python",
+    "code": "import chromadb\ncol = chromadb.Client().create_collection(\"docs\")\ncol.add(ids=[\"1\"], documents=[\"MCP connects AI apps to tools\"])\nprint(col.query(query_texts=[\"what is MCP?\"], n_results=1))"
+  },
+  "badges": [
+    "free",
+    "open-source"
+  ],
+  "stacks": [
+    "python"
+  ],
+  "level": "beginner",
+  "source": "https://docs.trychroma.com",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-18-groq-openai-compatible-quickstart",
+  "toolId": "groq",
+  "type": "free",
+  "title": "Free, very fast open models with Groq",
+  "what": "Groq serves open models through an OpenAI-compatible endpoint with a no-card free tier.",
+  "whyDevsCare": "Swap the base URL in existing OpenAI code and get huge speed for free.",
+  "tryIt": {
+    "lang": "bash",
+    "code": "curl https://api.groq.com/openai/v1/chat/completions \\\n  -H \"Authorization: Bearer $GROQ_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"model\":\"openai/gpt-oss-120b\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}]}'"
+  },
+  "badges": [
+    "free"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "beginner",
+  "source": "https://console.groq.com/docs/quickstart",
+  "triedIt": false,
+  "gotchas": [
+    "Per-day token limits on the free tier."
+  ],
+  "status": "draft"
+}

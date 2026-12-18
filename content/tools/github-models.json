@@ -1,0 +1,34 @@
+{
+  "id": "github-models",
+  "name": "GitHub Models",
+  "category": "llm-apis",
+  "tagline": "Try and compare top models for free with your GitHub account.",
+  "description": "A playground and API on GitHub to try models from several vendors, compare them side by side and store prompts in your repo.",
+  "url": "https://github.com/marketplace/models",
+  "docs": "https://docs.github.com/en/github-models",
+  "vendor": "GitHub",
+  "pricing": {
+    "model": "freemium",
+    "freeTier": true,
+    "note": "Free, rate-limited usage with a GitHub account."
+  },
+  "openSource": false,
+  "platforms": [
+    "web",
+    "api",
+    "cli"
+  ],
+  "tags": [
+    "playground",
+    "api"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "alternatives": [
+    "openrouter",
+    "google-ai-studio"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "jetbrains-junie",
+  "name": "Junie",
+  "category": "coding-agents",
+  "tagline": "JetBrains' coding agent inside IntelliJ-based IDEs.",
+  "description": "An agent that plans and carries out multi-step coding tasks inside JetBrains IDEs, using the IDE's inspections and test runners.",
+  "url": "https://www.jetbrains.com/junie/",
+  "vendor": "JetBrains",
+  "pricing": {
+    "model": "paid",
+    "freeTier": false,
+    "note": "Part of JetBrains AI plans."
+  },
+  "openSource": false,
+  "platforms": [
+    "jetbrains"
+  ],
+  "tags": [
+    "agent",
+    "ide"
+  ],
+  "stacks": [
+    "java",
+    "python",
+    "any"
+  ],
+  "alternatives": [
+    "github-copilot",
+    "claude-code"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

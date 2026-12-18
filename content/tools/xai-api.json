@@ -1,0 +1,31 @@
+{
+  "id": "xai-api",
+  "name": "xAI API",
+  "category": "llm-apis",
+  "tagline": "Grok models via an OpenAI-compatible API.",
+  "description": "xAI's developer API for Grok models, including reasoning and coding models.",
+  "url": "https://x.ai/api",
+  "docs": "https://docs.x.ai",
+  "vendor": "xAI",
+  "pricing": {
+    "model": "paid",
+    "freeTier": false
+  },
+  "openSource": false,
+  "platforms": [
+    "api"
+  ],
+  "tags": [
+    "llm",
+    "api"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "alternatives": [
+    "openai-api",
+    "anthropic-api"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

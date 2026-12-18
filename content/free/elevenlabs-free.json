@@ -1,0 +1,11 @@
+{
+  "id": "elevenlabs-free",
+  "toolId": "elevenlabs",
+  "kind": "free-tier",
+  "offer": "ElevenLabs free plan with monthly text-to-speech credits.",
+  "catch": "Free output needs attribution and can't be used commercially.",
+  "needsCard": false,
+  "expires": null,
+  "source": "https://elevenlabs.io/pricing",
+  "status": "draft"
+}

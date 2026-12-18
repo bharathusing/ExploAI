@@ -1,0 +1,23 @@
+{
+  "id": "2026-12-18-vercel-ai-sdk-generate-text",
+  "toolId": "vercel-ai-sdk",
+  "type": "tip",
+  "title": "Provider-agnostic AI calls in TypeScript",
+  "what": "The AI SDK gives one generateText / streamText API over many providers. Swap models without rewriting code.",
+  "whyDevsCare": "Avoid lock-in and stream responses into React with little code.",
+  "tryIt": {
+    "lang": "ts",
+    "code": "import { generateText } from \"ai\";\nimport { google } from \"@ai-sdk/google\";\n\nconst { text } = await generateText({\n  model: google(process.env.MODEL!),\n  prompt: \"Explain RAG in one line\",\n});\nconsole.log(text);"
+  },
+  "badges": [],
+  "stacks": [
+    "typescript",
+    "react",
+    "nextjs"
+  ],
+  "level": "beginner",
+  "source": "https://ai-sdk.dev/docs/introduction",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

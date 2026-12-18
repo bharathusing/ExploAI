@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-18-llama-cpp-server-from-hf",
+  "toolId": "llama-cpp",
+  "type": "tip",
+  "title": "Serve a Hugging Face GGUF model with one command",
+  "what": "llama-server can download a GGUF model straight from Hugging Face and serve it with a web UI and OpenAI-compatible API.",
+  "whyDevsCare": "Maximum control with no extra tools.",
+  "tryIt": {
+    "lang": "bash",
+    "code": "llama-server -hf ggml-org/gemma-3-1b-it-GGUF"
+  },
+  "badges": [
+    "free",
+    "open-source"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "intermediate",
+  "source": "https://github.com/ggml-org/llama.cpp",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

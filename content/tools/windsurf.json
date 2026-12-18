@@ -1,0 +1,34 @@
+{
+  "id": "windsurf",
+  "name": "Windsurf",
+  "category": "coding-agents",
+  "tagline": "Agentic IDE with Cascade, its flow-aware coding agent.",
+  "description": "An AI code editor centred on Cascade, an agent that tracks what you are doing and edits across files. Also ships plugins for other IDEs.",
+  "url": "https://windsurf.com",
+  "vendor": "Windsurf",
+  "pricing": {
+    "model": "freemium",
+    "freeTier": true,
+    "note": "Free plan with limited credits."
+  },
+  "openSource": false,
+  "platforms": [
+    "desktop",
+    "vscode",
+    "jetbrains"
+  ],
+  "tags": [
+    "ide",
+    "agent"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "alternatives": [
+    "cursor",
+    "github-copilot",
+    "zed"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

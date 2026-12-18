@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-18-windsurf-cascade",
+  "toolId": "windsurf",
+  "type": "feature",
+  "title": "Cascade tracks what you are doing",
+  "what": "Windsurf's Cascade agent follows your edits and terminal activity so you can say \"continue\" instead of re-explaining.",
+  "whyDevsCare": "Less context-setting in every prompt.",
+  "badges": [],
+  "stacks": [
+    "any"
+  ],
+  "level": "beginner",
+  "source": "https://windsurf.com",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

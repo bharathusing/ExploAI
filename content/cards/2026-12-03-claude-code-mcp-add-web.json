@@ -1,0 +1,26 @@
+{
+  "id": "2026-12-03-claude-code-mcp-add-web",
+  "toolId": "claude-code",
+  "type": "news",
+  "title": "claude mcp add --web adds remote MCP servers as connectors",
+  "what": "A new --web flag adds a remote MCP server as a claude.ai connector straight from the terminal.",
+  "whyDevsCare": "One command makes the same tool available across Claude Code and Claude apps.",
+  "tryIt": {
+    "lang": "bash",
+    "code": "claude mcp add --web <name> <server-url>"
+  },
+  "badges": [
+    "new"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "intermediate",
+  "source": "https://code.claude.com/docs/en/changelog",
+  "publishedOn": "2026-12-03",
+  "triedIt": false,
+  "gotchas": [
+    "Check `claude mcp add --help` for the exact argument order."
+  ],
+  "status": "draft"
+}

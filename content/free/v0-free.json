@@ -1,0 +1,11 @@
+{
+  "id": "v0-free",
+  "toolId": "v0",
+  "kind": "free-tier",
+  "offer": "v0 free plan with monthly credits to generate UIs.",
+  "catch": "Credits go quickly on bigger apps.",
+  "needsCard": false,
+  "expires": null,
+  "source": "https://v0.app/pricing",
+  "status": "draft"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "continue-open-source",
+  "toolId": "continue",
+  "kind": "open-source",
+  "offer": "Continue is free and open source; run it fully local with Ollama.",
+  "catch": "Local autocomplete quality depends on your model and hardware.",
+  "needsCard": false,
+  "expires": null,
+  "source": "https://github.com/continuedev/continue",
+  "status": "draft"
+}

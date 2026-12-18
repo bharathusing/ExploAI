@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-18-mcp-mcp-apps",
+  "toolId": "mcp",
+  "type": "feature",
+  "title": "MCP Apps: interactive UI from MCP servers",
+  "what": "The MCP Apps extension (SEP-1865) standardises how MCP servers return interactive UI that clients can render.",
+  "whyDevsCare": "Tools can show forms, charts and pickers instead of only text.",
+  "badges": [],
+  "stacks": [
+    "any"
+  ],
+  "level": "advanced",
+  "source": "https://blog.modelcontextprotocol.io/posts/page/2/",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

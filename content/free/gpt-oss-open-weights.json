@@ -1,0 +1,11 @@
+{
+  "id": "gpt-oss-open-weights",
+  "toolId": "gpt-oss",
+  "kind": "open-source",
+  "offer": "gpt-oss open-weight models under Apache 2.0, free to download and use commercially.",
+  "catch": "The larger model needs a high-end GPU; the smaller runs on good laptops.",
+  "needsCard": false,
+  "expires": null,
+  "source": "https://github.com/openai/gpt-oss",
+  "status": "draft"
+}

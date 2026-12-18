@@ -1,0 +1,33 @@
+{
+  "id": "chroma",
+  "name": "Chroma",
+  "category": "ai-dev-infra",
+  "tagline": "Open-source embedding database, easy to start.",
+  "description": "A simple, open-source vector database you can run in-process for prototypes or as a server and cloud service.",
+  "url": "https://www.trychroma.com",
+  "github": "https://github.com/chroma-core/chroma",
+  "vendor": "Chroma",
+  "pricing": {
+    "model": "open-source",
+    "freeTier": true
+  },
+  "openSource": true,
+  "platforms": [
+    "self-host",
+    "api"
+  ],
+  "tags": [
+    "vector",
+    "rag"
+  ],
+  "stacks": [
+    "python",
+    "javascript"
+  ],
+  "alternatives": [
+    "qdrant",
+    "supabase"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

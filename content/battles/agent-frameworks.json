@@ -1,0 +1,52 @@
+{
+  "id": "agent-frameworks",
+  "title": "Agent frameworks",
+  "job": "You are building your own AI agent in code.",
+  "tools": [
+    "claude-agent-sdk",
+    "openai-agents-sdk",
+    "langgraph",
+    "mastra"
+  ],
+  "rows": [
+    {
+      "label": "Languages",
+      "values": [
+        "TypeScript, Python",
+        "Python, TypeScript",
+        "Python, TypeScript",
+        "TypeScript"
+      ]
+    },
+    {
+      "label": "Model choice",
+      "values": [
+        "Claude",
+        "Any (OpenAI-first)",
+        "Any",
+        "Any"
+      ]
+    },
+    {
+      "label": "Style",
+      "values": [
+        "Batteries-included agent harness",
+        "Lightweight primitives",
+        "Explicit graphs and state",
+        "Full TS framework + playground"
+      ]
+    },
+    {
+      "label": "Best for",
+      "values": [
+        "Coding/file/terminal agents",
+        "Simple multi-agent handoffs",
+        "Complex, long-running flows",
+        "TypeScript web teams"
+      ]
+    }
+  ],
+  "verdict": "Pick by language and control: Claude Agent SDK for tool-heavy agents, OpenAI Agents SDK for lightweight flows, LangGraph for complex state, Mastra for TypeScript teams.",
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

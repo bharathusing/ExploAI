@@ -1,0 +1,17 @@
+---
+import Base from '@/layouts/Base.astro';
+---
+
+<Base title="404 — not found · AI Explore">
+  <section class="starfield glow grid min-h-[80dvh] place-items-center px-5 text-center">
+    <div class="font-mono">
+      <p class="text-6xl font-bold text-accent">404</p>
+      <p class="mt-4 text-sm text-muted">
+        <span class="text-red">✗</span> fatal: path '<span class="text-text">{Astro.url.pathname}</span>' did not match any planet
+      </p>
+      <a href="/" class="mt-8 inline-block rounded-lg border border-border bg-surface px-4 py-2 text-sm transition hover:border-accent">
+        $ cd ~
+      </a>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,32 @@
+{
+  "id": "n8n",
+  "name": "n8n",
+  "category": "agents-mcp",
+  "tagline": "Visual workflow automation with AI agent nodes.",
+  "description": "Fair-code workflow automation you can self-host, with hundreds of integrations and AI agent and MCP nodes.",
+  "url": "https://n8n.io",
+  "github": "https://github.com/n8n-io/n8n",
+  "vendor": "n8n",
+  "pricing": {
+    "model": "freemium",
+    "freeTier": true,
+    "note": "Free to self-host; paid cloud plans."
+  },
+  "openSource": false,
+  "platforms": [
+    "web",
+    "self-host"
+  ],
+  "tags": [
+    "automation",
+    "no-code"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "alternatives": [
+    "langgraph"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

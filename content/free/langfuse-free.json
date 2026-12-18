@@ -1,0 +1,11 @@
+{
+  "id": "langfuse-free",
+  "toolId": "langfuse",
+  "kind": "free-tier",
+  "offer": "Langfuse Cloud free tier, or self-host the open-source version for free.",
+  "catch": "Cloud free tier has monthly event and retention limits.",
+  "needsCard": false,
+  "expires": null,
+  "source": "https://langfuse.com/pricing",
+  "status": "draft"
+}

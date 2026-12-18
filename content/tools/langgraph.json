@@ -1,0 +1,33 @@
+{
+  "id": "langgraph",
+  "name": "LangGraph",
+  "category": "agents-mcp",
+  "tagline": "Build stateful, controllable agents as graphs.",
+  "description": "A framework for long-running, stateful agents modelled as graphs, with persistence, human-in-the-loop and streaming.",
+  "url": "https://www.langchain.com/langgraph",
+  "github": "https://github.com/langchain-ai/langgraph",
+  "vendor": "LangChain",
+  "pricing": {
+    "model": "open-source",
+    "freeTier": true
+  },
+  "openSource": true,
+  "platforms": [
+    "api"
+  ],
+  "tags": [
+    "agents",
+    "framework"
+  ],
+  "stacks": [
+    "python",
+    "typescript"
+  ],
+  "alternatives": [
+    "crewai",
+    "openai-agents-sdk",
+    "mastra"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

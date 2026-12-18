@@ -1,0 +1,31 @@
+{
+  "id": "promptfoo",
+  "name": "promptfoo",
+  "category": "ai-dev-infra",
+  "tagline": "Test and red-team your prompts and agents from the CLI.",
+  "description": "Open-source CLI for evaluating prompts and models with test cases, comparing outputs side by side and running security scans.",
+  "url": "https://www.promptfoo.dev",
+  "github": "https://github.com/promptfoo/promptfoo",
+  "vendor": "promptfoo",
+  "pricing": {
+    "model": "open-source",
+    "freeTier": true
+  },
+  "openSource": true,
+  "platforms": [
+    "cli"
+  ],
+  "tags": [
+    "evals",
+    "security",
+    "cli"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "alternatives": [
+    "langfuse"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

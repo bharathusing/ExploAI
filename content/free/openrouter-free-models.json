@@ -1,0 +1,12 @@
+{
+  "id": "openrouter-free-models",
+  "toolId": "openrouter",
+  "kind": "free-tier",
+  "offer": "OpenRouter :free model variants at $0 per token.",
+  "catch": "Low daily request cap until you buy a small amount of credits; free models can change or disappear.",
+  "limits": "About 20 requests/min and a small daily cap (per third-party reports).",
+  "needsCard": false,
+  "expires": null,
+  "source": "https://openrouter.ai/docs/api-reference/limits",
+  "status": "draft"
+}

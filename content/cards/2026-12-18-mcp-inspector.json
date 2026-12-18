@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-18-mcp-inspector",
+  "toolId": "mcp",
+  "type": "tip",
+  "title": "Debug any MCP server with the Inspector",
+  "what": "The MCP Inspector is a local web UI to connect to an MCP server and try its tools, resources and prompts by hand.",
+  "whyDevsCare": "See exactly what an agent will see before wiring a server into it.",
+  "tryIt": {
+    "lang": "bash",
+    "code": "npx @modelcontextprotocol/inspector"
+  },
+  "badges": [
+    "free",
+    "open-source"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "intermediate",
+  "source": "https://modelcontextprotocol.io/docs/tools/inspector",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

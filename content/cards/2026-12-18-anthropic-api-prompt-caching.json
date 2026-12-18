@@ -1,0 +1,21 @@
+{
+  "id": "2026-12-18-anthropic-api-prompt-caching",
+  "toolId": "anthropic-api",
+  "type": "tip",
+  "title": "Cut costs with prompt caching",
+  "what": "Mark a long, repeated prefix (system prompt, docs, tools) with cache_control. Later requests reuse it at a fraction of the price.",
+  "whyDevsCare": "RAG apps and agents resend the same context constantly; caching makes that much cheaper and faster.",
+  "tryIt": {
+    "lang": "json",
+    "code": "{\n  \"system\": [{\n    \"type\": \"text\",\n    \"text\": \"<your long docs here>\",\n    \"cache_control\": { \"type\": \"ephemeral\" }\n  }]\n}"
+  },
+  "badges": [],
+  "stacks": [
+    "any"
+  ],
+  "level": "intermediate",
+  "source": "https://docs.claude.com/en/docs/build-with-claude/prompt-caching",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

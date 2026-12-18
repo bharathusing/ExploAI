@@ -1,0 +1,34 @@
+{
+  "id": "gemini-cli",
+  "name": "Gemini CLI",
+  "category": "coding-agents",
+  "tagline": "Open-source AI agent for your terminal, powered by Gemini.",
+  "description": "An open-source terminal agent from Google that can read and edit code, run commands and use MCP servers. Generous free usage with a personal Google account.",
+  "url": "https://github.com/google-gemini/gemini-cli",
+  "github": "https://github.com/google-gemini/gemini-cli",
+  "vendor": "Google",
+  "pricing": {
+    "model": "freemium",
+    "freeTier": true,
+    "note": "Free with a personal Google account (rate limited)."
+  },
+  "openSource": true,
+  "platforms": [
+    "cli"
+  ],
+  "tags": [
+    "agent",
+    "cli",
+    "mcp"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "alternatives": [
+    "claude-code",
+    "openai-codex",
+    "opencode"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

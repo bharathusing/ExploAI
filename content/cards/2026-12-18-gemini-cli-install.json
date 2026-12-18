@@ -1,0 +1,26 @@
+{
+  "id": "2026-12-18-gemini-cli-install",
+  "toolId": "gemini-cli",
+  "type": "free",
+  "title": "Gemini CLI: a free terminal agent",
+  "what": "Install Gemini CLI, sign in with a personal Google account and get a terminal agent with free daily usage.",
+  "whyDevsCare": "The quickest way to try a terminal coding agent without paying.",
+  "tryIt": {
+    "lang": "bash",
+    "code": "npm install -g @google/gemini-cli\ngemini"
+  },
+  "badges": [
+    "free",
+    "open-source"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "beginner",
+  "source": "https://github.com/google-gemini/gemini-cli",
+  "triedIt": false,
+  "gotchas": [
+    "Free-tier prompts may be used to improve Google products."
+  ],
+  "status": "draft"
+}

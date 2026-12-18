@@ -1,0 +1,31 @@
+{
+  "id": "together-ai",
+  "name": "Together AI",
+  "category": "llm-apis",
+  "tagline": "Inference and fine-tuning for open models.",
+  "description": "Cloud platform to run, fine-tune and deploy open models through an OpenAI-compatible API.",
+  "url": "https://www.together.ai",
+  "docs": "https://docs.together.ai",
+  "vendor": "Together AI",
+  "pricing": {
+    "model": "paid",
+    "freeTier": false
+  },
+  "openSource": false,
+  "platforms": [
+    "api"
+  ],
+  "tags": [
+    "llm",
+    "fine-tuning"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "alternatives": [
+    "groq",
+    "openrouter"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

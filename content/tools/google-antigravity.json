@@ -1,0 +1,32 @@
+{
+  "id": "google-antigravity",
+  "name": "Antigravity",
+  "category": "coding-agents",
+  "tagline": "Google's agent-first development platform and IDE.",
+  "description": "An agent-first IDE from Google where agents plan, code and verify work across the editor, terminal and browser. A CLI was announced at Google I/O 2026.",
+  "url": "https://antigravity.google",
+  "vendor": "Google",
+  "pricing": {
+    "model": "freemium",
+    "freeTier": true,
+    "note": "Free for individuals at launch; check current limits."
+  },
+  "openSource": false,
+  "platforms": [
+    "desktop",
+    "cli"
+  ],
+  "tags": [
+    "ide",
+    "agent"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "alternatives": [
+    "cursor",
+    "windsurf"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

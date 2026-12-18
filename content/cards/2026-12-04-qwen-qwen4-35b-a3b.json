@@ -1,0 +1,23 @@
+{
+  "id": "2026-12-04-qwen-qwen4-35b-a3b",
+  "toolId": "qwen",
+  "type": "news",
+  "title": "Qwen4-35B-A3B open-weight model released",
+  "what": "Alibaba released Qwen4-35B-A3B, an open-weight mixture-of-experts model with about 3B active parameters.",
+  "whyDevsCare": "Strong quality with small active size: a good candidate for local use.",
+  "badges": [
+    "new",
+    "open-source"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "intermediate",
+  "source": "https://qcode.cc/en/ai-model-releases-december-2026",
+  "publishedOn": "2026-12-04",
+  "triedIt": false,
+  "gotchas": [
+    "Secondary source: confirm details on the official Qwen page before publishing."
+  ],
+  "status": "draft"
+}

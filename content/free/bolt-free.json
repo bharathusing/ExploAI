@@ -1,0 +1,11 @@
+{
+  "id": "bolt-free",
+  "toolId": "bolt",
+  "kind": "free-tier",
+  "offer": "Bolt free plan with a daily token allowance.",
+  "catch": "Large projects use tokens fast.",
+  "needsCard": false,
+  "expires": null,
+  "source": "https://bolt.new/pricing",
+  "status": "draft"
+}

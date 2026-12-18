@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-18-meta-llama-license-check",
+  "toolId": "meta-llama",
+  "type": "tip",
+  "title": "Read the Llama license before you ship",
+  "what": "Llama weights are free to download, but the community license has conditions on naming, attribution and very large companies.",
+  "whyDevsCare": "Avoid legal surprises when a side project becomes a product.",
+  "badges": [],
+  "stacks": [
+    "any"
+  ],
+  "level": "beginner",
+  "source": "https://www.llama.com",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

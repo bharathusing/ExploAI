@@ -1,0 +1,31 @@
+{
+  "id": "bolt",
+  "name": "Bolt",
+  "category": "design-ui-generators",
+  "tagline": "Prompt, run and deploy full-stack apps in the browser.",
+  "description": "Builds full-stack web apps from a prompt and runs them entirely in the browser with WebContainers, then deploys them.",
+  "url": "https://bolt.new",
+  "vendor": "StackBlitz",
+  "pricing": {
+    "model": "freemium",
+    "freeTier": true,
+    "note": "Free plan with daily token limits."
+  },
+  "openSource": false,
+  "platforms": [
+    "web"
+  ],
+  "tags": [
+    "app-builder"
+  ],
+  "stacks": [
+    "javascript",
+    "react"
+  ],
+  "alternatives": [
+    "v0",
+    "lovable"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

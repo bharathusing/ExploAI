@@ -1,0 +1,21 @@
+{
+  "id": "2026-12-14-github-copilot-models-retired-dec-14",
+  "toolId": "github-copilot",
+  "type": "news",
+  "title": "Several models retired from Copilot on Dec 14",
+  "what": "GitHub retired several models from Copilot, including Gemini 4 Argon. Claude Haiku 4.5 stays only for some annual Pro and Pro+ subscribers.",
+  "whyDevsCare": "Pinned model settings in your IDE or org policy may need updating.",
+  "badges": [
+    "deprecated",
+    "breaking"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "beginner",
+  "source": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
+  "publishedOn": "2026-12-14",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

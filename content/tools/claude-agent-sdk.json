@@ -1,0 +1,33 @@
+{
+  "id": "claude-agent-sdk",
+  "name": "Claude Agent SDK",
+  "category": "agents-mcp",
+  "tagline": "Build agents on the same harness that powers Claude Code.",
+  "description": "TypeScript and Python SDKs that give you Claude Code's agent loop, tools, MCP support and context management for your own agents.",
+  "url": "https://docs.claude.com/en/docs/agent-sdk/overview",
+  "vendor": "Anthropic",
+  "pricing": {
+    "model": "paid",
+    "freeTier": false,
+    "note": "SDK is free; model usage is billed."
+  },
+  "openSource": true,
+  "platforms": [
+    "api"
+  ],
+  "tags": [
+    "agents",
+    "sdk"
+  ],
+  "stacks": [
+    "typescript",
+    "python"
+  ],
+  "alternatives": [
+    "openai-agents-sdk",
+    "langgraph",
+    "mastra"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "local-model-runners",
+  "title": "Run models locally",
+  "job": "You want to run open models on your own machine or server.",
+  "tools": [
+    "ollama",
+    "lm-studio",
+    "llama-cpp",
+    "vllm"
+  ],
+  "rows": [
+    {
+      "label": "Setup",
+      "values": [
+        "One command",
+        "Desktop installer",
+        "Build or download binaries",
+        "pip install, needs GPU"
+      ],
+      "winner": "ollama"
+    },
+    {
+      "label": "UI",
+      "values": [
+        "CLI + simple app",
+        "Full desktop GUI",
+        "CLI + basic web UI",
+        "None (server)"
+      ]
+    },
+    {
+      "label": "OpenAI-compatible API",
+      "values": [
+        "Yes",
+        "Yes",
+        "Yes",
+        "Yes"
+      ]
+    },
+    {
+      "label": "Best for",
+      "values": [
+        "Devs, quick local APIs",
+        "Exploring models visually",
+        "Max control, edge devices",
+        "Production GPU serving"
+      ]
+    },
+    {
+      "label": "Open source",
+      "values": [
+        "Yes",
+        "No",
+        "Yes",
+        "Yes"
+      ]
+    }
+  ],
+  "verdict": "Ollama for everyday dev work, LM Studio if you like a GUI, llama.cpp for control and odd hardware, vLLM when you serve real traffic on GPUs.",
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

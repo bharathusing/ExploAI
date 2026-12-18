@@ -1,0 +1,33 @@
+{
+  "id": "qwen",
+  "name": "Qwen",
+  "category": "open-local-models",
+  "tagline": "Alibaba's open-weight models, from tiny to frontier.",
+  "description": "A large family of open-weight models (chat, coding, vision) from Alibaba, popular for local use and fine-tuning.",
+  "url": "https://github.com/QwenLM",
+  "github": "https://github.com/QwenLM",
+  "vendor": "Alibaba",
+  "pricing": {
+    "model": "free",
+    "freeTier": true,
+    "note": "Most models released under open licenses."
+  },
+  "openSource": true,
+  "platforms": [
+    "self-host",
+    "api"
+  ],
+  "tags": [
+    "open-weights",
+    "coding"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "alternatives": [
+    "meta-llama",
+    "gpt-oss"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "mastra",
+  "name": "Mastra",
+  "category": "agents-mcp",
+  "tagline": "TypeScript framework for agents, workflows and RAG.",
+  "description": "An open-source TypeScript framework for building agents, workflows, memory and evals, with a local dev playground.",
+  "url": "https://mastra.ai",
+  "github": "https://github.com/mastra-ai/mastra",
+  "vendor": "Mastra",
+  "pricing": {
+    "model": "open-source",
+    "freeTier": true
+  },
+  "openSource": true,
+  "platforms": [
+    "api"
+  ],
+  "tags": [
+    "agents",
+    "framework"
+  ],
+  "stacks": [
+    "typescript",
+    "node"
+  ],
+  "alternatives": [
+    "langgraph",
+    "vercel-ai-sdk"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

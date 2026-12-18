@@ -1,0 +1,21 @@
+{
+  "id": "2026-12-18-elevenlabs-free-tts",
+  "toolId": "elevenlabs",
+  "type": "free",
+  "title": "Realistic text-to-speech on a free plan",
+  "what": "ElevenLabs' free plan gives monthly credits for text-to-speech through the web app or API.",
+  "whyDevsCare": "Add a voice to demos and side projects at no cost.",
+  "badges": [
+    "free"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "beginner",
+  "source": "https://elevenlabs.io/pricing",
+  "triedIt": false,
+  "gotchas": [
+    "Free plan needs attribution and is non-commercial."
+  ],
+  "status": "draft"
+}

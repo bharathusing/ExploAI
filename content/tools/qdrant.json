@@ -1,0 +1,33 @@
+{
+  "id": "qdrant",
+  "name": "Qdrant",
+  "category": "ai-dev-infra",
+  "tagline": "Fast open-source vector search engine in Rust.",
+  "description": "High-performance vector database with filtering and hybrid search, self-hosted or as a managed cloud with a free cluster.",
+  "url": "https://qdrant.tech",
+  "github": "https://github.com/qdrant/qdrant",
+  "vendor": "Qdrant",
+  "pricing": {
+    "model": "open-source",
+    "freeTier": true,
+    "note": "Free managed cluster tier."
+  },
+  "openSource": true,
+  "platforms": [
+    "self-host",
+    "api"
+  ],
+  "tags": [
+    "vector",
+    "rag"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "alternatives": [
+    "chroma",
+    "supabase"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

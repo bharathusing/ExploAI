@@ -1,0 +1,11 @@
+{
+  "id": "github-models-free",
+  "toolId": "github-models",
+  "kind": "free-tier",
+  "offer": "Try top models free in the GitHub Models playground and API.",
+  "catch": "Tight per-day request and token limits meant for prototyping.",
+  "needsCard": false,
+  "expires": null,
+  "source": "https://docs.github.com/en/github-models/use-github-models/prototyping-with-ai-models",
+  "status": "draft"
+}

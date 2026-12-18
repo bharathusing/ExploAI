@@ -1,0 +1,23 @@
+{
+  "id": "2026-12-18-lm-studio-local-server",
+  "toolId": "lm-studio",
+  "type": "tip",
+  "title": "Start a local model server with LM Studio",
+  "what": "LM Studio's lms CLI starts an OpenAI-compatible server on localhost:1234 with whatever model you load.",
+  "whyDevsCare": "A GUI to pick models plus an API for your code.",
+  "tryIt": {
+    "lang": "bash",
+    "code": "lms server start\nlms load <model-name>"
+  },
+  "badges": [
+    "free"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "beginner",
+  "source": "https://lmstudio.ai/docs/cli",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

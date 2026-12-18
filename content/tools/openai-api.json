@@ -1,0 +1,31 @@
+{
+  "id": "openai-api",
+  "name": "OpenAI API",
+  "category": "llm-apis",
+  "tagline": "GPT models, Responses API, realtime voice and more.",
+  "description": "OpenAI's platform for GPT models with the Responses API, tool calling, realtime audio, image generation and an Agents SDK.",
+  "url": "https://platform.openai.com",
+  "docs": "https://platform.openai.com/docs",
+  "vendor": "OpenAI",
+  "pricing": {
+    "model": "paid",
+    "freeTier": false
+  },
+  "openSource": false,
+  "platforms": [
+    "api"
+  ],
+  "tags": [
+    "llm",
+    "api"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "alternatives": [
+    "anthropic-api",
+    "gemini-api"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "2026-12-15-gemini-api-argon-deprecated",
+  "toolId": "gemini-api",
+  "type": "news",
+  "title": "Gemini 4 Argon deprecated, requests routed to Carbon",
+  "what": "Gemini 4 Argon is deprecated; requests from existing projects are routed to gemini-4-carbon. Google suggests gemini-4-neon for faster responses.",
+  "whyDevsCare": "Routing can change cost and behaviour; update your model string on purpose.",
+  "badges": [
+    "deprecated",
+    "breaking"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "intermediate",
+  "source": "https://ai.google.dev/gemini-api/docs/changelog",
+  "publishedOn": "2026-12-15",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

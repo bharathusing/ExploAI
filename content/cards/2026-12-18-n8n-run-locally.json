@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-18-n8n-run-locally",
+  "toolId": "n8n",
+  "type": "free",
+  "title": "Run n8n locally for free",
+  "what": "Start n8n with one command and build AI agent workflows visually, connected to hundreds of apps.",
+  "whyDevsCare": "Automate real tasks with AI without writing glue code.",
+  "tryIt": {
+    "lang": "bash",
+    "code": "npx n8n",
+    "note": "Opens on http://localhost:5678"
+  },
+  "badges": [
+    "free"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "beginner",
+  "source": "https://docs.n8n.io",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

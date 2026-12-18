@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-08-google-ai-studio-managed-agents-dashboard",
+  "toolId": "google-ai-studio",
+  "type": "news",
+  "title": "Managed Agents Dashboard for Gemini agents",
+  "what": "A new dashboard in AI Studio lets you observe, configure, trigger and debug Gemini Managed Agents deployed through the API.",
+  "whyDevsCare": "Debugging agents gets a real UI instead of log spelunking.",
+  "badges": [
+    "new"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "intermediate",
+  "source": "https://ai.google.dev/gemini-api/docs/changelog",
+  "publishedOn": "2026-12-08",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

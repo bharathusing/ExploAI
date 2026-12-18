@@ -1,0 +1,11 @@
+{
+  "id": "aider-open-source",
+  "toolId": "aider",
+  "kind": "open-source",
+  "offer": "Aider is free and open source and works with local models.",
+  "catch": "Model quality decides results; local models are weaker for big edits.",
+  "needsCard": false,
+  "expires": null,
+  "source": "https://github.com/Aider-AI/aider",
+  "status": "draft"
+}

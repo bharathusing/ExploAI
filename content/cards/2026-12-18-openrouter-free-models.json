@@ -1,0 +1,27 @@
+{
+  "id": "2026-12-18-openrouter-free-models",
+  "toolId": "openrouter",
+  "type": "free",
+  "title": "Use :free models on OpenRouter",
+  "what": "Many models on OpenRouter have a :free variant. Use one key and the OpenAI SDK with OpenRouter's base URL.",
+  "whyDevsCare": "Try dozens of models in your app without separate accounts.",
+  "tryIt": {
+    "lang": "ts",
+    "code": "import OpenAI from \"openai\";\nconst client = new OpenAI({ baseURL: \"https://openrouter.ai/api/v1\", apiKey: process.env.OPENROUTER_API_KEY });\nconst r = await client.chat.completions.create({ model: \"<model-id>:free\", messages: [{ role: \"user\", content: \"Hi\" }] });\nconsole.log(r.choices[0].message.content);",
+    "note": "Pick a model id with :free from openrouter.ai/models"
+  },
+  "badges": [
+    "free"
+  ],
+  "stacks": [
+    "typescript",
+    "node"
+  ],
+  "level": "beginner",
+  "source": "https://openrouter.ai/docs/api-reference/limits",
+  "triedIt": false,
+  "gotchas": [
+    "Small daily cap until you buy credits."
+  ],
+  "status": "draft"
+}

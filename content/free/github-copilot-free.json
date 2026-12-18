@@ -1,0 +1,11 @@
+{
+  "id": "github-copilot-free",
+  "toolId": "github-copilot",
+  "kind": "free-tier",
+  "offer": "Copilot Free: completions and chat in VS Code and other IDEs at no cost.",
+  "catch": "Monthly caps on completions and chat requests; fewer models than paid plans.",
+  "needsCard": false,
+  "expires": null,
+  "source": "https://github.com/features/copilot/plans",
+  "status": "draft"
+}

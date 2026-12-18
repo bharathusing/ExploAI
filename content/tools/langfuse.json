@@ -1,0 +1,32 @@
+{
+  "id": "langfuse",
+  "name": "Langfuse",
+  "category": "ai-dev-infra",
+  "tagline": "Open-source LLM observability, evals and prompt management.",
+  "description": "Trace LLM calls and agents, manage prompts and run evaluations. Self-host for free or use the cloud free tier.",
+  "url": "https://langfuse.com",
+  "github": "https://github.com/langfuse/langfuse",
+  "vendor": "Langfuse",
+  "pricing": {
+    "model": "open-source",
+    "freeTier": true,
+    "note": "Free cloud tier; free to self-host."
+  },
+  "openSource": true,
+  "platforms": [
+    "web",
+    "self-host"
+  ],
+  "tags": [
+    "observability",
+    "evals"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "alternatives": [
+    "promptfoo"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

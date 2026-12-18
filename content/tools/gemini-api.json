@@ -1,0 +1,35 @@
+{
+  "id": "gemini-api",
+  "name": "Gemini API",
+  "category": "llm-apis",
+  "tagline": "Gemini models with a real free tier for prototyping.",
+  "description": "Google's API for Gemini models: long context, multimodal input, tool use and live audio. Free tier covers Flash-class models.",
+  "url": "https://ai.google.dev",
+  "docs": "https://ai.google.dev/gemini-api/docs",
+  "changelog": "https://ai.google.dev/gemini-api/docs/changelog",
+  "vendor": "Google",
+  "pricing": {
+    "model": "freemium",
+    "freeTier": true,
+    "note": "Free tier for Flash-class models, rate limited."
+  },
+  "openSource": false,
+  "platforms": [
+    "api"
+  ],
+  "tags": [
+    "llm",
+    "api",
+    "multimodal"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "alternatives": [
+    "openai-api",
+    "anthropic-api",
+    "groq"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

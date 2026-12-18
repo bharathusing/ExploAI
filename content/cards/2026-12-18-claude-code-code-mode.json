@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-18-claude-code-code-mode",
+  "toolId": "claude-code",
+  "type": "feature",
+  "title": "Code Mode: many tool calls in one step",
+  "what": "An opt-in experimental mode where Claude writes a small JavaScript program that makes several tool calls at once and trims their output.",
+  "whyDevsCare": "Fewer round trips and less tool noise in context means faster, cheaper long sessions.",
+  "badges": [
+    "beta"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "advanced",
+  "source": "https://claude.com/changelog/claude-code-code-mode",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

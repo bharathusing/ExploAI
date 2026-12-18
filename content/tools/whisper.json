@@ -1,0 +1,31 @@
+{
+  "id": "whisper",
+  "name": "Whisper",
+  "category": "voice-audio",
+  "tagline": "Open-source speech recognition you can run locally.",
+  "description": "OpenAI's open-source speech-to-text model for transcription and translation in many languages. Runs on CPU or GPU.",
+  "url": "https://github.com/openai/whisper",
+  "github": "https://github.com/openai/whisper",
+  "vendor": "OpenAI",
+  "pricing": {
+    "model": "open-source",
+    "freeTier": true
+  },
+  "openSource": true,
+  "platforms": [
+    "cli",
+    "self-host"
+  ],
+  "tags": [
+    "speech-to-text",
+    "local"
+  ],
+  "stacks": [
+    "python"
+  ],
+  "alternatives": [
+    "elevenlabs"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

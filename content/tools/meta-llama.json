@@ -1,0 +1,30 @@
+{
+  "id": "meta-llama",
+  "name": "Llama",
+  "category": "open-local-models",
+  "tagline": "Meta's family of open-weight models.",
+  "description": "Open-weight Llama models you can download and run locally or through many providers, under Meta's community license.",
+  "url": "https://www.llama.com",
+  "vendor": "Meta",
+  "pricing": {
+    "model": "free",
+    "freeTier": true,
+    "note": "Open weights under the Llama license."
+  },
+  "openSource": false,
+  "platforms": [
+    "self-host"
+  ],
+  "tags": [
+    "open-weights"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "alternatives": [
+    "qwen",
+    "gpt-oss"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

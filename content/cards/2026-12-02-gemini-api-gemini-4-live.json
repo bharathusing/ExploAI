@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-02-gemini-api-gemini-4-live",
+  "toolId": "gemini-api",
+  "type": "news",
+  "title": "Gemini 4 Live and Live Translate launch",
+  "what": "Google released Gemini 4 Live for real-time voice and video conversations, plus a Live Translate model, with many preset voices.",
+  "whyDevsCare": "Build real-time voice agents and live translation into apps.",
+  "badges": [
+    "new"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "intermediate",
+  "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+  "publishedOn": "2026-12-02",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

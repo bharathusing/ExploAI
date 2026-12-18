@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-18-promptfoo-eval-prompts",
+  "toolId": "promptfoo",
+  "type": "tip",
+  "title": "Test your prompts like code",
+  "what": "promptfoo runs your prompts against test cases and models and shows a side-by-side results table.",
+  "whyDevsCare": "Catch prompt regressions before users do; works in CI.",
+  "tryIt": {
+    "lang": "bash",
+    "code": "npx promptfoo@latest init\nnpx promptfoo@latest eval\nnpx promptfoo@latest view"
+  },
+  "badges": [
+    "free",
+    "open-source"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "intermediate",
+  "source": "https://www.promptfoo.dev/docs/getting-started/",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

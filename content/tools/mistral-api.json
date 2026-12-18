@@ -1,0 +1,33 @@
+{
+  "id": "mistral-api",
+  "name": "Mistral AI",
+  "category": "llm-apis",
+  "tagline": "European models, open and commercial, with a free tier.",
+  "description": "API for Mistral's models, including coding models, plus open-weight releases you can self-host.",
+  "url": "https://mistral.ai",
+  "docs": "https://docs.mistral.ai",
+  "vendor": "Mistral AI",
+  "pricing": {
+    "model": "freemium",
+    "freeTier": true,
+    "note": "Free experimentation tier."
+  },
+  "openSource": false,
+  "platforms": [
+    "api"
+  ],
+  "tags": [
+    "llm",
+    "api",
+    "open-weights"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "alternatives": [
+    "openai-api",
+    "deepseek-api"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

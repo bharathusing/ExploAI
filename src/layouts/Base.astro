@@ -1,0 +1,60 @@
+---
+import '@/styles/global.css';
+import StatusBar from '@/components/StatusBar.tsx';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "AI Explore — Don't read about AI tools. Explore them.",
+  description = 'An interactive, developer-first playground to explore AI tools, new features and free offers. Keyboard-first, open data, zero fluff.',
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0b0d12" />
+    <meta name="generator" content={Astro.generator} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Apply the saved theme before first paint (no flash). -->
+    <script is:inline>
+      (() => {
+        const valid = ['dark', 'light', 'tokyo-night', 'dracula', 'catppuccin', 'github'];
+        let theme = null;
+        try { theme = localStorage.getItem('aix:theme'); } catch {}
+        if (!valid.includes(theme)) {
+          theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+  </head>
+  <body class="min-h-dvh pb-8 antialiased">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-accent focus:px-3 focus:py-2 focus:text-bg"
+      >Skip to content</a
+    >
+    <main id="main">
+      <slot />
+    </main>
+    <StatusBar client:load />
+  </body>
+</html>

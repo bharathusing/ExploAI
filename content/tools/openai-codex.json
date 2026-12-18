@@ -1,0 +1,35 @@
+{
+  "id": "openai-codex",
+  "name": "OpenAI Codex",
+  "category": "coding-agents",
+  "tagline": "OpenAI's coding agent for the terminal, IDE and cloud.",
+  "description": "Codex runs as an open-source CLI, an IDE extension and a cloud agent that works on tasks in parallel. Reads AGENTS.md for project instructions.",
+  "url": "https://openai.com/codex",
+  "github": "https://github.com/openai/codex",
+  "vendor": "OpenAI",
+  "pricing": {
+    "model": "paid",
+    "freeTier": false,
+    "note": "Included with ChatGPT plans or billed via API key."
+  },
+  "openSource": true,
+  "platforms": [
+    "cli",
+    "vscode",
+    "web"
+  ],
+  "tags": [
+    "agent",
+    "cli"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "alternatives": [
+    "claude-code",
+    "gemini-cli",
+    "opencode"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

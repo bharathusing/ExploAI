@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-18-qdrant-docker",
+  "toolId": "qdrant",
+  "type": "tip",
+  "title": "Run Qdrant locally with Docker",
+  "what": "One Docker command starts Qdrant with a dashboard at localhost:6333/dashboard.",
+  "whyDevsCare": "Production-grade vector search on your laptop.",
+  "tryIt": {
+    "lang": "bash",
+    "code": "docker run -p 6333:6333 qdrant/qdrant"
+  },
+  "badges": [
+    "free",
+    "open-source"
+  ],
+  "stacks": [
+    "devops"
+  ],
+  "level": "beginner",
+  "source": "https://qdrant.tech/documentation/quickstart/",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

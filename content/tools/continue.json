@@ -1,0 +1,34 @@
+{
+  "id": "continue",
+  "name": "Continue",
+  "category": "coding-agents",
+  "tagline": "Open-source AI assistant for VS Code and JetBrains.",
+  "description": "Chat, autocomplete and edits in your IDE with any model, including local ones via Ollama. Configurable and team-shareable.",
+  "url": "https://continue.dev",
+  "github": "https://github.com/continuedev/continue",
+  "vendor": "Continue",
+  "pricing": {
+    "model": "open-source",
+    "freeTier": true,
+    "note": "Free extension; bring your own models."
+  },
+  "openSource": true,
+  "platforms": [
+    "vscode",
+    "jetbrains"
+  ],
+  "tags": [
+    "ide",
+    "byok",
+    "local"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "alternatives": [
+    "cline",
+    "github-copilot"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

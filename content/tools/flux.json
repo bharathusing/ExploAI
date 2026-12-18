@@ -1,0 +1,30 @@
+{
+  "id": "flux",
+  "name": "FLUX",
+  "category": "image-video",
+  "tagline": "Image generation models, some with open weights.",
+  "description": "A family of image generation and editing models from Black Forest Labs, available via API, with some open-weight variants.",
+  "url": "https://bfl.ai",
+  "vendor": "Black Forest Labs",
+  "pricing": {
+    "model": "freemium",
+    "freeTier": true,
+    "note": "Some open-weight models; check each license."
+  },
+  "openSource": false,
+  "platforms": [
+    "api",
+    "self-host"
+  ],
+  "tags": [
+    "image"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "alternatives": [
+    "comfyui"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

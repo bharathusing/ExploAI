@@ -1,0 +1,22 @@
+{
+  "id": "2026-12-18-claude-code-hooks",
+  "toolId": "claude-code",
+  "type": "feature",
+  "title": "Hooks: run your own scripts on agent events",
+  "what": "Hooks run shell commands at points like before a tool call or after a file edit. Use them to auto-format, block risky commands or log activity.",
+  "whyDevsCare": "Turns \"please remember to run prettier\" into a guarantee.",
+  "tryIt": {
+    "lang": "json",
+    "code": "{\n  \"hooks\": {\n    \"PostToolUse\": [{\n      \"matcher\": \"Edit|Write\",\n      \"hooks\": [{ \"type\": \"command\", \"command\": \"npx prettier --write .\" }]\n    }]\n  }\n}",
+    "note": "Goes in .claude/settings.json"
+  },
+  "badges": [],
+  "stacks": [
+    "any"
+  ],
+  "level": "intermediate",
+  "source": "https://code.claude.com/docs/en/hooks",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

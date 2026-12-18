@@ -1,0 +1,33 @@
+{
+  "id": "cline",
+  "name": "Cline",
+  "category": "coding-agents",
+  "tagline": "Open-source autonomous coding agent inside VS Code.",
+  "description": "A VS Code extension that plans, edits files and runs commands with your approval at each step. Bring your own API key or local model.",
+  "url": "https://cline.bot",
+  "github": "https://github.com/cline/cline",
+  "vendor": "Cline",
+  "pricing": {
+    "model": "open-source",
+    "freeTier": true,
+    "note": "Free extension; you pay your model provider."
+  },
+  "openSource": true,
+  "platforms": [
+    "vscode"
+  ],
+  "tags": [
+    "agent",
+    "byok"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "alternatives": [
+    "continue",
+    "aider",
+    "claude-code"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

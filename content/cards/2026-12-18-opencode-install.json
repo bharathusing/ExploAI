@@ -1,0 +1,23 @@
+{
+  "id": "2026-12-18-opencode-install",
+  "toolId": "opencode",
+  "type": "tip",
+  "title": "opencode: a terminal agent for any model",
+  "what": "Install opencode and use it with your provider of choice, including local models.",
+  "whyDevsCare": "An open-source terminal agent without vendor lock-in.",
+  "tryIt": {
+    "lang": "bash",
+    "code": "npm install -g opencode-ai\nopencode"
+  },
+  "badges": [
+    "open-source"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "beginner",
+  "source": "https://opencode.ai",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

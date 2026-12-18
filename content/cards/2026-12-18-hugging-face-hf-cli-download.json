@@ -1,0 +1,22 @@
+{
+  "id": "2026-12-18-hugging-face-hf-cli-download",
+  "toolId": "hugging-face",
+  "type": "tip",
+  "title": "Download any model with the hf CLI",
+  "what": "The hf command-line tool downloads models and datasets from the Hugging Face Hub, with caching.",
+  "whyDevsCare": "Scriptable model downloads for local runs and CI.",
+  "tryIt": {
+    "lang": "bash",
+    "code": "pip install -U huggingface_hub\nhf download Qwen/Qwen3-0.6B"
+  },
+  "badges": [],
+  "stacks": [
+    "python",
+    "data-ml"
+  ],
+  "level": "beginner",
+  "source": "https://huggingface.co/docs/huggingface_hub/guides/cli",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

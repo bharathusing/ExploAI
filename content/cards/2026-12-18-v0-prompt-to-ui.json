@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-18-v0-prompt-to-ui",
+  "toolId": "v0",
+  "type": "free",
+  "title": "Generate a React UI from a prompt",
+  "what": "Describe a component or page in v0 and get React + Tailwind + shadcn/ui code you can copy or install with one command.",
+  "whyDevsCare": "Skip blank-page UI work and start from something real.",
+  "badges": [
+    "free"
+  ],
+  "stacks": [
+    "react",
+    "nextjs"
+  ],
+  "level": "beginner",
+  "source": "https://v0.app",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

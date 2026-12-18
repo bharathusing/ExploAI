@@ -1,0 +1,23 @@
+{
+  "id": "2026-12-11-openai-api-gpt5-shutdown",
+  "toolId": "openai-api",
+  "type": "news",
+  "title": "OpenAI shut down gpt-5, o3 and related API models",
+  "what": "OpenAI's deprecations page lists API shutdowns on December 11, 2026 for models including gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3 and o3-pro.",
+  "whyDevsCare": "Hard-coded model IDs in your apps will start failing; move to current models.",
+  "badges": [
+    "deprecated",
+    "breaking"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "intermediate",
+  "source": "https://platform.openai.com/docs/deprecations",
+  "publishedOn": "2026-12-11",
+  "triedIt": false,
+  "gotchas": [
+    "Search your codebase for old model strings, including env files."
+  ],
+  "status": "draft"
+}

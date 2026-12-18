@@ -1,0 +1,33 @@
+{
+  "id": "openai-agents-sdk",
+  "name": "OpenAI Agents SDK",
+  "category": "agents-mcp",
+  "tagline": "Lightweight framework for multi-agent workflows.",
+  "description": "Python and TypeScript SDK for agents with tools, handoffs, guardrails and tracing. Works with non-OpenAI models too.",
+  "url": "https://openai.github.io/openai-agents-python/",
+  "github": "https://github.com/openai/openai-agents-python",
+  "vendor": "OpenAI",
+  "pricing": {
+    "model": "open-source",
+    "freeTier": true
+  },
+  "openSource": true,
+  "platforms": [
+    "api"
+  ],
+  "tags": [
+    "agents",
+    "sdk"
+  ],
+  "stacks": [
+    "python",
+    "typescript"
+  ],
+  "alternatives": [
+    "claude-agent-sdk",
+    "langgraph",
+    "crewai"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

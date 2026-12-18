@@ -1,0 +1,20 @@
+{
+  "id": "2026-11-17-github-copilot-code-review-billing",
+  "toolId": "github-copilot",
+  "type": "news",
+  "title": "Copilot code review billing changes on Dec 30",
+  "what": "Organizations whose Copilot members have not chosen a billing method for code reviews will be billed to the organization from December 30, 2026.",
+  "whyDevsCare": "Org admins should set a billing method now to avoid surprise charges.",
+  "badges": [
+    "breaking"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "intermediate",
+  "source": "https://github.blog/changelog/month/11-2026/",
+  "publishedOn": "2026-11-17",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

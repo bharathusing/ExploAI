@@ -1,0 +1,21 @@
+{
+  "id": "2026-12-18-github-copilot-copilot-free",
+  "toolId": "github-copilot",
+  "type": "free",
+  "title": "Copilot Free: AI in your IDE for ₹0",
+  "what": "Sign in to GitHub in VS Code and Copilot Free is available with a monthly allowance of completions and chat.",
+  "whyDevsCare": "The easiest no-cost way to get AI completions in the IDE you already use.",
+  "badges": [
+    "free"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "beginner",
+  "source": "https://github.com/features/copilot/plans",
+  "triedIt": false,
+  "gotchas": [
+    "Monthly caps; fewer models than paid plans."
+  ],
+  "status": "draft"
+}

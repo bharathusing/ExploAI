@@ -1,0 +1,11 @@
+{
+  "id": "llama-cpp-open-source",
+  "toolId": "llama-cpp",
+  "kind": "open-source",
+  "offer": "llama.cpp: free, open-source local inference on CPU and GPU.",
+  "catch": "More hands-on setup than Ollama or LM Studio.",
+  "needsCard": false,
+  "expires": null,
+  "source": "https://github.com/ggml-org/llama.cpp",
+  "status": "draft"
+}

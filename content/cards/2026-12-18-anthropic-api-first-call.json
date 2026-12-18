@@ -1,0 +1,23 @@
+{
+  "id": "2026-12-18-anthropic-api-first-call",
+  "toolId": "anthropic-api",
+  "type": "tip",
+  "title": "Your first Claude API call",
+  "what": "Send a message to Claude with one curl request using your API key.",
+  "whyDevsCare": "Test prompts from the terminal before writing any SDK code.",
+  "tryIt": {
+    "lang": "bash",
+    "code": "curl https://api.anthropic.com/v1/messages \\\n  -H \"x-api-key: $ANTHROPIC_API_KEY\" \\\n  -H \"anthropic-version: 2023-06-01\" \\\n  -H \"content-type: application/json\" \\\n  -d '{\"model\":\"claude-sonnet-5-5\",\"max_tokens\":256,\"messages\":[{\"role\":\"user\",\"content\":\"Explain MCP in one line\"}]}'"
+  },
+  "badges": [
+    "paid"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "beginner",
+  "source": "https://docs.claude.com/en/api/messages",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

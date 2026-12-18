@@ -1,0 +1,11 @@
+{
+  "id": "mcp-open-source",
+  "toolId": "mcp",
+  "kind": "open-source",
+  "offer": "MCP spec, SDKs and reference servers are free and open source.",
+  "catch": "Third-party servers vary in quality and security; review before installing.",
+  "needsCard": false,
+  "expires": null,
+  "source": "https://github.com/modelcontextprotocol",
+  "status": "draft"
+}

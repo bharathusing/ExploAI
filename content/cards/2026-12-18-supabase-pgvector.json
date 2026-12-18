@@ -1,0 +1,23 @@
+{
+  "id": "2026-12-18-supabase-pgvector",
+  "toolId": "supabase",
+  "type": "tip",
+  "title": "Vector search in Postgres with pgvector",
+  "what": "Enable the vector extension in Supabase and store embeddings next to your data. Query by similarity with SQL.",
+  "whyDevsCare": "RAG without a separate vector database.",
+  "tryIt": {
+    "lang": "sql",
+    "code": "create extension if not exists vector;\n\ncreate table docs (\n  id bigserial primary key,\n  content text,\n  embedding vector(768)\n);\n\nselect content from docs\norder by embedding <=> $1\nlimit 5;"
+  },
+  "badges": [
+    "free"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "intermediate",
+  "source": "https://supabase.com/docs/guides/ai/vector-columns",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

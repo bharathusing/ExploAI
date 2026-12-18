@@ -1,0 +1,23 @@
+{
+  "id": "2026-12-18-deepseek-api-openai-compatible",
+  "toolId": "deepseek-api",
+  "type": "tip",
+  "title": "DeepSeek works with the OpenAI SDK",
+  "what": "Point the OpenAI SDK at DeepSeek's base URL to use its low-cost models without new code.",
+  "whyDevsCare": "Cut API costs by changing two lines.",
+  "tryIt": {
+    "lang": "python",
+    "code": "from openai import OpenAI\nclient = OpenAI(base_url=\"https://api.deepseek.com\", api_key=\"$DEEPSEEK_API_KEY\")\nr = client.chat.completions.create(model=\"deepseek-chat\", messages=[{\"role\": \"user\", \"content\": \"Hi\"}])\nprint(r.choices[0].message.content)"
+  },
+  "badges": [
+    "paid"
+  ],
+  "stacks": [
+    "python"
+  ],
+  "level": "beginner",
+  "source": "https://api-docs.deepseek.com",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

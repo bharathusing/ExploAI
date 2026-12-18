@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-18-cloudflare-workers-ai-call-from-worker",
+  "toolId": "cloudflare-workers-ai",
+  "type": "tip",
+  "title": "Call an LLM from a Cloudflare Worker",
+  "what": "Bind Workers AI to your Worker and call open models with env.AI.run. It runs on Cloudflare's edge with a daily free allocation.",
+  "whyDevsCare": "Serverless AI next to your users, on the same free platform as this site.",
+  "tryIt": {
+    "lang": "js",
+    "code": "export default {\n  async fetch(req, env) {\n    const out = await env.AI.run(\"@cf/meta/llama-3.1-8b-instruct\", { prompt: \"Say hi\" });\n    return Response.json(out);\n  },\n};",
+    "note": "Add an \"ai\" binding in wrangler config; check the models list for current ids."
+  },
+  "badges": [
+    "free"
+  ],
+  "stacks": [
+    "javascript",
+    "typescript"
+  ],
+  "level": "intermediate",
+  "source": "https://developers.cloudflare.com/workers-ai/get-started/workers-wrangler/",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

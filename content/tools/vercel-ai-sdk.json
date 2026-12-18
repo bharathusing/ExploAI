@@ -1,0 +1,33 @@
+{
+  "id": "vercel-ai-sdk",
+  "name": "AI SDK",
+  "category": "agents-mcp",
+  "tagline": "The TypeScript toolkit for AI apps and agents.",
+  "description": "Provider-agnostic TypeScript SDK for text generation, structured output, tool calling, agents and streaming UI in React, Next.js and more.",
+  "url": "https://ai-sdk.dev",
+  "github": "https://github.com/vercel/ai",
+  "vendor": "Vercel",
+  "pricing": {
+    "model": "open-source",
+    "freeTier": true
+  },
+  "openSource": true,
+  "platforms": [
+    "api"
+  ],
+  "tags": [
+    "sdk",
+    "streaming"
+  ],
+  "stacks": [
+    "typescript",
+    "react",
+    "nextjs"
+  ],
+  "alternatives": [
+    "mastra",
+    "langgraph"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

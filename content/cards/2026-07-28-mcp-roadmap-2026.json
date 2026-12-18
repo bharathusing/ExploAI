@@ -1,0 +1,18 @@
+{
+  "id": "2026-07-28-mcp-roadmap-2026",
+  "toolId": "mcp",
+  "type": "news",
+  "title": "MCP maintainers publish a new roadmap",
+  "what": "The lead maintainers posted an updated roadmap covering the next specification release and beyond.",
+  "whyDevsCare": "Know what is coming before you build on the protocol.",
+  "badges": [],
+  "stacks": [
+    "any"
+  ],
+  "level": "intermediate",
+  "source": "https://blog.modelcontextprotocol.io/posts/",
+  "publishedOn": "2026-07-28",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

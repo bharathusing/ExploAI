@@ -1,0 +1,35 @@
+{
+  "id": "supabase",
+  "name": "Supabase",
+  "category": "ai-dev-infra",
+  "tagline": "Postgres with pgvector, auth and storage, free tier included.",
+  "description": "Open-source Postgres platform with auth, storage, edge functions and pgvector for embeddings and similarity search.",
+  "url": "https://supabase.com",
+  "docs": "https://supabase.com/docs",
+  "github": "https://github.com/supabase/supabase",
+  "vendor": "Supabase",
+  "pricing": {
+    "model": "freemium",
+    "freeTier": true,
+    "note": "Free tier; inactive projects pause after a week."
+  },
+  "openSource": true,
+  "platforms": [
+    "web",
+    "api",
+    "self-host"
+  ],
+  "tags": [
+    "database",
+    "vector"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "alternatives": [
+    "qdrant",
+    "chroma"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

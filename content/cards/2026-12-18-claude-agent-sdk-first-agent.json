@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-18-claude-agent-sdk-first-agent",
+  "toolId": "claude-agent-sdk",
+  "type": "tip",
+  "title": "A working agent in 5 lines of TypeScript",
+  "what": "The Claude Agent SDK gives you Claude Code's agent loop. query() streams messages until the task is done.",
+  "whyDevsCare": "Skip building tool loops and context management yourself.",
+  "tryIt": {
+    "lang": "ts",
+    "code": "import { query } from \"@anthropic-ai/claude-agent-sdk\";\n\nfor await (const msg of query({ prompt: \"List the TODO comments in this repo\" })) {\n  if (msg.type === \"result\") console.log(msg.result);\n}"
+  },
+  "badges": [
+    "paid"
+  ],
+  "stacks": [
+    "typescript",
+    "node"
+  ],
+  "level": "intermediate",
+  "source": "https://docs.claude.com/en/docs/agent-sdk/overview",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

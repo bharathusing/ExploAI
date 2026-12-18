@@ -1,0 +1,33 @@
+{
+  "id": "groq",
+  "name": "Groq",
+  "category": "llm-apis",
+  "tagline": "Very fast inference for open models, OpenAI-compatible.",
+  "description": "Runs open models on custom hardware at very high tokens per second. OpenAI-compatible API with a no-card free tier.",
+  "url": "https://groq.com",
+  "docs": "https://console.groq.com/docs",
+  "vendor": "Groq",
+  "pricing": {
+    "model": "freemium",
+    "freeTier": true,
+    "note": "No-card free tier with rate limits."
+  },
+  "openSource": false,
+  "platforms": [
+    "api"
+  ],
+  "tags": [
+    "llm",
+    "api",
+    "fast"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "alternatives": [
+    "openrouter",
+    "cloudflare-workers-ai"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

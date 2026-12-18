@@ -1,0 +1,11 @@
+{
+  "id": "lovable-free",
+  "toolId": "lovable",
+  "kind": "free-tier",
+  "offer": "Lovable free plan with daily message credits.",
+  "catch": "Public projects only on some free plans; credits are limited.",
+  "needsCard": false,
+  "expires": null,
+  "source": "https://lovable.dev/pricing",
+  "status": "draft"
+}

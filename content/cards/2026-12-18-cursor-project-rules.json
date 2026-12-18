@@ -1,0 +1,23 @@
+{
+  "id": "2026-12-18-cursor-project-rules",
+  "toolId": "cursor",
+  "type": "tip",
+  "title": "Teach Cursor your conventions with project rules",
+  "what": "Add rule files under .cursor/rules with frontmatter that says when they apply. The agent loads them automatically.",
+  "whyDevsCare": "Consistent code style and architecture without repeating yourself.",
+  "tryIt": {
+    "lang": "markdown",
+    "code": "---\ndescription: React component conventions\nglobs: src/components/**/*.tsx\n---\n- Use function components and named exports.\n- Style with Tailwind, no inline styles.",
+    "note": "Save as .cursor/rules/react.mdc"
+  },
+  "badges": [],
+  "stacks": [
+    "react",
+    "typescript"
+  ],
+  "level": "beginner",
+  "source": "https://cursor.com/docs",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

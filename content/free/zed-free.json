@@ -1,0 +1,11 @@
+{
+  "id": "zed-free",
+  "toolId": "zed",
+  "kind": "free-tier",
+  "offer": "Zed editor is free and open source, with a free hosted-AI allowance.",
+  "catch": "Hosted AI beyond the allowance is paid; bring your own key otherwise.",
+  "needsCard": false,
+  "expires": null,
+  "source": "https://zed.dev/pricing",
+  "status": "draft"
+}

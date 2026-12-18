@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-18-mastra-create",
+  "toolId": "mastra",
+  "type": "tip",
+  "title": "Scaffold a TypeScript agent project with Mastra",
+  "what": "create-mastra sets up agents, workflows and a local playground UI to chat with and debug them.",
+  "whyDevsCare": "A full TypeScript agent setup in one command.",
+  "tryIt": {
+    "lang": "bash",
+    "code": "npm create mastra@latest"
+  },
+  "badges": [
+    "open-source"
+  ],
+  "stacks": [
+    "typescript",
+    "node"
+  ],
+  "level": "beginner",
+  "source": "https://mastra.ai/docs",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "gemini-api-free",
+  "toolId": "gemini-api",
+  "kind": "free-tier",
+  "offer": "Gemini API free tier for Flash-class models, no credit card.",
+  "catch": "Pro-class models are not on the free tier; prompts may be used to improve Google products.",
+  "limits": "Per-model rate limits; see the rate-limits page.",
+  "needsCard": false,
+  "expires": null,
+  "source": "https://ai.google.dev/gemini-api/docs/pricing",
+  "status": "draft"
+}

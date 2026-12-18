@@ -1,0 +1,11 @@
+{
+  "id": "vllm-open-source",
+  "toolId": "vllm",
+  "kind": "open-source",
+  "offer": "vLLM: free, open-source model serving with an OpenAI-compatible API.",
+  "catch": "You need your own GPU or a cloud GPU to run it well.",
+  "needsCard": false,
+  "expires": null,
+  "source": "https://github.com/vllm-project/vllm",
+  "status": "draft"
+}

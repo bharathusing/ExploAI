@@ -1,0 +1,26 @@
+{
+  "id": "2026-12-18-gpt-oss-run-with-ollama",
+  "toolId": "gpt-oss",
+  "type": "tip",
+  "title": "Run OpenAI's open-weight model on your laptop",
+  "what": "gpt-oss is OpenAI's Apache 2.0 open-weight reasoning model. The smaller variant runs locally through Ollama.",
+  "whyDevsCare": "A strong reasoning model with no API bill and no data leaving your machine.",
+  "tryIt": {
+    "lang": "bash",
+    "code": "ollama run gpt-oss:20b"
+  },
+  "badges": [
+    "free",
+    "open-source"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "beginner",
+  "source": "https://github.com/openai/gpt-oss",
+  "triedIt": false,
+  "gotchas": [
+    "Needs roughly 16 GB of memory for the smaller model."
+  ],
+  "status": "draft"
+}

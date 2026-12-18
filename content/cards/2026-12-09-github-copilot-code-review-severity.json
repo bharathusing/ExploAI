@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-09-github-copilot-code-review-severity",
+  "toolId": "github-copilot",
+  "type": "news",
+  "title": "Copilot code review adds severity filters",
+  "what": "Copilot code review can now filter findings by severity, after adding dependency vulnerability and license scans on December 3.",
+  "whyDevsCare": "Focus reviews on real problems instead of style nits.",
+  "badges": [
+    "new"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "intermediate",
+  "source": "https://github.blog/changelog/label/copilot/",
+  "publishedOn": "2026-12-09",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

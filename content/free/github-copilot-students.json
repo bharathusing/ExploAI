@@ -1,0 +1,11 @@
+{
+  "id": "github-copilot-students",
+  "toolId": "github-copilot",
+  "kind": "student",
+  "offer": "Copilot Pro free for verified students, teachers and popular open-source maintainers.",
+  "catch": "You must verify through GitHub Education; re-verification may be required.",
+  "needsCard": false,
+  "expires": null,
+  "source": "https://docs.github.com/en/copilot/how-tos/manage-your-account/get-free-access-to-copilot-pro",
+  "status": "draft"
+}

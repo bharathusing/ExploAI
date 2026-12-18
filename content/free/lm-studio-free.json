@@ -1,0 +1,11 @@
+{
+  "id": "lm-studio-free",
+  "toolId": "lm-studio",
+  "kind": "free-tier",
+  "offer": "LM Studio is free, including for work use.",
+  "catch": "Closed-source app; performance depends on your hardware.",
+  "needsCard": false,
+  "expires": null,
+  "source": "https://lmstudio.ai",
+  "status": "draft"
+}

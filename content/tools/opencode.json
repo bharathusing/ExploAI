@@ -1,0 +1,35 @@
+{
+  "id": "opencode",
+  "name": "opencode",
+  "category": "coding-agents",
+  "tagline": "Open-source coding agent built for the terminal.",
+  "description": "A terminal-native AI coding agent with a polished TUI that works with many model providers, including local models.",
+  "url": "https://opencode.ai",
+  "github": "https://github.com/sst/opencode",
+  "vendor": "SST",
+  "pricing": {
+    "model": "open-source",
+    "freeTier": true,
+    "note": "Free; bring your own model provider."
+  },
+  "openSource": true,
+  "platforms": [
+    "cli"
+  ],
+  "tags": [
+    "agent",
+    "cli",
+    "byok"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "alternatives": [
+    "claude-code",
+    "openai-codex",
+    "gemini-cli",
+    "aider"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

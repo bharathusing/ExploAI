@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-18-continue-local-autocomplete",
+  "toolId": "continue",
+  "type": "tip",
+  "title": "Fully local AI autocomplete with Continue + Ollama",
+  "what": "Point Continue at a small local coding model in Ollama for autocomplete that never leaves your machine.",
+  "whyDevsCare": "Free and private: good for client code you can't send to the cloud.",
+  "badges": [
+    "free",
+    "open-source"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "intermediate",
+  "source": "https://docs.continue.dev",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "google-ai-studio",
+  "name": "Google AI Studio",
+  "category": "llm-apis",
+  "tagline": "Browser playground to prompt, build and publish Gemini apps.",
+  "description": "Try Gemini models in the browser, get an API key, and build and publish small full-stack apps from a prompt.",
+  "url": "https://aistudio.google.com",
+  "vendor": "Google",
+  "pricing": {
+    "model": "free",
+    "freeTier": true
+  },
+  "openSource": false,
+  "platforms": [
+    "web"
+  ],
+  "tags": [
+    "playground",
+    "app-builder"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "alternatives": [
+    "v0",
+    "bolt",
+    "lovable"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "elevenlabs",
+  "name": "ElevenLabs",
+  "category": "voice-audio",
+  "tagline": "Realistic text-to-speech, voice agents and dubbing.",
+  "description": "API and studio for lifelike text-to-speech, speech-to-text, voice cloning and conversational voice agents.",
+  "url": "https://elevenlabs.io",
+  "docs": "https://elevenlabs.io/docs",
+  "vendor": "ElevenLabs",
+  "pricing": {
+    "model": "freemium",
+    "freeTier": true,
+    "note": "Free plan with monthly credits."
+  },
+  "openSource": false,
+  "platforms": [
+    "web",
+    "api"
+  ],
+  "tags": [
+    "tts",
+    "voice-agents"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "alternatives": [
+    "whisper"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "cursor",
+  "name": "Cursor",
+  "category": "coding-agents",
+  "tagline": "AI-first code editor with agents, tab completion and cloud agents.",
+  "description": "A VS Code-based editor built around AI: multi-file agent edits, fast tab completion, project rules, cloud agents and an Agent SDK.",
+  "url": "https://cursor.com",
+  "docs": "https://cursor.com/docs",
+  "changelog": "https://cursor.com/changelog",
+  "vendor": "Anysphere",
+  "pricing": {
+    "model": "freemium",
+    "freeTier": true,
+    "note": "Free Hobby plan with limited agent usage."
+  },
+  "openSource": false,
+  "platforms": [
+    "desktop",
+    "cli"
+  ],
+  "tags": [
+    "ide",
+    "agent"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "alternatives": [
+    "windsurf",
+    "github-copilot",
+    "zed",
+    "claude-code"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

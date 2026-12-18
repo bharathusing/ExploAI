@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-18-bolt-browser-full-stack",
+  "toolId": "bolt",
+  "type": "free",
+  "title": "Full-stack apps that run in your browser tab",
+  "what": "Bolt builds and runs a full-stack app in the browser using WebContainers, then deploys it.",
+  "whyDevsCare": "No local setup to try an idea end to end.",
+  "badges": [
+    "free"
+  ],
+  "stacks": [
+    "javascript",
+    "react"
+  ],
+  "level": "beginner",
+  "source": "https://bolt.new",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

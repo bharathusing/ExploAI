@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-10-github-copilot-image-generation-ga",
+  "toolId": "github-copilot",
+  "type": "news",
+  "title": "Image generation in GitHub Copilot is GA",
+  "what": "Copilot can now generate images, for example placeholder assets or diagrams, directly in chat.",
+  "whyDevsCare": "Quick assets without leaving the IDE.",
+  "badges": [
+    "new"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "beginner",
+  "source": "https://github.blog/changelog/label/copilot/",
+  "publishedOn": "2026-12-10",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

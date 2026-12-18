@@ -1,0 +1,11 @@
+{
+  "id": "gemini-cli-free",
+  "toolId": "gemini-cli",
+  "kind": "free-tier",
+  "offer": "Gemini CLI free with a personal Google account.",
+  "catch": "Rate limited; your data may be used to improve Google products on the free tier.",
+  "needsCard": false,
+  "expires": null,
+  "source": "https://github.com/google-gemini/gemini-cli",
+  "status": "draft"
+}

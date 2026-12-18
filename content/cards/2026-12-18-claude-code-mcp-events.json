@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-18-claude-code-mcp-events",
+  "toolId": "claude-code",
+  "type": "feature",
+  "title": "Claude Code can now subscribe to MCP server events",
+  "what": "MCP servers that publish events can push them to Claude Code, so the agent reacts to changes instead of polling.",
+  "whyDevsCare": "Enables agents that respond to CI results, new issues or file changes as they happen.",
+  "badges": [
+    "beta",
+    "new"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "advanced",
+  "source": "https://claude.com/changelog/mcp-event-subscriptions-in-claude-code",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

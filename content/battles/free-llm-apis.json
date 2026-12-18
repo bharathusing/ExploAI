@@ -1,0 +1,62 @@
+{
+  "id": "free-llm-apis",
+  "title": "Free LLM APIs for side projects",
+  "job": "You need an LLM API for a hobby project and want to pay ₹0.",
+  "tools": [
+    "gemini-api",
+    "groq",
+    "openrouter",
+    "cloudflare-workers-ai"
+  ],
+  "rows": [
+    {
+      "label": "Card needed",
+      "values": [
+        "No",
+        "No",
+        "No",
+        "No"
+      ]
+    },
+    {
+      "label": "Best models free",
+      "values": [
+        "Gemini Flash-class",
+        "Open models (Llama, gpt-oss, Qwen…)",
+        "Rotating :free models",
+        "Open models at the edge"
+      ]
+    },
+    {
+      "label": "Speed",
+      "values": [
+        "Fast",
+        "Very fast",
+        "Varies by provider",
+        "Fast, close to users"
+      ],
+      "winner": "groq"
+    },
+    {
+      "label": "OpenAI-compatible",
+      "values": [
+        "Partly (compat endpoint)",
+        "Yes",
+        "Yes",
+        "Partly"
+      ]
+    },
+    {
+      "label": "Biggest catch",
+      "values": [
+        "Free prompts may train models",
+        "Tight per-day token caps",
+        "Small daily request cap",
+        "Neuron budget burns fast"
+      ]
+    }
+  ],
+  "verdict": "Use Gemini for quality, Groq for speed, OpenRouter to try many models with one key, and Workers AI if you already deploy on Cloudflare.",
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

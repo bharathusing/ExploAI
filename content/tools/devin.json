@@ -1,0 +1,30 @@
+{
+  "id": "devin",
+  "name": "Devin",
+  "category": "coding-agents",
+  "tagline": "Autonomous AI software engineer that works from tickets.",
+  "description": "A cloud agent that takes tasks from Slack, Linear or its web app, works in its own environment and opens pull requests.",
+  "url": "https://devin.ai",
+  "vendor": "Cognition",
+  "pricing": {
+    "model": "paid",
+    "freeTier": false
+  },
+  "openSource": false,
+  "platforms": [
+    "web"
+  ],
+  "tags": [
+    "agent",
+    "cloud"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "alternatives": [
+    "github-copilot",
+    "openai-codex"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "google-ai-studio-free",
+  "toolId": "google-ai-studio",
+  "kind": "free-tier",
+  "offer": "AI Studio is free to use, including publishing up to 10 apps at no cost.",
+  "catch": "Usage is rate limited; heavy apps need a paid API key.",
+  "needsCard": false,
+  "expires": null,
+  "source": "https://developers.googleblog.com/publish-more-apps-google-ai-studio/",
+  "status": "draft"
+}

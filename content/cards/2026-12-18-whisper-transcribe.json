@@ -1,0 +1,26 @@
+{
+  "id": "2026-12-18-whisper-transcribe",
+  "toolId": "whisper",
+  "type": "tip",
+  "title": "Transcribe audio locally with Whisper",
+  "what": "Install Whisper and transcribe audio or video files from the command line, offline.",
+  "whyDevsCare": "Free, private speech-to-text for meetings, videos and voice features.",
+  "tryIt": {
+    "lang": "bash",
+    "code": "pip install -U openai-whisper\nwhisper meeting.mp3 --model turbo"
+  },
+  "badges": [
+    "free",
+    "open-source"
+  ],
+  "stacks": [
+    "python"
+  ],
+  "level": "beginner",
+  "source": "https://github.com/openai/whisper",
+  "triedIt": false,
+  "gotchas": [
+    "Needs ffmpeg installed."
+  ],
+  "status": "draft"
+}

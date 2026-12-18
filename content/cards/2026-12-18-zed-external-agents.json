@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-18-zed-external-agents",
+  "toolId": "zed",
+  "type": "feature",
+  "title": "Use external agents inside Zed",
+  "what": "Zed can host external coding agents in its agent panel through the Agent Client Protocol, alongside its own agent.",
+  "whyDevsCare": "Pick your agent without giving up a fast editor.",
+  "badges": [],
+  "stacks": [
+    "any"
+  ],
+  "level": "intermediate",
+  "source": "https://zed.dev/docs",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

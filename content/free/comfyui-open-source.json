@@ -1,0 +1,11 @@
+{
+  "id": "comfyui-open-source",
+  "toolId": "comfyui",
+  "kind": "open-source",
+  "offer": "ComfyUI: free, open-source image and video generation workflows.",
+  "catch": "Needs a GPU for reasonable speed; learning curve for node graphs.",
+  "needsCard": false,
+  "expires": null,
+  "source": "https://github.com/comfyanonymous/ComfyUI",
+  "status": "draft"
+}

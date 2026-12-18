@@ -1,0 +1,33 @@
+{
+  "id": "openrouter",
+  "name": "OpenRouter",
+  "category": "llm-apis",
+  "tagline": "One API key for hundreds of models, with free models.",
+  "description": "A router API that gives one OpenAI-compatible endpoint for models from many providers, with fallbacks and a set of free models.",
+  "url": "https://openrouter.ai",
+  "docs": "https://openrouter.ai/docs",
+  "vendor": "OpenRouter",
+  "pricing": {
+    "model": "freemium",
+    "freeTier": true,
+    "note": "Free :free models with daily limits."
+  },
+  "openSource": false,
+  "platforms": [
+    "api"
+  ],
+  "tags": [
+    "llm",
+    "api",
+    "router"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "alternatives": [
+    "groq",
+    "github-models"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

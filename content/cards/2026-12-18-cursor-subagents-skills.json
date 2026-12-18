@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-18-cursor-subagents-skills",
+  "toolId": "cursor",
+  "type": "feature",
+  "title": "Subagents and skills in Cursor",
+  "what": "Cursor 2.4 added subagents for parallel sub-tasks, reusable skills, and image generation inside the editor.",
+  "whyDevsCare": "Split big tasks into focused helpers and reuse proven instructions across projects.",
+  "badges": [],
+  "stacks": [
+    "any"
+  ],
+  "level": "intermediate",
+  "source": "https://cursor.com/changelog/2-4",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

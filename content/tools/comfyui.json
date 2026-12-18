@@ -1,0 +1,31 @@
+{
+  "id": "comfyui",
+  "name": "ComfyUI",
+  "category": "image-video",
+  "tagline": "Node-based workflows for image and video models.",
+  "description": "Open-source, node-based interface to build and run image, video and audio generation pipelines locally.",
+  "url": "https://www.comfy.org",
+  "github": "https://github.com/comfyanonymous/ComfyUI",
+  "vendor": "Comfy Org",
+  "pricing": {
+    "model": "open-source",
+    "freeTier": true
+  },
+  "openSource": true,
+  "platforms": [
+    "desktop",
+    "self-host"
+  ],
+  "tags": [
+    "image",
+    "local"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "alternatives": [
+    "flux"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

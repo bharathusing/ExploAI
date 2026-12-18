@@ -1,0 +1,33 @@
+{
+  "id": "cloudflare-workers-ai",
+  "name": "Workers AI",
+  "category": "llm-apis",
+  "tagline": "Run AI models on Cloudflare's edge from a Worker.",
+  "description": "Serverless inference for open models on Cloudflare's network, callable from Workers or REST, with a daily free allocation.",
+  "url": "https://developers.cloudflare.com/workers-ai/",
+  "vendor": "Cloudflare",
+  "pricing": {
+    "model": "freemium",
+    "freeTier": true,
+    "note": "Daily free allocation."
+  },
+  "openSource": false,
+  "platforms": [
+    "api"
+  ],
+  "tags": [
+    "llm",
+    "edge",
+    "serverless"
+  ],
+  "stacks": [
+    "javascript",
+    "typescript"
+  ],
+  "alternatives": [
+    "groq",
+    "openrouter"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

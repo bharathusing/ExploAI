@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-18-google-antigravity-antigravity-2-cli",
+  "toolId": "google-antigravity",
+  "type": "feature",
+  "title": "Antigravity 2.0 and the Antigravity CLI",
+  "what": "Google announced Antigravity 2.0, its agent-first IDE, and a new Antigravity CLI at I/O 2026.",
+  "whyDevsCare": "Another strong agent IDE option, with a terminal mode.",
+  "badges": [],
+  "stacks": [
+    "any"
+  ],
+  "level": "beginner",
+  "source": "https://blog.google/innovation-and-ai/technology/developers-tools/google-io-2026-developer-highlights/",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "2026-12-18-openai-codex-agents-md",
+  "toolId": "openai-codex",
+  "type": "tip",
+  "title": "AGENTS.md: one instructions file for many agents",
+  "what": "AGENTS.md is a simple markdown file with build, test and style instructions for coding agents. Codex and many other tools read it.",
+  "whyDevsCare": "Write project instructions once instead of per tool.",
+  "tryIt": {
+    "lang": "markdown",
+    "code": "# AGENTS.md\n## Setup\n- pnpm install\n## Test\n- pnpm test\n## Style\n- TypeScript strict, no default exports"
+  },
+  "badges": [],
+  "stacks": [
+    "any"
+  ],
+  "level": "beginner",
+  "source": "https://agents.md",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

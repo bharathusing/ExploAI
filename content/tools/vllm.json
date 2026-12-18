@@ -1,0 +1,33 @@
+{
+  "id": "vllm",
+  "name": "vLLM",
+  "category": "open-local-models",
+  "tagline": "High-throughput serving engine for open models.",
+  "description": "Production-grade inference server for open models with batching and an OpenAI-compatible API. Best on GPUs.",
+  "url": "https://docs.vllm.ai",
+  "github": "https://github.com/vllm-project/vllm",
+  "vendor": "vLLM project",
+  "pricing": {
+    "model": "open-source",
+    "freeTier": true
+  },
+  "openSource": true,
+  "platforms": [
+    "self-host",
+    "api"
+  ],
+  "tags": [
+    "inference",
+    "gpu"
+  ],
+  "stacks": [
+    "python",
+    "devops"
+  ],
+  "alternatives": [
+    "llama-cpp",
+    "ollama"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "cloudflare-workers-ai-free",
+  "toolId": "cloudflare-workers-ai",
+  "kind": "free-tier",
+  "offer": "Workers AI daily free allocation on the Workers free plan.",
+  "catch": "Measured in \"neurons\", which map differently per model; large models use it up fast.",
+  "needsCard": false,
+  "expires": null,
+  "source": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+  "status": "draft"
+}

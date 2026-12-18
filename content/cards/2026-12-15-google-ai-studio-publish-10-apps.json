@@ -1,0 +1,21 @@
+{
+  "id": "2026-12-15-google-ai-studio-publish-10-apps",
+  "toolId": "google-ai-studio",
+  "type": "news",
+  "title": "AI Studio: publish up to 10 apps free, with analytics",
+  "what": "Google AI Studio now lets you publish up to 10 apps at no cost, browse their Firestore data and see automatic usage analytics.",
+  "whyDevsCare": "Prototype to live app with a database and analytics, for free.",
+  "badges": [
+    "free",
+    "new"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "beginner",
+  "source": "https://developers.googleblog.com/publish-more-apps-google-ai-studio/",
+  "publishedOn": "2026-12-15",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

@@ -1,0 +1,50 @@
+{
+  "id": "vector-dbs-side-projects",
+  "title": "Vector databases for RAG side projects",
+  "job": "You are adding search over your docs (RAG) and want it free.",
+  "tools": [
+    "supabase",
+    "chroma",
+    "qdrant"
+  ],
+  "rows": [
+    {
+      "label": "Free option",
+      "values": [
+        "Free tier (pauses when idle)",
+        "Open source, in-process",
+        "Free cloud cluster + open source"
+      ]
+    },
+    {
+      "label": "Setup time",
+      "values": [
+        "Minutes (enable pgvector)",
+        "Seconds (pip install)",
+        "Minutes (Docker or cloud)"
+      ],
+      "winner": "chroma"
+    },
+    {
+      "label": "Also gives you",
+      "values": [
+        "Postgres, auth, storage",
+        "Nothing else, just vectors",
+        "Advanced filtering, hybrid search"
+      ],
+      "winner": "supabase"
+    },
+    {
+      "label": "Scale",
+      "values": [
+        "Good for small-medium",
+        "Prototypes to medium",
+        "Large scale"
+      ],
+      "winner": "qdrant"
+    }
+  ],
+  "verdict": "Prototype with Chroma, ship a full app on Supabase, and pick Qdrant when vector search is the core of the product.",
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

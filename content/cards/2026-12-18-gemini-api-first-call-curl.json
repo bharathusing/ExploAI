@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-18-gemini-api-first-call-curl",
+  "toolId": "gemini-api",
+  "type": "tip",
+  "title": "Your first Gemini API call with curl",
+  "what": "Get a free key in Google AI Studio and call any Gemini model with one HTTP request.",
+  "whyDevsCare": "No SDK needed to test prompts from the terminal or CI.",
+  "tryIt": {
+    "lang": "bash",
+    "code": "curl \"https://generativelanguage.googleapis.com/v1beta/models/$MODEL:generateContent\" \\\n  -H \"x-goog-api-key: $GEMINI_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"contents\":[{\"parts\":[{\"text\":\"Explain MCP in one line\"}]}]}'",
+    "note": "Set MODEL to a current model id from the models page."
+  },
+  "badges": [
+    "free"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "level": "beginner",
+  "source": "https://ai.google.dev/gemini-api/docs/quickstart",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

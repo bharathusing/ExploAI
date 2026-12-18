@@ -1,0 +1,26 @@
+{
+  "id": "2026-12-18-vllm-serve",
+  "toolId": "vllm",
+  "type": "tip",
+  "title": "Serve an open model like an OpenAI endpoint",
+  "what": "vllm serve starts a high-throughput server for a Hugging Face model with an OpenAI-compatible API on port 8000.",
+  "whyDevsCare": "The standard way to self-host models for real traffic.",
+  "tryIt": {
+    "lang": "bash",
+    "code": "pip install vllm\nvllm serve Qwen/Qwen3-8B"
+  },
+  "badges": [
+    "open-source"
+  ],
+  "stacks": [
+    "python",
+    "devops"
+  ],
+  "level": "advanced",
+  "source": "https://docs.vllm.ai",
+  "triedIt": false,
+  "gotchas": [
+    "Needs an NVIDIA or other supported GPU for good performance."
+  ],
+  "status": "draft"
+}

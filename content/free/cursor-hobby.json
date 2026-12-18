@@ -1,0 +1,11 @@
+{
+  "id": "cursor-hobby",
+  "toolId": "cursor",
+  "kind": "free-tier",
+  "offer": "Cursor Hobby plan: the full editor with limited agent requests and tab completions.",
+  "catch": "Limits run out fast with heavy agent use.",
+  "needsCard": false,
+  "expires": null,
+  "source": "https://cursor.com/pricing",
+  "status": "draft"
+}

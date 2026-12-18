@@ -1,0 +1,34 @@
+{
+  "id": "llama-cpp",
+  "name": "llama.cpp",
+  "category": "open-local-models",
+  "tagline": "The C/C++ engine behind most local LLM tools.",
+  "description": "Fast LLM inference in plain C/C++ on CPU and GPU, with GGUF model format and a built-in OpenAI-compatible server.",
+  "url": "https://github.com/ggml-org/llama.cpp",
+  "github": "https://github.com/ggml-org/llama.cpp",
+  "vendor": "ggml",
+  "pricing": {
+    "model": "open-source",
+    "freeTier": true
+  },
+  "openSource": true,
+  "platforms": [
+    "cli",
+    "self-host",
+    "api"
+  ],
+  "tags": [
+    "local",
+    "inference"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "alternatives": [
+    "ollama",
+    "lm-studio",
+    "vllm"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

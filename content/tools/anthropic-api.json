@@ -1,0 +1,31 @@
+{
+  "id": "anthropic-api",
+  "name": "Claude API",
+  "category": "llm-apis",
+  "tagline": "Claude models via API: tools, caching, batches, files.",
+  "description": "Anthropic's developer platform for Claude models, with tool use, prompt caching, batch processing, file inputs and the Agent SDK.",
+  "url": "https://www.claude.com/platform/api",
+  "docs": "https://docs.claude.com",
+  "vendor": "Anthropic",
+  "pricing": {
+    "model": "paid",
+    "freeTier": false
+  },
+  "openSource": false,
+  "platforms": [
+    "api"
+  ],
+  "tags": [
+    "llm",
+    "api"
+  ],
+  "stacks": [
+    "any"
+  ],
+  "alternatives": [
+    "openai-api",
+    "gemini-api"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

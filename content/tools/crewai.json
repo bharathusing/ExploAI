@@ -1,0 +1,31 @@
+{
+  "id": "crewai",
+  "name": "CrewAI",
+  "category": "agents-mcp",
+  "tagline": "Orchestrate role-playing teams of AI agents.",
+  "description": "Python framework to define crews of agents with roles, goals and tasks that collaborate on a job.",
+  "url": "https://www.crewai.com",
+  "github": "https://github.com/crewAIInc/crewAI",
+  "vendor": "CrewAI",
+  "pricing": {
+    "model": "open-source",
+    "freeTier": true
+  },
+  "openSource": true,
+  "platforms": [
+    "api"
+  ],
+  "tags": [
+    "agents",
+    "multi-agent"
+  ],
+  "stacks": [
+    "python"
+  ],
+  "alternatives": [
+    "langgraph",
+    "openai-agents-sdk"
+  ],
+  "updatedAt": "2026-12-18",
+  "status": "draft"
+}

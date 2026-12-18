@@ -1,0 +1,11 @@
+{
+  "id": "mistral-free",
+  "toolId": "mistral-api",
+  "kind": "free-tier",
+  "offer": "Mistral free experimentation tier for its API.",
+  "catch": "Low rate limits; requests may be used for training on the free tier.",
+  "needsCard": false,
+  "expires": null,
+  "source": "https://docs.mistral.ai",
+  "status": "draft"
+}

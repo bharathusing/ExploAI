@@ -1,0 +1,24 @@
+{
+  "id": "2026-12-18-mcp-build-a-server-ts",
+  "toolId": "mcp",
+  "type": "tip",
+  "title": "Build a tiny MCP server in TypeScript",
+  "what": "Use the official TypeScript SDK to expose a function as an MCP tool that any MCP client can call.",
+  "whyDevsCare": "Give every AI tool you use access to your own APIs once.",
+  "tryIt": {
+    "lang": "ts",
+    "code": "import { McpServer } from \"@modelcontextprotocol/sdk/server/mcp.js\";\nimport { StdioServerTransport } from \"@modelcontextprotocol/sdk/server/stdio.js\";\nimport { z } from \"zod\";\n\nconst server = new McpServer({ name: \"hello\", version: \"1.0.0\" });\nserver.tool(\"greet\", { name: z.string() }, async ({ name }) => ({\n  content: [{ type: \"text\", text: `Hello, ${name}!` }],\n}));\nawait server.connect(new StdioServerTransport());"
+  },
+  "badges": [],
+  "stacks": [
+    "typescript",
+    "node"
+  ],
+  "level": "intermediate",
+  "source": "https://github.com/modelcontextprotocol/typescript-sdk",
+  "triedIt": false,
+  "gotchas": [
+    "API names change between SDK versions; check the README."
+  ],
+  "status": "draft"
+}

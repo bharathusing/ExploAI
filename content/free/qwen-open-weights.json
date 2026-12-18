@@ -1,0 +1,11 @@
+{
+  "id": "qwen-open-weights",
+  "toolId": "qwen",
+  "kind": "open-source",
+  "offer": "Qwen open-weight models in many sizes, free to download.",
+  "catch": "Check each model's license; sizes and licenses vary.",
+  "needsCard": false,
+  "expires": null,
+  "source": "https://github.com/QwenLM",
+  "status": "draft"
+}

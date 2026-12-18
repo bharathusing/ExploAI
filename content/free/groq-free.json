@@ -1,0 +1,11 @@
+{
+  "id": "groq-free",
+  "toolId": "groq",
+  "kind": "free-tier",
+  "offer": "Groq free tier on fast open models, OpenAI-compatible, no card.",
+  "catch": "Per-minute and per-day request and token limits vary by model.",
+  "needsCard": false,
+  "expires": null,
+  "source": "https://console.groq.com/docs/rate-limits",
+  "status": "draft"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "2026-12-18-google-ai-studio-android-apps",
+  "toolId": "google-ai-studio",
+  "type": "feature",
+  "title": "Build full-stack Android apps in AI Studio",
+  "what": "Describe an Android app and AI Studio builds it with Gemini, including a backend, so you can run and iterate on it.",
+  "whyDevsCare": "Mobile prototypes from a prompt without setting up Android Studio first.",
+  "badges": [],
+  "stacks": [
+    "mobile"
+  ],
+  "level": "beginner",
+  "source": "https://developers.googleblog.com/build-full-stack-android-apps-with-gemini-in-google-ai-studio/",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}

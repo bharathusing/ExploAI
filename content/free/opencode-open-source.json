@@ -1,0 +1,11 @@
+{
+  "id": "opencode-open-source",
+  "toolId": "opencode",
+  "kind": "open-source",
+  "offer": "opencode is free and open source; use any provider or local model.",
+  "catch": "You pay your model provider unless using free or local models.",
+  "needsCard": false,
+  "expires": null,
+  "source": "https://github.com/sst/opencode",
+  "status": "draft"
+}

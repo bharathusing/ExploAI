@@ -1,0 +1,11 @@
+{
+  "id": "supabase-free",
+  "toolId": "supabase",
+  "kind": "free-tier",
+  "offer": "Supabase free tier: Postgres with pgvector, auth and storage.",
+  "catch": "Projects pause after a week of inactivity; small database size limit.",
+  "needsCard": false,
+  "expires": null,
+  "source": "https://supabase.com/pricing",
+  "status": "draft"
+}

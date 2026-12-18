@@ -1,0 +1,11 @@
+{
+  "id": "cline-open-source",
+  "toolId": "cline",
+  "kind": "open-source",
+  "offer": "Cline is free and open source; pair it with free models.",
+  "catch": "You pay your model provider unless you use free or local models.",
+  "needsCard": false,
+  "expires": null,
+  "source": "https://github.com/cline/cline",
+  "status": "draft"
+}

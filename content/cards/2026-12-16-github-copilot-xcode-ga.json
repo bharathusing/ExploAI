@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-16-github-copilot-xcode-ga",
+  "toolId": "github-copilot",
+  "type": "news",
+  "title": "GitHub Copilot is generally available in Xcode",
+  "what": "Copilot for Xcode is now GA, bringing completions and chat to Swift and iOS developers.",
+  "whyDevsCare": "iOS and macOS devs get first-class Copilot support in their main IDE.",
+  "badges": [
+    "new"
+  ],
+  "stacks": [
+    "mobile"
+  ],
+  "level": "beginner",
+  "source": "https://github.blog/",
+  "publishedOn": "2026-12-16",
+  "triedIt": false,
+  "gotchas": [],
+  "status": "draft"
+}
